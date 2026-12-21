@@ -1,0 +1,4 @@
+$ python3 website/tools/check_export.py "qa/exports/memoryagentbench-two-windows-banking77-62.json"
+exit 0
+export check PASS (banking77-62, winner bm25)
+

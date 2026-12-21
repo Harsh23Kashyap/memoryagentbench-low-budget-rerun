@@ -1,0 +1,23 @@
+{
+ "label": "validation disposition, written 2026-12-15 after the records it names (amendment 2 entry added the same day); the records themselves are unchanged",
+ "superseded": [
+  {
+   "record": "main-a1-validation.json",
+   "superseded_by": "main-a1-sealedparse-validation.json",
+   "amendment": "AMENDMENT-1.md",
+   "reason": "The strict record reads the PROTOCOL.md parse text ('first line, \"label: N\" or \"N\"') as the whole first line; the sealed code applies a prefix match. 5 of 4,800 outputs score differently, which moves the pooled point from +1.08 (sealed rule) to +1.29 (strict reading). The sealed-parse record validates the implemented rule and passes; the strict failure stays on file and is stated in FINDINGS.md as a protocol ambiguity, not hidden."
+  },
+  {
+   "record": "rerun-a1-validation.json",
+   "superseded_by": "rerun-a1-sealedparse-validation.json",
+   "amendment": "AMENDMENT-1.md",
+   "reason": "The strict record reads the PROTOCOL.md parse text ('first line, \"label: N\" or \"N\"') as the whole first line; the sealed code applies a prefix match. 5 of 4,800 outputs score differently, which moves the pooled point from +1.08 (sealed rule) to +1.29 (strict reading). The sealed-parse record validates the implemented rule and passes; the strict failure stays on file and is stated in FINDINGS.md as a protocol ambiguity, not hidden."
+  },
+  {
+   "record": "a2-main-validation.json",
+   "superseded_by": "a2-main-r2-validation.json",
+   "amendment": "AMENDMENT-2.md",
+   "reason": "The first record failed one check only, 'analysis: sealed reading recomputed', because the validator compared the bare letter 'b' with the analysis verdict text '(b) one direction only ...' using startswith, which can never match. Every other check passed and the recomputed reading was (b) in both. The fix (compare with '(b)') and a new context-clustered tolerance check were made in validate/validate_a2.py, which then wrote the superseding record under --record a2-main-r2; it passes, with 17 of 17 planted corruptions rejected. In the first record every corruption counted as rejected because the broken check always failed, so its 17 of 17 says nothing; only the superseding record's corruption list is evidence. The first record stays on file unchanged."
+  }
+ ]
+}

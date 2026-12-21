@@ -1,0 +1,194 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "loadingSelector": "#status[aria-busy='true']",
+  "storageKeys": [
+    "memoryagentbench-rerun:explorer"
+  ],
+  "expand": [
+    "details"
+  ],
+  "colorSchemes": [
+    "dark"
+  ],
+  "minTabStops": 5,
+  "steps": [
+    {
+      "name": "dataset filter shows CLINC150 only",
+      "actions": [
+        {
+          "click": "#f-dataset button[data-v='clinc150']"
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#f-count",
+            "^100 of 180"
+          ]
+        },
+        {
+          "text": [
+            "#f-dataset button[aria-pressed='true']",
+            "CLINC150"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "group filter shows only-long-context questions",
+      "actions": [
+        {
+          "click": "#f-group button[data-v='only_lc']"
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#f-count",
+            "^17 of 180"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "selecting a question shows both windows",
+      "actions": [
+        {
+          "click": "#q-list li:first-child button"
+        }
+      ],
+      "expect": [
+        {
+          "count": [
+            "#detail .agent",
+            2
+          ]
+        },
+        {
+          "count": [
+            "#detail .strip svg",
+            2
+          ]
+        },
+        {
+          "count": [
+            "#detail .reps li",
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "name": "search with no match shows the empty state",
+      "actions": [
+        {
+          "fill": [
+            "#f-query",
+            "zzqx"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "visible": "#q-empty"
+        },
+        {
+          "text": [
+            "#f-count",
+            "^0 of 180"
+          ]
+        },
+        {
+          "count": [
+            "#replay",
+            0
+          ]
+        },
+        {
+          "count": [
+            "#export",
+            0
+          ]
+        },
+        {
+          "text": [
+            "#detail",
+            "No question selected"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "clearing filters restores all questions",
+      "actions": [
+        {
+          "click": "#q-reset"
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#f-count",
+            "^180 of 180"
+          ]
+        },
+        {
+          "hidden": "#q-empty"
+        }
+      ]
+    },
+    {
+      "name": "replay steps through the repeats",
+      "actions": [
+        {
+          "click": "#replay"
+        },
+        {
+          "wait": 1100
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#replay-state",
+            "Repeat|All 5"
+          ]
+        }
+      ]
+    }
+  ],
+  "motion": {
+    "reducedExpect": [
+      {
+        "visible": "#explorer[data-motion-path='static']"
+      },
+      {
+        "text": [
+          "#replay-state",
+          "All 5 repeats shown"
+        ]
+      }
+    ],
+    "play": "#replay",
+    "pausedExpect": [
+      {
+        "text": [
+          "#replay-state",
+          "Paused"
+        ]
+      }
+    ]
+  },
+  "export": {
+    "before": [
+      {
+        "click": "#q-list li:first-child button"
+      }
+    ],
+    "trigger": "#export",
+    "checker": "python3 website/tools/check_export.py {file}"
+  }
+}

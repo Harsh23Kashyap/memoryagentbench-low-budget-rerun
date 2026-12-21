@@ -1,0 +1,26 @@
+{
+ "args": {
+  "dataset": "trec_fine",
+  "arm": "bm25",
+  "budget": "low",
+  "qi": "0-99",
+  "repeats": 5,
+  "out": "rerun-a1-trec_fine-bm25-low",
+  "dev": false
+ },
+ "model": "qwen2.5:7b-instruct-q4_K_M",
+ "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+ "ollama_version": "0.32.1",
+ "started": "2026-12-14T08:19:51+0530",
+ "n_chunks": 26,
+ "src_sha256": {
+  "src/mab_ttl.py": "56acc3010e1af13919ec00e61763772297584100c9695128379a011e8fc03ba8",
+  "scripts/run_arm_a1.py": "7dbd1fa1bd375f6ae55b53fa0a228f4fbbb54e0fe734840aa82ab1b3b770b442"
+ },
+ "data_sha256": "5338753be48f925d03318eed66117286e3489025fabe050a547bd086cd7d79c0",
+ "temperature": 0.7,
+ "num_predict": 20,
+ "num_ctx": 8192,
+ "keep_alive": "5m",
+ "amendment": "AMENDMENT-1.md"
+}

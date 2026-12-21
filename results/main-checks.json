@@ -1,0 +1,59 @@
+{
+ "tag": "main",
+ "seal_changes": [],
+ "arms": {
+  "results/runs/main-banking77-bm25-low": {
+   "calls": 400,
+   "receipts": 400,
+   "done": true,
+   "errors": 0,
+   "error_share": 0.0,
+   "parse_rate": 1.0,
+   "seeds_unique": true,
+   "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+   "ollama_version": "0.32.1",
+   "started": "2026-12-09T01:11:01+0530",
+   "passed": true
+  },
+  "results/runs/main-banking77-lc-low": {
+   "calls": 400,
+   "receipts": 400,
+   "done": true,
+   "errors": 0,
+   "error_share": 0.0,
+   "parse_rate": 1.0,
+   "seeds_unique": true,
+   "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+   "ollama_version": "0.32.1",
+   "started": "2026-12-09T01:07:23+0530",
+   "passed": true
+  },
+  "results/runs/main-clinc150-bm25-low": {
+   "calls": 500,
+   "receipts": 500,
+   "done": true,
+   "errors": 0,
+   "error_share": 0.0,
+   "parse_rate": 1.0,
+   "seeds_unique": true,
+   "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+   "ollama_version": "0.32.1",
+   "started": "2026-12-09T06:25:32+0530",
+   "passed": true
+  },
+  "results/runs/main-clinc150-lc-low": {
+   "calls": 500,
+   "receipts": 500,
+   "done": true,
+   "errors": 0,
+   "error_share": 0.0,
+   "parse_rate": 1.0,
+   "seeds_unique": true,
+   "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+   "ollama_version": "0.32.1",
+   "started": "2026-12-09T01:47:21+0530",
+   "passed": true
+  }
+ },
+ "all_passed": true
+}

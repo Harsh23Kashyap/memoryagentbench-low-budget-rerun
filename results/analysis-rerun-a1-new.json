@@ -1,0 +1,213 @@
+{
+ "margin": 0.05,
+ "bootstrap_resamples": 10000,
+ "rng_seed": 20261209,
+ "datasets": {
+  "nlu": {
+   "lenient_em": {
+    "acc_lc": 0.578,
+    "acc_bm25": 0.61,
+    "gap": {
+     "point": 0.032,
+     "ci95": [
+      -0.07200000000000001,
+      0.134
+     ],
+     "n": 100
+    },
+    "n_questions": 100,
+    "errors_lc": 0,
+    "errors_bm25": 0,
+    "flip_share_lc": 0.09,
+    "flip_share_bm25": 0.06
+   },
+   "nn_concordant_gap": {
+    "point": 0.007894736842105262,
+    "ci95": [
+     -0.10526315789473684,
+     0.1236842105263158
+    ],
+    "n": 76
+   },
+   "nn_discordant_aligned_gap": {
+    "point": 0.2916666666666667,
+    "ci95": [
+     0.09166666666666667,
+     0.4916666666666667
+    ],
+    "n": 24
+   },
+   "support_mean_lc": 4.71,
+   "support_mean_bm25": 4.53,
+   "nn_match_rate_lc": 0.34,
+   "nn_match_rate_bm25": 0.38,
+   "strict_em": {
+    "acc_lc": 0.0,
+    "acc_bm25": 0.0,
+    "gap": {
+     "point": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 100
+    },
+    "n_questions": 100,
+    "errors_lc": 0,
+    "errors_bm25": 0,
+    "flip_share_lc": 0.0,
+    "flip_share_bm25": 0.0
+   }
+  },
+  "trec_coarse": {
+   "lenient_em": {
+    "acc_lc": 0.7040000000000001,
+    "acc_bm25": 0.632,
+    "gap": {
+     "point": -0.072,
+     "ci95": [
+      -0.148,
+      0.0019999999999999974
+     ],
+     "n": 100
+    },
+    "n_questions": 100,
+    "errors_lc": 0,
+    "errors_bm25": 0,
+    "flip_share_lc": 0.08,
+    "flip_share_bm25": 0.1
+   },
+   "nn_concordant_gap": {
+    "point": -0.046153846153846156,
+    "ci95": [
+     -0.1353846153846154,
+     0.036923076923076927
+    ],
+    "n": 65
+   },
+   "nn_discordant_aligned_gap": {
+    "point": 0.02857142857142856,
+    "ci95": [
+     -0.11428571428571428,
+     0.16571428571428573
+    ],
+    "n": 35
+   },
+   "support_mean_lc": 43.54,
+   "support_mean_bm25": 43.04,
+   "nn_match_rate_lc": 0.48,
+   "nn_match_rate_bm25": 0.55,
+   "strict_em": {
+    "acc_lc": 0.05,
+    "acc_bm25": 0.0,
+    "gap": {
+     "point": -0.05,
+     "ci95": [
+      -0.092,
+      -0.016
+     ],
+     "n": 100
+    },
+    "n_questions": 100,
+    "errors_lc": 0,
+    "errors_bm25": 0,
+    "flip_share_lc": 0.04,
+    "flip_share_bm25": 0.0
+   }
+  },
+  "trec_fine": {
+   "lenient_em": {
+    "acc_lc": 0.254,
+    "acc_bm25": 0.212,
+    "gap": {
+     "point": -0.041999999999999996,
+     "ci95": [
+      -0.11600000000000002,
+      0.031999999999999994
+     ],
+     "n": 100
+    },
+    "n_questions": 100,
+    "errors_lc": 0,
+    "errors_bm25": 0,
+    "flip_share_lc": 0.2,
+    "flip_share_bm25": 0.15
+   },
+   "nn_concordant_gap": {
+    "point": -0.09,
+    "ci95": [
+     -0.18666666666666668,
+     0.006666666666666668
+    ],
+    "n": 60
+   },
+   "nn_discordant_aligned_gap": {
+    "point": 0.10999999999999999,
+    "ci95": [
+     0.0,
+     0.22000000000000003
+    ],
+    "n": 40
+   },
+   "support_mean_lc": 5.08,
+   "support_mean_bm25": 5.06,
+   "nn_match_rate_lc": 0.26,
+   "nn_match_rate_bm25": 0.42,
+   "strict_em": {
+    "acc_lc": 0.006,
+    "acc_bm25": 0.0,
+    "gap": {
+     "point": -0.006,
+     "ci95": [
+      -0.018,
+      0.0
+     ],
+     "n": 100
+    },
+    "n_questions": 100,
+    "errors_lc": 0,
+    "errors_bm25": 0,
+    "flip_share_lc": 0.01,
+    "flip_share_bm25": 0.0
+   }
+  }
+ },
+ "primary": {
+  "endpoint": "pooled paired gap, BM25 top-1 minus long-context tail, lenient accuracy, low budget",
+  "point": -0.02733333333333333,
+  "ci95": [
+   -0.076,
+   0.022666666666666658
+  ],
+  "n": 300,
+  "verdict": "inconclusive",
+  "paper_table18_gap": 0.09
+ },
+ "mechanism": {
+  "nn_concordant_gap": {
+   "point": -0.03880597014925373,
+   "ci95": [
+    -0.09651741293532337,
+    0.02189054726368159
+   ],
+   "n": 201
+  },
+  "nn_discordant_aligned_gap": {
+   "point": 0.12525252525252523,
+   "ci95": [
+    0.04242424242424242,
+    0.20606060606060606
+   ],
+   "n": 99
+  },
+  "nn_discordant_gap": {
+   "point": -0.004040404040404044,
+   "ci95": [
+    -0.08893939393939393,
+    0.08282828282828282
+   ],
+   "n": 99
+  },
+  "nn_concordant_verdict": "inconclusive"
+ }
+}

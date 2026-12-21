@@ -1,0 +1,14 @@
+{
+ "label": "amendment-2",
+ "sealed_at": "2026-12-15T00:11:34+0530",
+ "files": {
+  "AMENDMENT-2.md": "e49d57232f56c5263e7dde9e76f0c06e0e563ca17afc1ac102f6c1609bf0c006",
+  "results/prepared/a2-edits.json": "e9d997b7c464dbbf0008d5ed40e7b9e46113f1fae36eb35e7549d3d1c220c585",
+  "results/prepared/a2-screen-edits.json": "e78aecd84b17a8226e866d693b6e27351d8be6679c0c172ea78b68c22548faca",
+  "scripts/analyze_a2.py": "dd9b78867f29cff91bd93dee841ee8a5547eeb413ae900695e5bc3fe778f8022",
+  "scripts/prepare_a2.py": "1eaa0e572919c71be8b9e88a287b9caa8e380be868040b4b3e4a279883969d65",
+  "scripts/run_a2.py": "48dd30e63dd51c4f9c9d081c7f3509482d2d8bab725d5176bef5c5784dddaa31",
+  "scripts/run_sealed_a2.sh": "b7c24d141ddfd67dc39e935baf049456f73bbbaf4964ae7d3d24a090fedc2613",
+  "scripts/screen_check_a2.py": "e07364042eae4f4566d131c0c26b5d1aff20c9738e411ecf02d8e6a1da7d358d"
+ }
+}

@@ -1,0 +1,16 @@
+resumed 2026-12-09T06:21:53+0530: main-clinc150-bm25-low then analyze (first three main arms already have done.json)
+started arm 4 at 2026-12-09T06:25:30+0530 (second session attempt; first resume at 06:21 left no run directory)
+./results/runs/main-clinc150-bm25-low
+arm 4 exit 0 at 2026-12-09T06:32:01+0530
+{
+ "endpoint": "pooled paired gap, BM25 top-1 minus long-context tail, lenient accuracy, low budget",
+ "point": 0.07444444444444445,
+ "ci95": [
+  -0.005583333333333315,
+  0.15555555555555556
+ ],
+ "n": 180,
+ "verdict": "inconclusive",
+ "paper_table18_gap": 0.09
+}
+analyze exit 0 at 2026-12-09T06:32:02+0530

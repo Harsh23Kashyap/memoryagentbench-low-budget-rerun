@@ -1,0 +1,138 @@
+{
+ "ran": true,
+ "amendment": "AMENDMENT-2.md",
+ "command": "sh scripts/run_sealed_a2.sh",
+ "launched_as": "cd . && nohup sh scripts/run_sealed_a2.sh > results/logs/a2-chain.log 2>&1 &",
+ "started": "2026-12-15T00:11:42+0530",
+ "main_run_started": "2026-12-15T00:15:42+0530",
+ "finished": "2026-12-15T02:38:04+0530",
+ "exit_code": 0,
+ "exit_code_note": "The chain ran detached, so its shell exit status was not captured; every step completed: screen 24 of 24 calls and screen check passed, main done.json written, analyze_a2.py wrote results/analysis-a2-main.json and printed its verdict (results/logs/a2-chain.log). With set -eu any failing step would have stopped the chain before the next.",
+ "outputs": [
+  "results/dev/a2-screen/progress.jsonl",
+  "results/dev/a2-screen/done.json",
+  "results/runs/a2-main/progress.jsonl",
+  "results/runs/a2-main/manifest.json",
+  "results/runs/a2-main/done.json",
+  "results/analysis-a2-main.json"
+ ],
+ "receipts": 1980,
+ "calls": 1980,
+ "call_errors": 0,
+ "parse_rate": 0.9783,
+ "primary": {
+  "removal_R": {
+   "point": 0.1232,
+   "ci95": [
+    0.0626,
+    0.1879
+   ],
+   "context_clustered_ci95": [
+    0.0417,
+    0.2506
+   ],
+   "n": 99
+  },
+  "insertion_I": {
+   "point": 0.0222,
+   "ci95": [
+    -0.002,
+    0.0505
+   ],
+   "context_clustered_ci95": [
+    -0.0064,
+    0.0681
+   ],
+   "n": 99
+  },
+  "verdict": "(b) one direction only: removal effect above zero, the other not",
+  "sealed_reading": "(b) exactly one of R and I has an interval above zero: the effect is one-directional (removal only)"
+ },
+ "secondary": {
+  "removal_total": {
+   "point": 0.1657,
+   "ci95": [
+    0.099,
+    0.2343
+   ],
+   "context_clustered_ci95": [
+    0.0727,
+    0.325
+   ],
+   "n": 99
+  },
+  "insertion_total": {
+   "point": 0.0384,
+   "ci95": [
+    0.0182,
+    0.0606
+   ],
+   "context_clustered_ci95": [
+    0.0159,
+    0.0636
+   ],
+   "n": 99
+  },
+  "far_remove_vs_original": {
+   "point": -0.0424,
+   "ci95": [
+    -0.0727,
+    -0.0162
+   ],
+   "context_clustered_ci95": [
+    -0.0917,
+    -0.0085
+   ],
+   "n": 99
+  },
+  "far_insert_vs_original": {
+   "point": 0.0162,
+   "ci95": [
+    -0.004,
+    0.0384
+   ],
+   "context_clustered_ci95": [
+    -0.0227,
+    0.0444
+   ],
+   "n": 99
+  },
+  "decoy_copy_near_minus_far": {
+   "point": 0.0949,
+   "ci95": [
+    0.0444,
+    0.1515
+   ],
+   "context_clustered_ci95": [
+    0.0183,
+    0.2313
+   ],
+   "n": 99
+  },
+  "old_label_kept_near_minus_far": {
+   "point": 0.0081,
+   "ci95": [
+    -0.0364,
+    0.0525
+   ],
+   "context_clustered_ci95": [
+    -0.0545,
+    0.0568
+   ],
+   "n": 99
+  }
+ },
+ "levels": {
+  "near_remove": 0.3838,
+  "far_remove": 0.5071,
+  "near_insert": 0.4626,
+  "far_insert": 0.4404,
+  "original_matched": 0.5495,
+  "original_unmatched": 0.4242,
+  "decoy_rate_near_remove": 0.1596,
+  "decoy_rate_far_remove": 0.0646
+ },
+ "validation": "results/a2-main-validation.json (first record, failed on a validator string-comparison bug, kept) superseded by results/a2-main-r2-validation.json (passed, 17 of 17 corruptions rejected); see results/validation-disposition.json",
+ "rerun": "results/runs/a2-rerun, compared in results/rerun-a2.json",
+ "server": "shared ollama 0.32.1 at 127.0.0.1:11434, never started, stopped or restarted by this package; model qwen2.5:7b-instruct-q4_K_M digest 845dbda0ea48"
+}

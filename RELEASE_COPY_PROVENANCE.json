@@ -1,0 +1,116 @@
+{
+  "files": {
+    "results/a2-main-r2-validation.json": {
+      "original_sha256": "aed4aa5ded8a23557a398df248093f541225cc220ed481cb2c5118e7ef608227",
+      "release_sha256": "19e00181d23c3def0629d190644e1c659cf7b02fc65743406fec20e4f0df3359"
+    },
+    "results/a2-main-validation.json": {
+      "original_sha256": "0130cb3b6f23ce961f190259b2bda0b99827540c14907c86262074663d439221",
+      "release_sha256": "925cd74a36b8fa7b8a6c6b6a3cb284e2d6ea199bc45ca3281e976b088e0ed5d1"
+    },
+    "results/a2-rerun-validation.json": {
+      "original_sha256": "0a4850d9fa0d75534f63e1ecf37958a27ebaf1d77ea8f3876c6f32bb6d00d21b",
+      "release_sha256": "ba91a04b35b491323e6bd3dae25ddd1aeed27eb834e9e9e423d8935616518669"
+    },
+    "results/extension-run-a2.json": {
+      "original_sha256": "38e1d375366bb349b5704df0e86a20ff0da2f3282da150362e4a0b6d65be1e5d",
+      "release_sha256": "3b917b68be20edacc60e03d883dc47dc3ab18cdc1ad5e8a7d13063440ac5dfef"
+    },
+    "results/logs/a1-chain.log": {
+      "original_sha256": "8c8ee1fe0e731ab6c680bc87e8e16790ecc7ddc25a721e2c50301869427edcdf",
+      "release_sha256": "9a9d5b517afbb3450b73d2cb811d3dcb2006c114e1a2fe786d25d9eb4202e99a"
+    },
+    "results/logs/a1-devcheck.log": {
+      "original_sha256": "8881a8493d57cc114331fa55df893bac4e2179039002d330dd360760b17dd968",
+      "release_sha256": "b3a8afa7e6b62e418a2bab1feb81deb77188539d16fa028c46451b1f606a8744"
+    },
+    "results/logs/a2-chain.log": {
+      "original_sha256": "b6c3ff13437c9b579c12718e2b51eb6f64ab6a9f66d451b677521c581c18132f",
+      "release_sha256": "0580e4944967ce83aa83e6e65d173049ef0730f5df1e88bde78e1050ea375e3d"
+    },
+    "results/logs/a2-rerun-chain.log": {
+      "original_sha256": "263697d21604a44622723980944449a0710ef6b7935ae76cd0e4c4689a91e733",
+      "release_sha256": "9ded7444fc435302f50da7e0e3b87af48b044328b29a09076c00e81da72afa34"
+    },
+    "results/logs/ollama-serve-rerun-arm4.log": {
+      "original_sha256": "a75f9e36a8f4b87151fc5132eee9311a2c0678791830a39dd407745bdce3be98",
+      "release_sha256": "0de16c04d71ebbaeea5621513f3896926539e8e02eb5e2fe38066d76a4edcbf8"
+    },
+    "results/logs/ollama-serve-rerun.log": {
+      "original_sha256": "998beda2979e1a7b686ed41dc56fb924b81404442016464a83d3359bf9b7dff2",
+      "release_sha256": "ffc26cc759d6558c95f0840b9f467ca82d6e85e8d186fe73f22cff7231b5bf4a"
+    },
+    "results/logs/ollama-serve-stage9-restart.log": {
+      "original_sha256": "b5b9ae375ab9eb1ca96f2048b69216e006097d1f367488240530cb7fd74aab01",
+      "release_sha256": "2909b0164ccf8f94e3002695b65db9d72635a39436151fd38386899e3e067c94"
+    },
+    "results/logs/ollama-serve-stage9.log": {
+      "original_sha256": "ca61abbc48c408fe94fa4c9307355757f0ffd3d16a25df3ee770d16ed0dfa839",
+      "release_sha256": "98bbf662b04e5d553497b82699c43345ef99d40518df6d92ff26ad27ecc01e01"
+    },
+    "results/logs/ollama-serve.log": {
+      "original_sha256": "665d1694e9015c3ad9ed6982d6141236de2e04545fb350042a92d9f710fcc107",
+      "release_sha256": "ebca3163d887e2bd63ca7864b8c5fa39be65944b9708ac7a85c0217d8f943a86"
+    },
+    "results/logs/stage11-rerun-arm4.log": {
+      "original_sha256": "bcf831d5094d3937792cd9d8602dcce06c128f9cb90484b98866ed608f4c42f2",
+      "release_sha256": "139ff59694ee03650ba7030f9a318c1a0300126b2155d8937c24eb6b362210b1"
+    },
+    "results/logs/stage11-rerun.log": {
+      "original_sha256": "82d8462485510ce65cc871ba7a901b5cb68d9c1c89fb6bdb140d5429959eeac6",
+      "release_sha256": "bb0e9cc58c49bfbb483dfc234c3ba73118ffe42bfde0f000e8eceb22d4c74799"
+    },
+    "results/logs/stage9-main-resume.log": {
+      "original_sha256": "69030ffde29d2de61bbfc973e6d7d101df28ab5b9da6d30c7fa4c9fbd80e41fb",
+      "release_sha256": "918eadc05ddbd2d2df71269918880133fe4d457670d1b7fae10b55a581b5fa28"
+    },
+    "results/logs/stage9-main.log": {
+      "original_sha256": "d5361c464084e4f8570e086cd16a3c5f3bc2e57d2c8e984eba2982efd4fed00b",
+      "release_sha256": "181076fa48c23cb5f9e4579808ee28dd12f7a9e590cec09e056aef5bb82afc2f"
+    },
+    "results/main-a1-sealedparse-validation.json": {
+      "original_sha256": "0b8e290d3cbe9f18cc5a2ff2672ab5d42f6af2dec36e6915337df5924be2768a",
+      "release_sha256": "a8a34665045e96c8ea04b4d43bfdcfdddbab8f7dcaf6719b108cd821ec6f00fe"
+    },
+    "results/main-a1-validation.json": {
+      "original_sha256": "773d598bb8ccdd8313103ba351d1af980c294943ff5b872530c610be05b64264",
+      "release_sha256": "42ac9fbb4a7832d5b309c35f41abffabf2f958f62c3bbffac2ba5e8035e25c50"
+    },
+    "results/main-validation.json": {
+      "original_sha256": "7eaeacfb72224ab5b7cf09484a464080b5af8480416c90b53d2c2587fbe68c2f",
+      "release_sha256": "a64e9661fc94ebe0c427258450bb671134cbfa52e423f3d4bd8dfa1c83838c41"
+    },
+    "results/rerun-a1-sealedparse-validation.json": {
+      "original_sha256": "d72b5d61989df5b2d9a82b94a37c0aa4b37db1eb8f17b090670bc2eeeba48ab3",
+      "release_sha256": "2659bf3b8c037fe1e12738b4caf5a19e405582563f01196d27fdc20fdbdf77b9"
+    },
+    "results/rerun-a1-validation.json": {
+      "original_sha256": "496dabd0218ba6640bcfe689b45551e21c53ee54b3afabde080c8a26f331961b",
+      "release_sha256": "177ff83e75286c5545712648547e73b5af0a1d26c302bdd453460531b5f219d9"
+    },
+    "results/rerun-progress-3of4.json": {
+      "original_sha256": "6108f1a027d24d3c9769dc0257ceeffbc050e1b5c459511c048ad7e838e99261",
+      "release_sha256": "c4d3fd10d70495f659d81315d6e99ba10018de2583eca1aa0e66c894fdbfb88b"
+    },
+    "results/rerun-validation.json": {
+      "original_sha256": "4a9c5731a0221f571d9223b33b4d1e509fdad397e68b1af4bbce25a13ed1c4d4",
+      "release_sha256": "b019aa09d19c8468d62971111e38ab3d81b0e46fdf813ef2fbcd7b0885e01398"
+    }
+  },
+  "notice": "Original validation hashes and scientific files are preserved. These pairs verify only path-redacted publication copies, not original execution seals. Private workstation receipts are not included.",
+  "numeric_boolean_structure_equal": [
+    "results/a2-main-r2-validation.json",
+    "results/a2-main-validation.json",
+    "results/a2-rerun-validation.json",
+    "results/extension-run-a2.json",
+    "results/main-a1-sealedparse-validation.json",
+    "results/main-a1-validation.json",
+    "results/main-validation.json",
+    "results/rerun-a1-sealedparse-validation.json",
+    "results/rerun-a1-validation.json",
+    "results/rerun-progress-3of4.json",
+    "results/rerun-validation.json"
+  ],
+  "schema": 1,
+  "scope": "publication-path-redaction"
+}

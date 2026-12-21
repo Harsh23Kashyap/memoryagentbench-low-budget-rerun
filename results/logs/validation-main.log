@@ -1,0 +1,17 @@
+{
+ "passed": true,
+ "failed": [],
+ "corruptions_rejected": 13,
+ "of": 13,
+ "primary": {
+  "point": 0.07444444444444445,
+  "ci95": [
+   -0.006666666666666665,
+   0.15555555555555556
+  ],
+  "n": 180,
+  "verdict": "inconclusive",
+  "paper_gap": 0.09,
+  "paper_gap_inside_ci": true
+ }
+}

@@ -1,0 +1,211 @@
+{
+ "command": "fresh venv /tmp/s280-a2rerun/.venv from environment/uv.lock (uv sync --frozen --no-cache), scripts/run_a2.py --out a2-rerun through prt heavy, then scripts/analyze_a2.py --out a2-rerun; venv deleted after",
+ "server": "the shared Ollama 0.32.1 server at 127.0.0.1:11434 (not restarted), model digest prefix 845dbda0ea48",
+ "calls": 1980,
+ "in_both": 1980,
+ "identical_outputs": 1980,
+ "identical_prompts_and_seeds": 1980,
+ "conditions": {
+  "near_remove": {
+   "calls_main": 495,
+   "calls_rerun": 495,
+   "acc_main": 0.3838383838383838,
+   "acc_rerun": 0.3838383838383838,
+   "diff_points": 0.0
+  },
+  "far_remove": {
+   "calls_main": 495,
+   "calls_rerun": 495,
+   "acc_main": 0.5070707070707071,
+   "acc_rerun": 0.5070707070707071,
+   "diff_points": 0.0
+  },
+  "near_insert": {
+   "calls_main": 495,
+   "calls_rerun": 495,
+   "acc_main": 0.4626262626262626,
+   "acc_rerun": 0.4626262626262626,
+   "diff_points": 0.0
+  },
+  "far_insert": {
+   "calls_main": 495,
+   "calls_rerun": 495,
+   "acc_main": 0.4404040404040404,
+   "acc_rerun": 0.4404040404040404,
+   "diff_points": 0.0
+  }
+ },
+ "endpoints_main": {
+  "removal": {
+   "point": 0.12323232323232322,
+   "ci95": [
+    0.06262626262626261,
+    0.1878787878787879
+   ],
+   "n": 99,
+   "context_clustered": {
+    "ci95": [
+     0.041666666666666664,
+     0.25060240963855424
+    ],
+    "clusters": 3
+   },
+   "per_dataset": {
+    "nlu": {
+     "point": 0.25,
+     "ci95": [
+      0.10833333333333332,
+      0.4083333333333334
+     ],
+     "n": 24
+    },
+    "trec_coarse": {
+     "point": 0.10285714285714284,
+     "ci95": [
+      0.017142857142857144,
+      0.2057142857142857
+     ],
+     "n": 35
+    },
+    "trec_fine": {
+     "point": 0.065,
+     "ci95": [
+      -0.025,
+      0.16
+     ],
+     "n": 40
+    }
+   }
+  },
+  "insertion": {
+   "point": 0.022222222222222223,
+   "ci95": [
+    -0.0020202020202020185,
+    0.050505050505050504
+   ],
+   "n": 99,
+   "context_clustered": {
+    "ci95": [
+     -0.006382978723404252,
+     0.06808752417794968
+    ],
+    "clusters": 3
+   },
+   "per_dataset": {
+    "nlu": {
+     "point": 0.05833333333333333,
+     "ci95": [
+      0.0,
+      0.15
+     ],
+     "n": 24
+    },
+    "trec_coarse": {
+     "point": 1.5860328923216522e-18,
+     "ci95": [
+      -0.03428571428571428,
+      0.02857142857142857
+     ],
+     "n": 35
+    },
+    "trec_fine": {
+     "point": 0.02,
+     "ci95": [
+      -0.010000000000000004,
+      0.05500000000000001
+     ],
+     "n": 40
+    }
+   }
+  }
+ },
+ "endpoints_rerun": {
+  "removal": {
+   "point": 0.12323232323232322,
+   "ci95": [
+    0.06262626262626261,
+    0.1878787878787879
+   ],
+   "n": 99,
+   "context_clustered": {
+    "ci95": [
+     0.041666666666666664,
+     0.25060240963855424
+    ],
+    "clusters": 3
+   },
+   "per_dataset": {
+    "nlu": {
+     "point": 0.25,
+     "ci95": [
+      0.10833333333333332,
+      0.4083333333333334
+     ],
+     "n": 24
+    },
+    "trec_coarse": {
+     "point": 0.10285714285714284,
+     "ci95": [
+      0.017142857142857144,
+      0.2057142857142857
+     ],
+     "n": 35
+    },
+    "trec_fine": {
+     "point": 0.065,
+     "ci95": [
+      -0.025,
+      0.16
+     ],
+     "n": 40
+    }
+   }
+  },
+  "insertion": {
+   "point": 0.022222222222222223,
+   "ci95": [
+    -0.0020202020202020185,
+    0.050505050505050504
+   ],
+   "n": 99,
+   "context_clustered": {
+    "ci95": [
+     -0.006382978723404252,
+     0.06808752417794968
+    ],
+    "clusters": 3
+   },
+   "per_dataset": {
+    "nlu": {
+     "point": 0.05833333333333333,
+     "ci95": [
+      0.0,
+      0.15
+     ],
+     "n": 24
+    },
+    "trec_coarse": {
+     "point": 1.5860328923216522e-18,
+     "ci95": [
+      -0.03428571428571428,
+      0.02857142857142857
+     ],
+     "n": 35
+    },
+    "trec_fine": {
+     "point": 0.02,
+     "ci95": [
+      -0.010000000000000004,
+      0.05500000000000001
+     ],
+     "n": 40
+    }
+   }
+  }
+ },
+ "reading_main": "(b) one direction only: removal effect above zero, the other not",
+ "reading_rerun": "(b) one direction only: removal effect above zero, the other not",
+ "tolerance": "each condition within 2 points, R and I within 2 points, reading unchanged (AMENDMENT-2.md)",
+ "matched": true,
+ "note": "every call has a fixed seed, so identical outputs show that the pipeline replays; this is not a measure of sampling noise"
+}

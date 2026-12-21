@@ -1,0 +1,173 @@
+{
+ "label": "amendment 1 run record (sealed AMENDMENT-1.md, results/freeze-a1.json sealed 2026-12-14T07:11:47+0530 before any amendment output)",
+ "calls": {
+  "main": 3000,
+  "rerun": 3000,
+  "window_check_dev": 120
+ },
+ "window_check": {
+  "identical_of_120": 120,
+  "primary": "A1-pooled"
+ },
+ "a1_pooled_primary_producer": {
+  "point_points": 1.08,
+  "ci95_points": [
+   -3.13,
+   5.37
+  ],
+  "n": 480,
+  "verdict": "inconclusive",
+  "paper_gap_points": 9.0,
+  "paper_gap_inside_ci": false
+ },
+ "a1_new_secondary_producer": {
+  "point_points": -2.73,
+  "ci95_points": [
+   -7.6,
+   2.27
+  ],
+  "n": 300,
+  "verdict": "inconclusive"
+ },
+ "per_dataset_producer": {
+  "banking77": {
+   "acc_lc": 64.25,
+   "acc_bm25": 70.5,
+   "gap": 6.25,
+   "ci95": [
+    -5.25,
+    18.0
+   ],
+   "n": 80,
+   "errors": 0
+  },
+  "clinc150": {
+   "acc_lc": 57.2,
+   "acc_bm25": 65.6,
+   "gap": 8.4,
+   "ci95": [
+    -2.2,
+    19.4
+   ],
+   "n": 100,
+   "errors": 0
+  },
+  "nlu": {
+   "acc_lc": 57.8,
+   "acc_bm25": 61.0,
+   "gap": 3.2,
+   "ci95": [
+    -7.2,
+    13.4
+   ],
+   "n": 100,
+   "errors": 0
+  },
+  "trec_coarse": {
+   "acc_lc": 70.4,
+   "acc_bm25": 63.2,
+   "gap": -7.2,
+   "ci95": [
+    -14.8,
+    0.2
+   ],
+   "n": 100,
+   "errors": 0
+  },
+  "trec_fine": {
+   "acc_lc": 25.4,
+   "acc_bm25": 21.2,
+   "gap": -4.2,
+   "ci95": [
+    -11.6,
+    3.2
+   ],
+   "n": 100,
+   "errors": 0
+  }
+ },
+ "mechanism_producer": {
+  "pooled_discordant_aligned": {
+   "point": 15.24,
+   "ci95": [
+    8.33,
+    22.02
+   ],
+   "n": 168
+  },
+  "pooled_concordant": {
+   "point": 0.38,
+   "ci95": [
+    -4.87,
+    5.51
+   ],
+   "n": 312,
+   "verdict": "inconclusive"
+  },
+  "new_discordant_aligned": {
+   "point": 12.53,
+   "ci95": [
+    4.24,
+    20.61
+   ],
+   "n": 99
+  },
+  "new_concordant": {
+   "point": -3.88,
+   "ci95": [
+    -9.65,
+    2.19
+   ],
+   "n": 201
+  }
+ },
+ "second_implementation": {
+  "record": "results/main-a1-validation.json",
+  "passed": false,
+  "failed_checks": [
+   "rescoring: lenient and strict flags equal an independent rescoring of every output",
+   "analysis-main-a1-pooled.json: 103 reported numbers equal the recomputation"
+  ],
+  "cause": "5 of 3,000 amendment outputs, TREC Coarse question 31, long-context arm, all read '4 label: 4' (gold 4). The sealed parser (src/mab_ttl.py label_parse, prefix match) scores them correct; the validator's reading of the PROTOCOL.md text ('label: N' or 'N' as the whole first line) scores them wrong. 0 other disagreements.",
+  "validator_pooled": {
+   "point": 1.29,
+   "ci95": [
+    -3.04,
+    5.58
+   ],
+   "verdict": "inconclusive"
+  },
+  "validator_new": {
+   "point": -2.4,
+   "ci95": [
+    -7.4,
+    2.6
+   ],
+   "verdict": "inconclusive"
+  },
+  "validator_new_discordant_aligned": {
+   "point": 11.52,
+   "ci95": [
+    3.03,
+    20.0
+   ]
+  },
+  "corruptions_rejected": 15,
+  "corruptions": 15,
+  "checks_passed": 178,
+  "checks": 180
+ },
+ "clean_rerun": {
+  "record": "results/rerun-a1.json",
+  "matched": true,
+  "identical_outputs": 2999,
+  "calls": 3000,
+  "identical_lenient_flags": 3000,
+  "rerun_validation_failed_checks": [
+   "rescoring: lenient and strict flags equal an independent rescoring of every output",
+   "analysis-rerun-a1-pooled.json: 103 reported numbers equal the recomputation"
+  ],
+  "rerun_corruptions_rejected": 15
+ },
+ "verdict_note": "A1-pooled is inconclusive under both parses (interval spans zero and its upper end passes the 5-point margin). The original 180-question verdict (inconclusive) stands as reported. Not yet written into FINDINGS.md or claims.json."
+}

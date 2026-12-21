@@ -1,0 +1,55 @@
+{
+ "label": "partial clean rerun, not a rerun result",
+ "status": "incomplete: 3 of 4 arms rerun; results/rerun.json not written",
+ "reason": "the fourth arm (CLINC150 BM25, 500 calls) waited in prt heavy from 07:23 to 07:57 because system swap stayed between 3.9 and 6.3 GB (over the 3 GB guard) while other packages held memory; the stage time box ran out and the wait was stopped at 07:57:48 before the arm started, so no rerun-clinc150-bm25-low directory exists",
+ "environment": "fresh venv environment/.venv-rerun (uv sync --frozen --no-cache, same uv.lock sha256 4631beda...), empty TIKTOKEN_CACHE_DIR, PYTHONPYCACHEPREFIX and PYTHONDONTWRITEBYTECODE=1, env -i, newly started Ollama 0.32.1 on 127.0.0.1:11434; tests/test_pipeline.py 12 passed in this environment (results/logs/rerun-tests.log)",
+ "command": "sh scripts/rerun_clean.sh (lines for arms 1 to 3 completed)",
+ "arms": {
+  "banking77/lc": {
+   "calls_main": 400,
+   "calls_rerun": 400,
+   "identical_prompts": 400,
+   "identical_outputs": 400,
+   "identical_correctness": 400,
+   "acc_main": 0.6425,
+   "acc_rerun": 0.6425,
+   "errors_rerun": 0,
+   "done": true,
+   "sha256_main": "b08b272e125ffce47e03c3a5808a492292249f2697c9ab6fdcb7a523657f279d",
+   "sha256_rerun": "1a509fb3f24d2fd29f82999e62d63c32c39c09ef310725c324c8b34fd3da1c85"
+  },
+  "banking77/bm25": {
+   "calls_main": 400,
+   "calls_rerun": 400,
+   "identical_prompts": 400,
+   "identical_outputs": 400,
+   "identical_correctness": 400,
+   "acc_main": 0.705,
+   "acc_rerun": 0.705,
+   "errors_rerun": 0,
+   "done": true,
+   "sha256_main": "60c86173574df5cfa3e03eaa72ebd62fd286038f030dd98f28caded7e6de08bc",
+   "sha256_rerun": "7315fe451878adffe056831ef6db95e6eef8f7af1ee2e3739219ab3b5aa8d0dd"
+  },
+  "clinc150/lc": {
+   "calls_main": 500,
+   "calls_rerun": 500,
+   "identical_prompts": 500,
+   "identical_outputs": 500,
+   "identical_correctness": 500,
+   "acc_main": 0.5720000000000001,
+   "acc_rerun": 0.5720000000000001,
+   "errors_rerun": 0,
+   "done": true,
+   "sha256_main": "b9f9473ca35ce495e197e6ffc6e65186d48a91ae9522d6aec29541abaebb5656",
+   "sha256_rerun": "3c7401ef85501270dd38aec662585b03a05816db2c3c5c08b73b495935a93588"
+  }
+ },
+ "unrun": [
+  "cd ../../toolkit && command env -i HOME=$HOME PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin LANG=en_US.UTF-8 TIKTOKEN_CACHE_DIR=<pkg>/private/rerun-fresh/tiktoken PYTHONPYCACHEPREFIX=<pkg>/private/rerun-fresh/pycache PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 python3 -m prt heavy -- <pkg>/environment/.venv-rerun/bin/python <pkg>/scripts/run_arm.py --dataset clinc150 --arm bm25 --budget low --qi 0-99 --repeats 5 --out rerun-clinc150-bm25-low",
+  "the analyze.py line of scripts/rerun_clean.sh (writes results/analysis-rerun.json)",
+  "environment/.venv-rerun/bin/python -B validate/validate_ttl.py rerun rerun",
+  "environment/.venv-rerun/bin/python -B validate/compare_rerun.py"
+ ],
+ "written": "2026-12-09T07:58:17+0530"
+}

@@ -1,0 +1,203 @@
+{
+ "label": "clean rerun",
+ "environment": "fresh venv environment/.venv-rerun from uv.lock with uv sync --frozen --no-cache; empty TIKTOKEN_CACHE_DIR (encoding downloaded again); separate PYTHONPYCACHEPREFIX and PYTHONDONTWRITEBYTECODE=1; env -i with no credentials; newly started Ollama 0.32.1 server on 127.0.0.1:11434 with the model loaded cold; new run directories rerun-*",
+ "commands": [
+  "sh scripts/rerun_clean.sh",
+  "environment/.venv-rerun/bin/python -B validate/validate_ttl.py rerun rerun",
+  "environment/.venv-rerun/bin/python -B validate/compare_rerun.py"
+ ],
+ "inputs": {
+  "results/runs/main-banking77-lc-low/progress.jsonl": "b08b272e125ffce47e03c3a5808a492292249f2697c9ab6fdcb7a523657f279d",
+  "results/runs/rerun-banking77-lc-low/progress.jsonl": "1a509fb3f24d2fd29f82999e62d63c32c39c09ef310725c324c8b34fd3da1c85",
+  "results/runs/main-banking77-bm25-low/progress.jsonl": "60c86173574df5cfa3e03eaa72ebd62fd286038f030dd98f28caded7e6de08bc",
+  "results/runs/rerun-banking77-bm25-low/progress.jsonl": "7315fe451878adffe056831ef6db95e6eef8f7af1ee2e3739219ab3b5aa8d0dd",
+  "results/runs/main-clinc150-lc-low/progress.jsonl": "b9f9473ca35ce495e197e6ffc6e65186d48a91ae9522d6aec29541abaebb5656",
+  "results/runs/rerun-clinc150-lc-low/progress.jsonl": "3c7401ef85501270dd38aec662585b03a05816db2c3c5c08b73b495935a93588",
+  "results/runs/main-clinc150-bm25-low/progress.jsonl": "27fc0eeb09c895742d250182c077bcb799d4b64db311e3190a99c376f6766a0f",
+  "results/runs/rerun-clinc150-bm25-low/progress.jsonl": "ab160aeeb1aee4c709e0f9b77d0db194acb0cb9e795f7616426561d148ab7f6d"
+ },
+ "compared": [
+  "per-arm pooled lenient accuracy (4 arms)",
+  "recomputed.primary.point",
+  "recomputed.primary.verdict",
+  "prompt_sha256 per call",
+  "rerun validation passed"
+ ],
+ "excluded_fields": [
+  "timings (seconds, total_ms, prompt_eval_ms)",
+  "started and finished times"
+ ],
+ "tolerances": {
+  "arm_accuracy_abs": 0.02,
+  "primary_gap_abs": 0.02,
+  "primary_verdict": "unchanged",
+  "prompts": "identical"
+ },
+ "matched": true,
+ "differences": [],
+ "arms": {
+  "banking77/lc": {
+   "calls_main": 400,
+   "calls_rerun": 400,
+   "same_keys": 400,
+   "identical_prompts": 400,
+   "identical_outputs": 400,
+   "identical_correctness": 400,
+   "acc_main": 0.6425,
+   "acc_rerun": 0.6425,
+   "abs_diff": 0.0,
+   "within_tolerance": true
+  },
+  "banking77/bm25": {
+   "calls_main": 400,
+   "calls_rerun": 400,
+   "same_keys": 400,
+   "identical_prompts": 400,
+   "identical_outputs": 400,
+   "identical_correctness": 400,
+   "acc_main": 0.705,
+   "acc_rerun": 0.705,
+   "abs_diff": 0.0,
+   "within_tolerance": true
+  },
+  "clinc150/lc": {
+   "calls_main": 500,
+   "calls_rerun": 500,
+   "same_keys": 500,
+   "identical_prompts": 500,
+   "identical_outputs": 500,
+   "identical_correctness": 500,
+   "acc_main": 0.5720000000000001,
+   "acc_rerun": 0.5720000000000001,
+   "abs_diff": 0.0,
+   "within_tolerance": true
+  },
+  "clinc150/bm25": {
+   "calls_main": 500,
+   "calls_rerun": 500,
+   "same_keys": 500,
+   "identical_prompts": 500,
+   "identical_outputs": 500,
+   "identical_correctness": 500,
+   "acc_main": 0.6560000000000001,
+   "acc_rerun": 0.6560000000000001,
+   "abs_diff": 0.0,
+   "within_tolerance": true
+  }
+ },
+ "primary": {
+  "main": {
+   "point": 0.07444444444444445,
+   "ci95": [
+    -0.006666666666666665,
+    0.15555555555555556
+   ],
+   "n": 180,
+   "verdict": "inconclusive",
+   "paper_gap": 0.09,
+   "paper_gap_inside_ci": true
+  },
+  "rerun": {
+   "point": 0.07444444444444445,
+   "ci95": [
+    -0.006666666666666665,
+    0.15555555555555556
+   ],
+   "n": 180,
+   "verdict": "inconclusive",
+   "paper_gap": 0.09,
+   "paper_gap_inside_ci": true
+  },
+  "abs_diff": 0.0,
+  "within_tolerance": true,
+  "verdict_unchanged": true
+ },
+ "secondary_reported_not_gated": {
+  "banking77": {
+   "gap": [
+    0.0625,
+    0.0625
+   ],
+   "concordant": [
+    0.06086956521739132,
+    0.06086956521739132
+   ],
+   "discordant_aligned": [
+    0.2882352941176471,
+    0.2882352941176471
+   ],
+   "flip_share_lc": [
+    0.1125,
+    0.1125
+   ],
+   "flip_share_bm25": [
+    0.1,
+    0.1
+   ]
+  },
+  "clinc150": {
+   "gap": [
+    0.084,
+    0.084
+   ],
+   "concordant": [
+    0.09538461538461539,
+    0.09538461538461539
+   ],
+   "discordant_aligned": [
+    0.09714285714285716,
+    0.09714285714285716
+   ],
+   "flip_share_lc": [
+    0.08,
+    0.08
+   ],
+   "flip_share_bm25": [
+    0.12,
+    0.12
+   ]
+  },
+  "mechanism": {
+   "concordant": {
+    "main": {
+     "point": 0.08108108108108109,
+     "ci95": [
+      -0.01981981981981982,
+      0.181981981981982
+     ],
+     "n": 111
+    },
+    "rerun": {
+     "point": 0.08108108108108109,
+     "ci95": [
+      -0.01981981981981982,
+      0.181981981981982
+     ],
+     "n": 111
+    }
+   },
+   "discordant_aligned": {
+    "main": {
+     "point": 0.19130434782608696,
+     "ci95": [
+      0.07246376811594203,
+      0.31014492753623185
+     ],
+     "n": 69
+    },
+    "rerun": {
+     "point": 0.19130434782608696,
+     "ci95": [
+      0.07246376811594203,
+      0.31014492753623185
+     ],
+     "n": 69
+    }
+   },
+   "concordant_verdict": [
+    "inconclusive",
+    "inconclusive"
+   ]
+  }
+ }
+}

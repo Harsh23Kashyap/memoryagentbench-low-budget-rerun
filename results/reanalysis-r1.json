@@ -1,0 +1,493 @@
+{
+ "label": "fix round 1 re-analysis of stored outputs (post-seal, descriptive and interval re-analysis, not a sealed test)",
+ "bootstrap_resamples": 10000,
+ "resampling_stream": 20261209,
+ "unit": "question; accuracy is the mean of 5 repeats, lenient parse",
+ "inputs": {
+  "results/runs/main-banking77-lc-low/progress.jsonl": "b08b272e125ffce47e03c3a5808a492292249f2697c9ab6fdcb7a523657f279d",
+  "results/runs/main-banking77-bm25-low/progress.jsonl": "60c86173574df5cfa3e03eaa72ebd62fd286038f030dd98f28caded7e6de08bc",
+  "results/runs/main-clinc150-lc-low/progress.jsonl": "b9f9473ca35ce495e197e6ffc6e65186d48a91ae9522d6aec29541abaebb5656",
+  "results/runs/main-clinc150-bm25-low/progress.jsonl": "27fc0eeb09c895742d250182c077bcb799d4b64db311e3190a99c376f6766a0f",
+  "results/runs/main-a1-nlu-lc-low/progress.jsonl": "842dbd5befdf4e0e2099fab6dfdb56e03e42f45b6876c74b9d82b92c00e1d56e",
+  "results/runs/main-a1-nlu-bm25-low/progress.jsonl": "1f30460e304b3458438d625fbaee58d71541b5a290c14c165e385620a2bdee68",
+  "results/runs/main-a1-trec_coarse-lc-low/progress.jsonl": "7c152600497e92086bea30edb2436ba7c1fc9521637d0be8ccbf99c98ded77e3",
+  "results/runs/main-a1-trec_coarse-bm25-low/progress.jsonl": "2a3a2cf2dedcc74e0f2b34090db00bc3e5d33fd6efe839e00f58a136cd315820",
+  "results/runs/main-a1-trec_fine-lc-low/progress.jsonl": "569cbdbfef74e4a3ead464d334927cc034b1e7ecb29abfb14ebb3a822b7584f9",
+  "results/runs/main-a1-trec_fine-bm25-low/progress.jsonl": "0e1ed828317c33ea154f3f7d1189262ac685b290244cee455808975d3ccb497e"
+ },
+ "heldout_discordant_99": {
+  "only_bm25_match": {
+   "label": "only the BM25 context holds the gold-label nearest example",
+   "n": 63,
+   "acc_bm25": 0.5301587301587303,
+   "acc_lc": 0.43492063492063493,
+   "gap_bm25_minus_lc": {
+    "point": 0.09523809523809523,
+    "ci95": [
+     0.0063492063492063405,
+     0.18412698412698414
+    ],
+    "n": 63,
+    "se": 0.04558867942898607
+   },
+   "per_dataset_n": {
+    "nlu": 14,
+    "trec_coarse": 21,
+    "trec_fine": 28
+   }
+  },
+  "only_lc_match": {
+   "label": "only the long-context window holds the gold-label nearest example",
+   "n": 36,
+   "acc_bm25": 0.40555555555555556,
+   "acc_lc": 0.5833333333333333,
+   "gap_bm25_minus_lc": {
+    "point": -0.17777777777777778,
+    "ci95": [
+     -0.33888888888888885,
+     -0.022222222222222223
+    ],
+    "n": 36,
+    "se": 0.08095486912744389
+   },
+   "per_dataset_n": {
+    "nlu": 10,
+    "trec_coarse": 14,
+    "trec_fine": 12
+   }
+  },
+  "aligned_question_level": {
+   "point": 0.12525252525252523,
+   "ci95": [
+    0.04444444444444444,
+    0.20611111111111038
+   ],
+   "n": 99,
+   "se": 0.04177032081890782
+  },
+  "aligned_context_clustered": {
+   "point": 0.12525252525252523,
+   "ci95": [
+    0.0063829787234042515,
+    0.29318181818181815
+   ],
+   "clusters": 3,
+   "note": "3 contexts; a percentile bootstrap over so few clusters is coarse and only bounds the spread"
+  },
+  "win_tie_loss_matched_arm": {
+   "matched_arm_better": 28,
+   "tied": 63,
+   "matched_arm_worse": 8,
+   "n": 99
+  },
+  "win_tie_loss_only_bm25_match": {
+   "matched_arm_better": 16,
+   "tied": 42,
+   "matched_arm_worse": 5,
+   "n": 63
+  },
+  "win_tie_loss_only_lc_match": {
+   "matched_arm_better": 12,
+   "tied": 21,
+   "matched_arm_worse": 3,
+   "n": 36
+  },
+  "interaction_gap_only_bm25_minus_gap_only_lc": {
+   "point": 0.27301587301587305,
+   "ci95": [
+    0.09206349206349207,
+    0.4531746031746031
+   ],
+   "n_only_bm25": 63,
+   "n_only_lc": 36
+  }
+ },
+ "sealed_discordant_69": {
+  "only_bm25_match": {
+   "label": "only the BM25 context holds the gold-label nearest example",
+   "n": 38,
+   "acc_bm25": 0.7210526315789473,
+   "acc_lc": 0.48947368421052634,
+   "gap_bm25_minus_lc": {
+    "point": 0.23157894736842108,
+    "ci95": [
+     0.047368421052631574,
+     0.42105263157894735
+    ],
+    "n": 38,
+    "se": 0.09447589039277923
+   },
+   "per_dataset_n": {
+    "banking77": 20,
+    "clinc150": 18
+   }
+  },
+  "only_lc_match": {
+   "label": "only the long-context window holds the gold-label nearest example",
+   "n": 31,
+   "acc_bm25": 0.7548387096774193,
+   "acc_lc": 0.896774193548387,
+   "gap_bm25_minus_lc": {
+    "point": -0.14193548387096772,
+    "ci95": [
+     -0.27741935483870966,
+     -0.01290322580645161
+    ],
+    "n": 31,
+    "se": 0.06893610248863033
+   },
+   "per_dataset_n": {
+    "banking77": 14,
+    "clinc150": 17
+   }
+  },
+  "aligned_question_level": {
+   "point": 0.19130434782608693,
+   "ci95": [
+    0.07246376811594206,
+    0.31014492753623185
+   ],
+   "n": 69,
+   "se": 0.060670670784914164
+  },
+  "aligned_context_clustered": {
+   "point": 0.19130434782608693,
+   "ci95": [
+    0.0057142857142857195,
+    0.3558983375959078
+   ],
+   "clusters": 2,
+   "note": "2 contexts; a percentile bootstrap over so few clusters is coarse and only bounds the spread"
+  },
+  "win_tie_loss_matched_arm": {
+   "matched_arm_better": 25,
+   "tied": 37,
+   "matched_arm_worse": 7,
+   "n": 69
+  },
+  "win_tie_loss_only_bm25_match": {
+   "matched_arm_better": 17,
+   "tied": 15,
+   "matched_arm_worse": 6,
+   "n": 38
+  },
+  "win_tie_loss_only_lc_match": {
+   "matched_arm_better": 8,
+   "tied": 22,
+   "matched_arm_worse": 1,
+   "n": 31
+  },
+  "interaction_gap_only_bm25_minus_gap_only_lc": {
+   "point": 0.37351443123938877,
+   "ci95": [
+    0.1444736842105263,
+    0.6011884550084889
+   ],
+   "n_only_bm25": 38,
+   "n_only_lc": 31
+  }
+ },
+ "a1_new_300": {
+  "question_level": {
+   "point": -0.02733333333333333,
+   "ci95": [
+    -0.076,
+    0.022666666666666658
+   ],
+   "n": 300,
+   "se": 0.025027532340820988
+  },
+  "context_clustered": {
+   "point": -0.02733333333333333,
+   "ci95": [
+    -0.09066666666666667,
+    0.04666666666666667
+   ],
+   "clusters": 3,
+   "note": "3 contexts; a percentile bootstrap over so few clusters is coarse and only bounds the spread"
+  }
+ },
+ "a1_pooled_480": {
+  "question_level": {
+   "point": 0.010833333333333339,
+   "ci95": [
+    -0.031260416666666666,
+    0.05374999999999999
+   ],
+   "n": 480,
+   "se": 0.021732821553066516
+  },
+  "context_clustered": {
+   "point": 0.010833333333333339,
+   "ci95": [
+    -0.05416666666666667,
+    0.0825
+   ],
+   "clusters": 5,
+   "note": "5 contexts; a percentile bootstrap over so few clusters is coarse and only bounds the spread"
+  }
+ },
+ "sealed_180": {
+  "question_level": {
+   "point": 0.07444444444444445,
+   "ci95": [
+    -0.005583333333333315,
+    0.15555555555555556
+   ],
+   "n": 180,
+   "se": 0.04149973072112018
+  },
+  "context_clustered": {
+   "point": 0.07444444444444445,
+   "ci95": [
+    -0.007499999999999995,
+    0.15625
+   ],
+   "clusters": 2,
+   "note": "2 contexts; a percentile bootstrap over so few clusters is coarse and only bounds the spread"
+  }
+ },
+ "banking77_80": {
+  "point": 0.0625,
+  "ci95": [
+   -0.052500000000000005,
+   0.18
+  ],
+  "n": 80,
+  "se": 0.059987905438345555
+ },
+ "pool_heterogeneity_480": {
+  "per_dataset_gap": {
+   "banking77": {
+    "point": 0.0625,
+    "ci95": [
+     -0.052500000000000005,
+     0.18
+    ],
+    "se": 0.059987905438345555,
+    "n": 80
+   },
+   "clinc150": {
+    "point": 0.084,
+    "ci95": [
+     -0.022000000000000006,
+     0.19399999999999998
+    ],
+    "se": 0.05577894736311267,
+    "n": 100
+   },
+   "nlu": {
+    "point": 0.032,
+    "ci95": [
+     -0.07200000000000001,
+     0.134
+    ],
+    "se": 0.05290033300351888,
+    "n": 100
+   },
+   "trec_coarse": {
+    "point": -0.072,
+    "ci95": [
+     -0.148,
+     0.0019999999999999974
+    ],
+    "se": 0.03787592167253827,
+    "n": 100
+   },
+   "trec_fine": {
+    "point": -0.041999999999999996,
+    "ci95": [
+     -0.11600000000000002,
+     0.031999999999999994
+    ],
+    "se": 0.03796584594482034,
+    "n": 100
+   }
+  },
+  "cochran_q": 8.320923313173479,
+  "df": 4,
+  "p_chi2": 0.08050502994147976,
+  "i_squared": 0.5192841167437152,
+  "range": [
+   -0.072,
+   0.084
+  ]
+ },
+ "oracle_router": {
+  "a1_pooled_480": {
+   "best_fixed_arm": "bm25",
+   "acc_best_fixed": 0.5570833333333333,
+   "acc_bm25": 0.5570833333333333,
+   "acc_lc": 0.54625,
+   "per_dataset": {
+    "banking77": {
+     "acc_bm25": 0.705,
+     "acc_lc": 0.6425
+    },
+    "clinc150": {
+     "acc_bm25": 0.6560000000000001,
+     "acc_lc": 0.5720000000000001
+    },
+    "nlu": {
+     "acc_bm25": 0.61,
+     "acc_lc": 0.578
+    },
+    "trec_coarse": {
+     "acc_bm25": 0.632,
+     "acc_lc": 0.7040000000000001
+    },
+    "trec_fine": {
+     "acc_bm25": 0.212,
+     "acc_lc": 0.254
+    }
+   },
+   "headroom_in_sample_oracle": {
+    "point": 0.13041666666666668,
+    "ci95": [
+     0.10375,
+     0.15874999999999997
+    ],
+    "n": 480,
+    "se": 0.013981089474858486
+   },
+   "headroom_split_repeat_oracle": {
+    "point": 0.121875,
+    "ci95": [
+     0.09479166666666666,
+     0.15
+    ],
+    "n": 480,
+    "se": 0.014023744938029699
+   },
+   "split_repeat_fixed_arm_acc_on_repeats_3_4": 0.5614583333333333,
+   "headroom_gold_label_match_router": {
+    "point": 0.022500000000000003,
+    "ci95": [
+     0.007499999999999999,
+     0.03875
+    ],
+    "n": 480,
+    "se": 0.008074888787562604
+   },
+   "notes": [
+    "in-sample oracle picks the better arm per question on the same 5 repeats it is scored on, so it is an upper bound inflated by sampling noise",
+    "split-repeat oracle picks on repeats 0 to 2 and is scored on repeats 3 and 4; ties go to the best fixed arm",
+    "the match router needs the gold label (nearest-example match), so it is an oracle diagnostic, not a usable rule"
+   ]
+  },
+  "a1_new_300": {
+   "best_fixed_arm": "lc",
+   "acc_best_fixed": 0.512,
+   "acc_bm25": 0.4846666666666667,
+   "acc_lc": 0.512,
+   "per_dataset": {
+    "nlu": {
+     "acc_bm25": 0.61,
+     "acc_lc": 0.578
+    },
+    "trec_coarse": {
+     "acc_bm25": 0.632,
+     "acc_lc": 0.7040000000000001
+    },
+    "trec_fine": {
+     "acc_bm25": 0.212,
+     "acc_lc": 0.254
+    }
+   },
+   "headroom_in_sample_oracle": {
+    "point": 0.10066666666666667,
+    "ci95": [
+     0.07133333333333333,
+     0.13134999999999977
+    ],
+    "n": 300,
+    "se": 0.015227979266166888
+   },
+   "headroom_split_repeat_oracle": {
+    "point": 0.08833333333333333,
+    "ci95": [
+     0.058333333333333334,
+     0.12
+    ],
+    "n": 300,
+    "se": 0.015858197115982468
+   },
+   "split_repeat_fixed_arm_acc_on_repeats_3_4": 0.505,
+   "headroom_gold_label_match_router": {
+    "point": 0.02,
+    "ci95": [
+     -2.2296979077888478e-18,
+     0.041333333333333326
+    ],
+    "n": 300,
+    "se": 0.010591475069915328
+   },
+   "notes": [
+    "in-sample oracle picks the better arm per question on the same 5 repeats it is scored on, so it is an upper bound inflated by sampling noise",
+    "split-repeat oracle picks on repeats 0 to 2 and is scored on repeats 3 and 4; ties go to the best fixed arm",
+    "the match router needs the gold label (nearest-example match), so it is an oracle diagnostic, not a usable rule"
+   ]
+  }
+ },
+ "scope": {
+  "runs": {
+   "main-banking77-lc-low": {
+    "calls": 400,
+    "unique_seeds": 400,
+    "max_prompt_eval_count": 4493
+   },
+   "main-banking77-bm25-low": {
+    "calls": 400,
+    "unique_seeds": 400,
+    "max_prompt_eval_count": 4521
+   },
+   "main-clinc150-lc-low": {
+    "calls": 500,
+    "unique_seeds": 500,
+    "max_prompt_eval_count": 4593
+   },
+   "main-clinc150-bm25-low": {
+    "calls": 500,
+    "unique_seeds": 500,
+    "max_prompt_eval_count": 10062
+   },
+   "main-a1-nlu-lc-low": {
+    "calls": 500,
+    "unique_seeds": 500,
+    "max_prompt_eval_count": 4476
+   },
+   "main-a1-nlu-bm25-low": {
+    "calls": 500,
+    "unique_seeds": 500,
+    "max_prompt_eval_count": 4424
+   },
+   "main-a1-trec_coarse-lc-low": {
+    "calls": 500,
+    "unique_seeds": 500,
+    "max_prompt_eval_count": 4247
+   },
+   "main-a1-trec_coarse-bm25-low": {
+    "calls": 500,
+    "unique_seeds": 500,
+    "max_prompt_eval_count": 4303
+   },
+   "main-a1-trec_fine-lc-low": {
+    "calls": 500,
+    "unique_seeds": 500,
+    "max_prompt_eval_count": 4431
+   },
+   "main-a1-trec_fine-bm25-low": {
+    "calls": 500,
+    "unique_seeds": 500,
+    "max_prompt_eval_count": 4531
+   }
+  },
+  "trec_question_overlap": {
+   "coarse_questions": 100,
+   "fine_questions": 100,
+   "shared_question_sha256": 100
+  },
+  "seed_scope": "seed = 1000 x (repeat + 1) + question index; unique within each run directory; the same seed recurs across the two arms of a dataset by design (paired) and across datasets for equal question indices",
+  "max_prompt_eval_count_all_a1_runs": 4531
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "rule": "AMENDMENT-1.md item 4: all 120 identical -> A1-pooled (480) primary; else A1-new (300) primary",
+ "checked": "2026-12-14",
+ "per_arm": {
+  "lc": {
+   "calls": 60,
+   "matched": 60,
+   "identical_outputs": 60,
+   "identical_prompts": 60,
+   "same_correctness": 60,
+   "errors": 0
+  },
+  "bm25": {
+   "calls": 60,
+   "matched": 60,
+   "identical_outputs": 60,
+   "identical_prompts": 60,
+   "same_correctness": 60,
+   "errors": 0
+  }
+ },
+ "identical_of_120": 120,
+ "passed": true,
+ "primary": "A1-pooled"
+}

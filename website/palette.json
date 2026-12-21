@@ -1,0 +1,568 @@
+{
+ "pairs": [
+  {
+   "name": "light: text on bg",
+   "fg": "#1B2224",
+   "bg": "#F0F4F6",
+   "kind": "text"
+  },
+  {
+   "name": "light: muted text on bg",
+   "fg": "#404A4D",
+   "bg": "#F0F4F6",
+   "kind": "text"
+  },
+  {
+   "name": "light: link on bg",
+   "fg": "#395760",
+   "bg": "#F0F4F6",
+   "kind": "text"
+  },
+  {
+   "name": "light: long-context mark on bg",
+   "fg": "#9A6326",
+   "bg": "#F0F4F6",
+   "kind": "ui"
+  },
+  {
+   "name": "light: BM25 mark on bg",
+   "fg": "#3B6CB7",
+   "bg": "#F0F4F6",
+   "kind": "ui"
+  },
+  {
+   "name": "light: other-example tick on bg",
+   "fg": "#707B7E",
+   "bg": "#F0F4F6",
+   "kind": "ui"
+  },
+  {
+   "name": "light: focus ring on bg",
+   "fg": "#496E79",
+   "bg": "#F0F4F6",
+   "kind": "ui"
+  },
+  {
+   "name": "light: text on surface",
+   "fg": "#1B2224",
+   "bg": "#E1E7E9",
+   "kind": "text"
+  },
+  {
+   "name": "light: muted text on surface",
+   "fg": "#404A4D",
+   "bg": "#E1E7E9",
+   "kind": "text"
+  },
+  {
+   "name": "light: link on surface",
+   "fg": "#395760",
+   "bg": "#E1E7E9",
+   "kind": "text"
+  },
+  {
+   "name": "light: long-context mark on surface",
+   "fg": "#9A6326",
+   "bg": "#E1E7E9",
+   "kind": "ui"
+  },
+  {
+   "name": "light: BM25 mark on surface",
+   "fg": "#3B6CB7",
+   "bg": "#E1E7E9",
+   "kind": "ui"
+  },
+  {
+   "name": "light: other-example tick on surface",
+   "fg": "#707B7E",
+   "bg": "#E1E7E9",
+   "kind": "ui"
+  },
+  {
+   "name": "light: focus ring on surface",
+   "fg": "#496E79",
+   "bg": "#E1E7E9",
+   "kind": "ui"
+  },
+  {
+   "name": "light: text on card",
+   "fg": "#1B2224",
+   "bg": "#F8FBFC",
+   "kind": "text"
+  },
+  {
+   "name": "light: muted text on card",
+   "fg": "#404A4D",
+   "bg": "#F8FBFC",
+   "kind": "text"
+  },
+  {
+   "name": "light: link on card",
+   "fg": "#395760",
+   "bg": "#F8FBFC",
+   "kind": "text"
+  },
+  {
+   "name": "light: long-context mark on card",
+   "fg": "#9A6326",
+   "bg": "#F8FBFC",
+   "kind": "ui"
+  },
+  {
+   "name": "light: BM25 mark on card",
+   "fg": "#3B6CB7",
+   "bg": "#F8FBFC",
+   "kind": "ui"
+  },
+  {
+   "name": "light: other-example tick on card",
+   "fg": "#707B7E",
+   "bg": "#F8FBFC",
+   "kind": "ui"
+  },
+  {
+   "name": "light: focus ring on card",
+   "fg": "#496E79",
+   "bg": "#F8FBFC",
+   "kind": "ui"
+  },
+  {
+   "name": "light: primary button label",
+   "fg": "#F8FBFC",
+   "bg": "#496E79",
+   "kind": "text"
+  },
+  {
+   "name": "light: tonal button label",
+   "fg": "#1C292D",
+   "bg": "#D1E1E6",
+   "kind": "text"
+  },
+  {
+   "name": "light: pressed segment label",
+   "fg": "#F8FBFC",
+   "bg": "#1B2224",
+   "kind": "text"
+  },
+  {
+   "name": "dark: text on bg",
+   "fg": "#F0F4F6",
+   "bg": "#0F1517",
+   "kind": "text"
+  },
+  {
+   "name": "dark: muted text on bg",
+   "fg": "#BCC4C7",
+   "bg": "#0F1517",
+   "kind": "text"
+  },
+  {
+   "name": "dark: link on bg",
+   "fg": "#93B5C0",
+   "bg": "#0F1517",
+   "kind": "text"
+  },
+  {
+   "name": "dark: long-context mark on bg",
+   "fg": "#B57A35",
+   "bg": "#0F1517",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: BM25 mark on bg",
+   "fg": "#5F86D6",
+   "bg": "#0F1517",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: other-example tick on bg",
+   "fg": "#707B7E",
+   "bg": "#0F1517",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: focus ring on bg",
+   "fg": "#93B5C0",
+   "bg": "#0F1517",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: text on surface",
+   "fg": "#F0F4F6",
+   "bg": "#1B2224",
+   "kind": "text"
+  },
+  {
+   "name": "dark: muted text on surface",
+   "fg": "#BCC4C7",
+   "bg": "#1B2224",
+   "kind": "text"
+  },
+  {
+   "name": "dark: link on surface",
+   "fg": "#93B5C0",
+   "bg": "#1B2224",
+   "kind": "text"
+  },
+  {
+   "name": "dark: long-context mark on surface",
+   "fg": "#B57A35",
+   "bg": "#1B2224",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: BM25 mark on surface",
+   "fg": "#5F86D6",
+   "bg": "#1B2224",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: other-example tick on surface",
+   "fg": "#707B7E",
+   "bg": "#1B2224",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: focus ring on surface",
+   "fg": "#93B5C0",
+   "bg": "#1B2224",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: text on card",
+   "fg": "#F0F4F6",
+   "bg": "#222B2E",
+   "kind": "text"
+  },
+  {
+   "name": "dark: muted text on card",
+   "fg": "#BCC4C7",
+   "bg": "#222B2E",
+   "kind": "text"
+  },
+  {
+   "name": "dark: link on card",
+   "fg": "#93B5C0",
+   "bg": "#222B2E",
+   "kind": "text"
+  },
+  {
+   "name": "dark: long-context mark on card",
+   "fg": "#B57A35",
+   "bg": "#222B2E",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: BM25 mark on card",
+   "fg": "#5F86D6",
+   "bg": "#222B2E",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: other-example tick on card",
+   "fg": "#707B7E",
+   "bg": "#222B2E",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: focus ring on card",
+   "fg": "#93B5C0",
+   "bg": "#222B2E",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: primary button label",
+   "fg": "#0F1517",
+   "bg": "#93B5C0",
+   "kind": "text"
+  },
+  {
+   "name": "dark: tonal button label",
+   "fg": "#E7EFF1",
+   "bg": "#2D444B",
+   "kind": "text"
+  },
+  {
+   "name": "dark: pressed segment label",
+   "fg": "#222B2E",
+   "bg": "#F0F4F6",
+   "kind": "text"
+  },
+  {
+   "name": "inverse band light: text on bg",
+   "fg": "#F0F4F6",
+   "bg": "#1B2224",
+   "kind": "text"
+  },
+  {
+   "name": "inverse band light: muted text on bg",
+   "fg": "#BCC4C7",
+   "bg": "#1B2224",
+   "kind": "text"
+  },
+  {
+   "name": "inverse band light: link on bg",
+   "fg": "#93B5C0",
+   "bg": "#1B2224",
+   "kind": "text"
+  },
+  {
+   "name": "inverse band light: long-context mark on bg",
+   "fg": "#B57A35",
+   "bg": "#1B2224",
+   "kind": "ui"
+  },
+  {
+   "name": "inverse band light: BM25 mark on bg",
+   "fg": "#5F86D6",
+   "bg": "#1B2224",
+   "kind": "ui"
+  },
+  {
+   "name": "inverse band light: other-example tick on bg",
+   "fg": "#707B7E",
+   "bg": "#1B2224",
+   "kind": "ui"
+  },
+  {
+   "name": "inverse band light: focus ring on bg",
+   "fg": "#93B5C0",
+   "bg": "#1B2224",
+   "kind": "ui"
+  },
+  {
+   "name": "inverse band light: text on surface",
+   "fg": "#F0F4F6",
+   "bg": "#293133",
+   "kind": "text"
+  },
+  {
+   "name": "inverse band light: muted text on surface",
+   "fg": "#BCC4C7",
+   "bg": "#293133",
+   "kind": "text"
+  },
+  {
+   "name": "inverse band light: link on surface",
+   "fg": "#93B5C0",
+   "bg": "#293133",
+   "kind": "text"
+  },
+  {
+   "name": "inverse band light: long-context mark on surface",
+   "fg": "#B57A35",
+   "bg": "#293133",
+   "kind": "ui"
+  },
+  {
+   "name": "inverse band light: BM25 mark on surface",
+   "fg": "#5F86D6",
+   "bg": "#293133",
+   "kind": "ui"
+  },
+  {
+   "name": "inverse band light: other-example tick on surface",
+   "fg": "#707B7E",
+   "bg": "#293133",
+   "kind": "ui"
+  },
+  {
+   "name": "inverse band light: focus ring on surface",
+   "fg": "#93B5C0",
+   "bg": "#293133",
+   "kind": "ui"
+  },
+  {
+   "name": "inverse band light: text on card",
+   "fg": "#F0F4F6",
+   "bg": "#222B2E",
+   "kind": "text"
+  },
+  {
+   "name": "inverse band light: muted text on card",
+   "fg": "#BCC4C7",
+   "bg": "#222B2E",
+   "kind": "text"
+  },
+  {
+   "name": "inverse band light: link on card",
+   "fg": "#93B5C0",
+   "bg": "#222B2E",
+   "kind": "text"
+  },
+  {
+   "name": "inverse band light: long-context mark on card",
+   "fg": "#B57A35",
+   "bg": "#222B2E",
+   "kind": "ui"
+  },
+  {
+   "name": "inverse band light: BM25 mark on card",
+   "fg": "#5F86D6",
+   "bg": "#222B2E",
+   "kind": "ui"
+  },
+  {
+   "name": "inverse band light: other-example tick on card",
+   "fg": "#707B7E",
+   "bg": "#222B2E",
+   "kind": "ui"
+  },
+  {
+   "name": "inverse band light: focus ring on card",
+   "fg": "#93B5C0",
+   "bg": "#222B2E",
+   "kind": "ui"
+  },
+  {
+   "name": "inverse band light: primary button label",
+   "fg": "#0F1517",
+   "bg": "#93B5C0",
+   "kind": "text"
+  },
+  {
+   "name": "inverse band light: pressed segment label",
+   "fg": "#222B2E",
+   "bg": "#F0F4F6",
+   "kind": "text"
+  },
+  {
+   "name": "inverse band dark: text on bg",
+   "fg": "#1B2224",
+   "bg": "#E1E7E9",
+   "kind": "text"
+  },
+  {
+   "name": "inverse band dark: muted text on bg",
+   "fg": "#404A4D",
+   "bg": "#E1E7E9",
+   "kind": "text"
+  },
+  {
+   "name": "inverse band dark: link on bg",
+   "fg": "#395760",
+   "bg": "#E1E7E9",
+   "kind": "text"
+  },
+  {
+   "name": "inverse band dark: long-context mark on bg",
+   "fg": "#8A5820",
+   "bg": "#E1E7E9",
+   "kind": "ui"
+  },
+  {
+   "name": "inverse band dark: BM25 mark on bg",
+   "fg": "#3B6CB7",
+   "bg": "#E1E7E9",
+   "kind": "ui"
+  },
+  {
+   "name": "inverse band dark: other-example tick on bg",
+   "fg": "#707B7E",
+   "bg": "#E1E7E9",
+   "kind": "ui"
+  },
+  {
+   "name": "inverse band dark: focus ring on bg",
+   "fg": "#395760",
+   "bg": "#E1E7E9",
+   "kind": "ui"
+  },
+  {
+   "name": "inverse band dark: text on surface",
+   "fg": "#1B2224",
+   "bg": "#F0F4F6",
+   "kind": "text"
+  },
+  {
+   "name": "inverse band dark: muted text on surface",
+   "fg": "#404A4D",
+   "bg": "#F0F4F6",
+   "kind": "text"
+  },
+  {
+   "name": "inverse band dark: link on surface",
+   "fg": "#395760",
+   "bg": "#F0F4F6",
+   "kind": "text"
+  },
+  {
+   "name": "inverse band dark: long-context mark on surface",
+   "fg": "#8A5820",
+   "bg": "#F0F4F6",
+   "kind": "ui"
+  },
+  {
+   "name": "inverse band dark: BM25 mark on surface",
+   "fg": "#3B6CB7",
+   "bg": "#F0F4F6",
+   "kind": "ui"
+  },
+  {
+   "name": "inverse band dark: other-example tick on surface",
+   "fg": "#707B7E",
+   "bg": "#F0F4F6",
+   "kind": "ui"
+  },
+  {
+   "name": "inverse band dark: focus ring on surface",
+   "fg": "#395760",
+   "bg": "#F0F4F6",
+   "kind": "ui"
+  },
+  {
+   "name": "inverse band dark: text on card",
+   "fg": "#1B2224",
+   "bg": "#F8FBFC",
+   "kind": "text"
+  },
+  {
+   "name": "inverse band dark: muted text on card",
+   "fg": "#404A4D",
+   "bg": "#F8FBFC",
+   "kind": "text"
+  },
+  {
+   "name": "inverse band dark: link on card",
+   "fg": "#395760",
+   "bg": "#F8FBFC",
+   "kind": "text"
+  },
+  {
+   "name": "inverse band dark: long-context mark on card",
+   "fg": "#8A5820",
+   "bg": "#F8FBFC",
+   "kind": "ui"
+  },
+  {
+   "name": "inverse band dark: BM25 mark on card",
+   "fg": "#3B6CB7",
+   "bg": "#F8FBFC",
+   "kind": "ui"
+  },
+  {
+   "name": "inverse band dark: other-example tick on card",
+   "fg": "#707B7E",
+   "bg": "#F8FBFC",
+   "kind": "ui"
+  },
+  {
+   "name": "inverse band dark: focus ring on card",
+   "fg": "#395760",
+   "bg": "#F8FBFC",
+   "kind": "ui"
+  },
+  {
+   "name": "inverse band dark: primary button label",
+   "fg": "#F8FBFC",
+   "bg": "#395760",
+   "kind": "text"
+  },
+  {
+   "name": "inverse band dark: pressed segment label",
+   "fg": "#F8FBFC",
+   "bg": "#1B2224",
+   "kind": "text"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+./results/dev/a2-screen 24
+{"calls": 24, "errors": 0, "parsed": 24, "max_prompt_eval_count": 4521, "passed": true}
+./results/runs/a2-main 1980
+{
+ "verdict": "(b) one direction only: removal effect above zero, the other not",
+ "removal": [
+  0.06262626262626261,
+  0.1878787878787879
+ ],
+ "insertion": [
+  -0.0020202020202020185,
+  0.050505050505050504
+ ],
+ "failure": []
+}

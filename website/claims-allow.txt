@@ -1,0 +1,6 @@
+# Numbers on the page that are not study results (one per line)
+# 4.0: the licence name CC BY 4.0 in the data source line
+4.0
+# 2026 and 2507.05257: the paper's venue year and arXiv id in the citation
+2026
+2507.05257

@@ -1,0 +1,101 @@
+{
+ "margin": 0.05,
+ "bootstrap_resamples": 10000,
+ "rng_seed": 20261209,
+ "datasets": {
+  "banking77": {
+   "lenient_em": {
+    "acc_lc": 0.45,
+    "acc_bm25": 0.7166666666666667,
+    "gap": {
+     "point": 0.2666666666666667,
+     "ci95": [
+      2.7755575615628915e-18,
+      0.5166666666666667
+     ],
+     "n": 20
+    },
+    "n_questions": 20,
+    "errors_lc": 0,
+    "errors_bm25": 0,
+    "flip_share_lc": 0.15,
+    "flip_share_bm25": 0.05
+   },
+   "nn_concordant_gap": {
+    "point": 0.16666666666666669,
+    "ci95": [
+     -0.16666666666666666,
+     0.4523809523809525
+    ],
+    "n": 14
+   },
+   "nn_discordant_aligned_gap": {
+    "point": 0.5,
+    "ci95": [
+     0.16666666666666666,
+     0.8333333333333334
+    ],
+    "n": 6
+   },
+   "support_mean_lc": 2.85,
+   "support_mean_bm25": 3.0,
+   "nn_match_rate_lc": 0.15,
+   "nn_match_rate_bm25": 0.35,
+   "strict_em": {
+    "acc_lc": 0.0,
+    "acc_bm25": 0.0,
+    "gap": {
+     "point": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 20
+    },
+    "n_questions": 20,
+    "errors_lc": 0,
+    "errors_bm25": 0,
+    "flip_share_lc": 0.0,
+    "flip_share_bm25": 0.0
+   }
+  }
+ },
+ "primary": {
+  "endpoint": "pooled paired gap, BM25 top-1 minus long-context tail, lenient accuracy, low budget",
+  "point": 0.2666666666666667,
+  "ci95": [
+   2.7755575615628915e-18,
+   0.5166666666666667
+  ],
+  "n": 20,
+  "verdict": "inconclusive",
+  "paper_table18_gap": 0.09
+ },
+ "mechanism": {
+  "nn_concordant_gap": {
+   "point": 0.16666666666666669,
+   "ci95": [
+    -0.16666666666666666,
+    0.4523809523809525
+   ],
+   "n": 14
+  },
+  "nn_discordant_aligned_gap": {
+   "point": 0.5,
+   "ci95": [
+    0.16666666666666666,
+    0.8333333333333334
+   ],
+   "n": 6
+  },
+  "nn_discordant_gap": {
+   "point": 0.5,
+   "ci95": [
+    0.16666666666666666,
+    0.8333333333333334
+   ],
+   "n": 6
+  },
+  "nn_concordant_verdict": "inconclusive"
+ }
+}

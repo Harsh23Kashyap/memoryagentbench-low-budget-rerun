@@ -1,0 +1,9 @@
+{
+ "slug": "memoryagentbench-low-budget-rerun",
+ "institution": "University of California San Diego",
+ "area": "LLM agent evaluation: memory under a fixed token budget",
+ "accent": "#496E79",
+ "type_pairing": "Epilogue headings, labels and figures / Spectral text (both @fontsource, self-hosted)",
+ "archetype": "centred hero over one saved-question window, then left-aligned splits with the figure from column 7, a dark mechanism band and a two-screen question explorer app frame",
+ "signature": "context window strip: one tick per labelled example in each agent's 4,096-token window, gold-label examples tall, the example most similar to the question ringed and filled when it carries the gold label, with five repeat squares beside it"
+}

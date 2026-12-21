@@ -1,0 +1,123 @@
+{
+  "paper": {
+    "title": "Evaluating Memory in LLM Agents via Incremental Multi-Turn Interactions",
+    "version": "arXiv 2507.05257v4",
+    "url": "https://arxiv.org/abs/2507.05257v4",
+    "pdf_sha256": "022d3771fd643d3bece04841e71331ef6963ff0eba43166849072caeb1b79508"
+  },
+  "pages_total": 33,
+  "pages_read": 33,
+  "reading_method": "Pages 1-10 and 18-33 read from the arXiv LaTeX source (every section and appendix file) and checked against the PDF text page by page; pages 11-17 (ethics, reproducibility statements and references) read from the PDF text; Table 3 values checked against the PDF page 8 text.",
+  "figures_total": 5,
+  "figures_inspected": [
+    "Figure 1 (intro2.png): four competency examples, viewed as image",
+    "Figure 2a (ruler_chunk_size.pdf): SH-Doc QA accuracy by chunk size, rendered and viewed",
+    "Figure 2b (infty_sum_chunk_size.pdf): InfBench-Sum F1 by chunk size, rendered and viewed",
+    "Figure 3 (retrieve_ablation.pdf): accuracy by top-k, rendered and viewed",
+    "Figure 4 (page 23): memory-construction prompts, page rendered and viewed",
+    "Figure 5 (page 24): task-execution prompts, page rendered and viewed"
+  ],
+  "code": {
+    "repo": "https://github.com/HUST-AI-HYZ/MemoryAgentBench",
+    "commit": "538026089d1a8a8eff05121d0db89b388f360eba",
+    "license": "MIT",
+    "files_read": [
+      {
+        "path": "main.py",
+        "lines": 208
+      },
+      {
+        "path": "conversation_creator.py",
+        "lines": 317
+      },
+      {
+        "path": "initialization.py",
+        "lines": 350
+      },
+      {
+        "path": "utils/templates.py",
+        "lines": 142
+      },
+      {
+        "path": "utils/eval_data_utils.py",
+        "lines": 367
+      },
+      {
+        "path": "utils/eval_other_utils.py",
+        "lines": 669
+      },
+      {
+        "path": "agent.py (lines 1-145, 258-410, 705-975, 1094-1154: init, long-context agent, RAG memorize and query, BM25 and embedding RAG, save and load)",
+        "lines": 630
+      },
+      {
+        "path": "configs/data_conf/Conflict_Resolution/Factconsolidation_sh_32k.yaml, _sh_262k.yaml, _mh_262k.yaml",
+        "lines": 51
+      },
+      {
+        "path": "configs/data_conf/Test_Time_Learning/ICL/ICL_banking77.yaml",
+        "lines": 18
+      },
+      {
+        "path": "configs/data_conf/Accurate_Retrieval/Ruler/QA/Ruler_qa1_197k.yaml",
+        "lines": 17
+      },
+      {
+        "path": "configs/agent_conf/Long_Context_Agents/Long_context_agent_gpt-4o-mini.yaml",
+        "lines": 5
+      },
+      {
+        "path": "configs/agent_conf/RAG_Agents/gpt-4o-mini/Simple_rag_gpt-4o-mini-bm25.yaml and Embedding_rag_gpt-4o-mini-contriever.yaml",
+        "lines": 14
+      },
+      {
+        "path": "bash_files/sh/run_memagent_longcontext.sh, run_memagent_rag_agents.sh",
+        "lines": 50
+      },
+      {
+        "path": "bash_files/configs/long_context_agents.txt",
+        "lines": 100
+      },
+      {
+        "path": "README.md",
+        "lines": 208
+      },
+      {
+        "path": "LICENSE",
+        "lines": 21
+      }
+    ],
+    "lines_read_total": 3167
+  },
+  "excluded": [
+    {
+      "path": "agent.py lines 146-257, 411-704, 976-1093",
+      "reason": "Letta, Mem0, Cognee, Zep, RAPTOR, Self-RAG and MemoRAG handlers; these agents are not reproduced (paid API backbones, CUDA embedding models)"
+    },
+    {
+      "path": "methods/ (graph_rag.py, raptor.py, self_rag.py, embedding_retriever.py, hipporag/, memorag/, knowl.py, agentmemory.py, total_agent_memory.py, zep.py)",
+      "reason": "Structure-augmented and agentic agents outside the reproduced component"
+    },
+    {
+      "path": "cognee/, letta/, mem0/",
+      "reason": "Vendored copies of third-party memory systems, not used"
+    },
+    {
+      "path": "llm_based_eval/",
+      "reason": "GPT-4o judge for LongMemEval and InfBench-Sum; paid API, those tasks are not reproduced"
+    },
+    {
+      "path": "remaining configs and bash_files",
+      "reason": "Other agents and datasets outside the reproduced component"
+    }
+  ],
+  "open_questions": [
+    "Chunk size for Selective Forgetting: the paper (Section 4.1 and Table 15) says 512 tokens, but every released Factconsolidation_*.yaml sets chunk_size 4096. Which one produced Table 3?",
+    "Sampling: the released agent configs set temperature 0.7 and the paper reports one number per cell with no seed count. How many samples stand behind each Table 3 cell?",
+    "Figure 2b shows Qwen3-Embedding-4B InfBench-Sum bars near 11.9, 13.3, 16.2 and 17.7 for chunk sizes 512 to 4096, while Table 8 gives 7.9, 9.4, 13.2 and 14.8 for the same agent. The other three agents in the figure match the table.",
+    "Table 9 gives Contriever EventQA 56.0 at R=10 and 66.8 at R=5, while Table 3 (R=10 by the paper's setup) reports 66.8. RAPTOR EventQA is 40.4 at R=10 in Table 9 and 45.8 in Table 3 (45.8 is the R=2 value).",
+    "The FactConsolidation task prompt in Figure 5 uses 'Country R ... Person D' as the worked example; utils/templates.py uses 'current president of Russia? Answer: Donald Trump'. The memorize templates also differ in wording from Figure 4.",
+    "Scorer: substring exact match is taken as the maximum over the raw output and the parsed output, so an answer that names both the outdated and the current fact counts as correct. How often does that happen?",
+    "Dataset license: the Hugging Face card says MIT while the ethics statement says CC BY 4.0."
+  ]
+}

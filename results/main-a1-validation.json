@@ -1,0 +1,1387 @@
+{
+ "validator": "validate/validate_a1.py",
+ "label": "separately implemented local validation",
+ "tag": "main-a1",
+ "inputs": {
+  "AMENDMENT-1.md": "309cd497fb67b87524f51dbe24262ffe334f8c60c83af26fc2b36fe2840df82a",
+  "PROTOCOL.md": "939a86bde147db09d5c41330523523391648efba0d2289d7740943b8535b450e",
+  "results/a1-window-check.json": "87f62f92f6e410fd2aca2ca4e7c41c58f13e7266a568e245bef5b399dd5e6aca",
+  "results/analysis-main-a1-new.json": "f9794d81c204018e4e09101e6c76fc19465743156f53f2d2557e3986655bb582",
+  "results/analysis-main-a1-pooled.json": "93ffd28bec447e63d66af0c5010d6b2c2bd7a126c7fc1b69f8e179c16f88cc78",
+  "results/freeze-a1.json": "4f1e981a4cfe8d9e5f081784f0fbc5bc07abd70df239766a09ac0c507ebdfa94",
+  "results/freeze.json": "214725198578454ce3e6dcde5df3eb0c1b802d799cf838cd42999a3aca5a2f64",
+  "results/prepared/banking77.json": "e3ce3018aeed1f162f8a5336eedc40f554abf1b5f4c6e2f61128103de9e548d4",
+  "results/prepared/clinc150.json": "4d3084a1164785afb40e33f05e9b70273aed96ea17eaa236d2351c5a5a731d3a",
+  "results/prepared/nlu.json": "6327e5c2190047987e61f9dd06a2d6621d71a9f39a6cd40d1acabdcb19c37af4",
+  "results/prepared/trec_coarse.json": "e3944ba4ca038837de1a3f2f07bf3fbc54a16e42a17db97eef746315e2d494cc",
+  "results/prepared/trec_fine.json": "ed31fae8606fee5e71588f4e3b12fc3339a1acc11477db6df0ebed5db6f09d76",
+  "results/runs/main-a1-nlu-bm25-low/done.json": "9886f96d2e62bf38133274bba77c60f3f961b1523072cb41c5600b3049b878ea",
+  "results/runs/main-a1-nlu-bm25-low/manifest.json": "77e010a6d1545271fa0b429bb7d9ba0a62d1db4a40eccafe64f419f7440504c6",
+  "results/runs/main-a1-nlu-bm25-low/progress.jsonl": "1f30460e304b3458438d625fbaee58d71541b5a290c14c165e385620a2bdee68",
+  "results/runs/main-a1-nlu-lc-low/done.json": "1af0bb89d66e9f2c7697cdb114bc5d046f4837a0a61780e4ef5d2526eae46442",
+  "results/runs/main-a1-nlu-lc-low/manifest.json": "ec3970df4cb460d97ce08ad5dd82b5cb96dc3b11f795c9b32b29451d0b1dca50",
+  "results/runs/main-a1-nlu-lc-low/progress.jsonl": "842dbd5befdf4e0e2099fab6dfdb56e03e42f45b6876c74b9d82b92c00e1d56e",
+  "results/runs/main-a1-trec_coarse-bm25-low/done.json": "2b2b99d486357badae70f314a8d52214c1bcfa3cc6db6f4caab7ae4af18bad0e",
+  "results/runs/main-a1-trec_coarse-bm25-low/manifest.json": "2f83ab34a832843c9ac37059bc63ac4719b6af747e8e9d7af6903dbed73bb05c",
+  "results/runs/main-a1-trec_coarse-bm25-low/progress.jsonl": "2a3a2cf2dedcc74e0f2b34090db00bc3e5d33fd6efe839e00f58a136cd315820",
+  "results/runs/main-a1-trec_coarse-lc-low/done.json": "9f41b8db5c587d27c52762a5fb51dd84ff39aa8c0d2aba316092e99e8c267399",
+  "results/runs/main-a1-trec_coarse-lc-low/manifest.json": "6653e032cff55624c0ff809643cfb12e7255134192d39001aacaefa97584c7d0",
+  "results/runs/main-a1-trec_coarse-lc-low/progress.jsonl": "7c152600497e92086bea30edb2436ba7c1fc9521637d0be8ccbf99c98ded77e3",
+  "results/runs/main-a1-trec_fine-bm25-low/done.json": "883cd93bfbb8d2d72da06188a54a231b4bb89aba56922385bd24a8ff990b25d1",
+  "results/runs/main-a1-trec_fine-bm25-low/manifest.json": "63e5f53d1fa52043beb8e4fa40a85d5eb6b8389d8d0ba067ebcd015e6fdd8183",
+  "results/runs/main-a1-trec_fine-bm25-low/progress.jsonl": "0e1ed828317c33ea154f3f7d1189262ac685b290244cee455808975d3ccb497e",
+  "results/runs/main-a1-trec_fine-lc-low/done.json": "d6e19b502aa65e8cc47080f9b2e31855bc9eb18a0ff46701f8a8d4e3b78b9c7a",
+  "results/runs/main-a1-trec_fine-lc-low/manifest.json": "8e520d1020010809600bcfa8089732ac0f9c1414d62888e6269361b4238836a7",
+  "results/runs/main-a1-trec_fine-lc-low/progress.jsonl": "569cbdbfef74e4a3ead464d334927cc034b1e7ecb29abfb14ebb3a822b7584f9",
+  "results/runs/main-banking77-bm25-low/done.json": "f30d783f6c9241d9703f24958e9be6b4f2a56ccb0122aa9efa46901f7e415429",
+  "results/runs/main-banking77-bm25-low/manifest.json": "bb0473f6599e5b8963bd8be8139dc81fc726c8bc0885bcc19963357d0157963d",
+  "results/runs/main-banking77-bm25-low/progress.jsonl": "60c86173574df5cfa3e03eaa72ebd62fd286038f030dd98f28caded7e6de08bc",
+  "results/runs/main-banking77-lc-low/done.json": "81536b0bc937e7cf67b35aa725815a733dab24c6485d4d4b56a79cb913f051eb",
+  "results/runs/main-banking77-lc-low/manifest.json": "e67e00afc00839fae85253618c2115e61503acc6f80eecacc009ed7e1f8e8067",
+  "results/runs/main-banking77-lc-low/progress.jsonl": "b08b272e125ffce47e03c3a5808a492292249f2697c9ab6fdcb7a523657f279d",
+  "results/runs/main-clinc150-bm25-low/done.json": "c1ce915ac721306952426db6138a9e51e845637cc304b4245928540d3748e11a",
+  "results/runs/main-clinc150-bm25-low/manifest.json": "0f15710a4c633771b002212290eaf2d332053bd6e0a2734176920b59e9b4c162",
+  "results/runs/main-clinc150-bm25-low/progress.jsonl": "27fc0eeb09c895742d250182c077bcb799d4b64db311e3190a99c376f6766a0f",
+  "results/runs/main-clinc150-lc-low/done.json": "cc890b7e0f22681d23d1989a3811f868830ec1d12e20b4ed87f35144ddfbf7b5",
+  "results/runs/main-clinc150-lc-low/manifest.json": "6af5524d2c72507b9720bdf6eed134433f9366aa8b8519b306c1931f2318cd14",
+  "results/runs/main-clinc150-lc-low/progress.jsonl": "b9f9473ca35ce495e197e6ffc6e65186d48a91ae9522d6aec29541abaebb5656",
+  "../../cache/datasets/ai-hyz-MemoryAgentBench-7ea0669/Test_Time_Learning-00000-of-00001.parquet": "5338753be48f925d03318eed66117286e3489025fabe050a547bd086cd7d79c0"
+ },
+ "inputs_note": "progress, manifest, done and analysis files hashed as read; 4,800 receipts and every prompt file read and cross-checked but not listed",
+ "passed": false,
+ "checks": [
+  {
+   "name": "seal: every sealed file matches results/freeze.json",
+   "ok": true,
+   "detail": "11 files, changed: []"
+  },
+  {
+   "name": "seal: every sealed file matches results/freeze-a1.json",
+   "ok": true,
+   "detail": "8 files, changed: []"
+  },
+  {
+   "name": "window check (AMENDMENT-1.md item 4): 120 of 120 development outputs identical at num_ctx 8192, so A1-pooled is primary",
+   "ok": true,
+   "detail": "120"
+  },
+  {
+   "name": "dataset parquet sha256 equals PROTOCOL.md",
+   "ok": true,
+   "detail": "5338753be48f925d03318eed66117286e3489025fabe050a547bd086cd7d79c0"
+  },
+  {
+   "name": "banking77/lc: manifest arguments",
+   "ok": true,
+   "detail": "{\"dataset\": \"banking77\", \"arm\": \"lc\", \"budget\": \"low\", \"qi\": \"20-99\", \"repeats\": 5, \"out\": \"main-banking77-lc-low\", \"dev\": false}"
+  },
+  {
+   "name": "banking77/lc: model, digest, server, data pins",
+   "ok": true,
+   "detail": "845dbda0ea48 0.32.1"
+  },
+  {
+   "name": "banking77/lc: code hashes in manifest equal the seal",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "banking77/lc: membership is exactly the cohort x 5 repeats",
+   "ok": true,
+   "detail": "400 records, expected 400"
+  },
+  {
+   "name": "banking77/lc: records in run order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "banking77/lc: done.json call count",
+   "ok": true,
+   "detail": "400"
+  },
+  {
+   "name": "banking77/lc: seed rule 1000 x (repeat + 1) + qi and unique",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "banking77/lc: one receipt per call, no extras",
+   "ok": true,
+   "detail": "400 receipts"
+  },
+  {
+   "name": "banking77/lc: prompt file names are sha256 of the user prompt",
+   "ok": true,
+   "detail": "80 prompt files"
+  },
+  {
+   "name": "banking77/lc: every record's prompt file exists and every file is used",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "banking77/lc: receipt equals record (prompt hash, output, seed, options, token counts)",
+   "ok": true,
+   "detail": "mismatches: []"
+  },
+  {
+   "name": "banking77/lc: gold label equals parquet and prepared inputs",
+   "ok": true,
+   "detail": "mismatches: []"
+  },
+  {
+   "name": "banking77/lc: prompt contains the parquet question",
+   "ok": true,
+   "detail": "missing: []"
+  },
+  {
+   "name": "banking77/lc: same prompt across the repeats of a question",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "banking77/lc: one shared context across all questions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "banking77/lc: visible examples come from the dataset context",
+   "ok": true,
+   "detail": "2290 of 2290 (text, label) examples in 10 sampled prompts found in the parquet context; 10 split by a chunk boundary"
+  },
+  {
+   "name": "banking77/bm25: manifest arguments",
+   "ok": true,
+   "detail": "{\"dataset\": \"banking77\", \"arm\": \"bm25\", \"budget\": \"low\", \"qi\": \"20-99\", \"repeats\": 5, \"out\": \"main-banking77-bm25-low\", \"dev\": false}"
+  },
+  {
+   "name": "banking77/bm25: model, digest, server, data pins",
+   "ok": true,
+   "detail": "845dbda0ea48 0.32.1"
+  },
+  {
+   "name": "banking77/bm25: code hashes in manifest equal the seal",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "banking77/bm25: membership is exactly the cohort x 5 repeats",
+   "ok": true,
+   "detail": "400 records, expected 400"
+  },
+  {
+   "name": "banking77/bm25: records in run order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "banking77/bm25: done.json call count",
+   "ok": true,
+   "detail": "400"
+  },
+  {
+   "name": "banking77/bm25: seed rule 1000 x (repeat + 1) + qi and unique",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "banking77/bm25: one receipt per call, no extras",
+   "ok": true,
+   "detail": "400 receipts"
+  },
+  {
+   "name": "banking77/bm25: prompt file names are sha256 of the user prompt",
+   "ok": true,
+   "detail": "80 prompt files"
+  },
+  {
+   "name": "banking77/bm25: every record's prompt file exists and every file is used",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "banking77/bm25: receipt equals record (prompt hash, output, seed, options, token counts)",
+   "ok": true,
+   "detail": "mismatches: []"
+  },
+  {
+   "name": "banking77/bm25: gold label equals parquet and prepared inputs",
+   "ok": true,
+   "detail": "mismatches: []"
+  },
+  {
+   "name": "banking77/bm25: prompt contains the parquet question",
+   "ok": true,
+   "detail": "missing: []"
+  },
+  {
+   "name": "banking77/bm25: same prompt across the repeats of a question",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "banking77/bm25: top-1 chunk equals prepared index; same index gives the same memory text",
+   "ok": true,
+   "detail": "8 distinct chunks"
+  },
+  {
+   "name": "banking77/bm25: visible examples come from the dataset context",
+   "ok": true,
+   "detail": "2219 of 2219 (text, label) examples in 10 sampled prompts found in the parquet context; 0 split by a chunk boundary"
+  },
+  {
+   "name": "clinc150/lc: manifest arguments",
+   "ok": true,
+   "detail": "{\"dataset\": \"clinc150\", \"arm\": \"lc\", \"budget\": \"low\", \"qi\": \"0-99\", \"repeats\": 5, \"out\": \"main-clinc150-lc-low\", \"dev\": false}"
+  },
+  {
+   "name": "clinc150/lc: model, digest, server, data pins",
+   "ok": true,
+   "detail": "845dbda0ea48 0.32.1"
+  },
+  {
+   "name": "clinc150/lc: code hashes in manifest equal the seal",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "clinc150/lc: membership is exactly the cohort x 5 repeats",
+   "ok": true,
+   "detail": "500 records, expected 500"
+  },
+  {
+   "name": "clinc150/lc: records in run order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "clinc150/lc: done.json call count",
+   "ok": true,
+   "detail": "500"
+  },
+  {
+   "name": "clinc150/lc: seed rule 1000 x (repeat + 1) + qi and unique",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "clinc150/lc: one receipt per call, no extras",
+   "ok": true,
+   "detail": "500 receipts"
+  },
+  {
+   "name": "clinc150/lc: prompt file names are sha256 of the user prompt",
+   "ok": true,
+   "detail": "100 prompt files"
+  },
+  {
+   "name": "clinc150/lc: every record's prompt file exists and every file is used",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "clinc150/lc: receipt equals record (prompt hash, output, seed, options, token counts)",
+   "ok": true,
+   "detail": "mismatches: []"
+  },
+  {
+   "name": "clinc150/lc: gold label equals parquet and prepared inputs",
+   "ok": true,
+   "detail": "mismatches: []"
+  },
+  {
+   "name": "clinc150/lc: prompt contains the parquet question",
+   "ok": true,
+   "detail": "missing: []"
+  },
+  {
+   "name": "clinc150/lc: same prompt across the repeats of a question",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "clinc150/lc: one shared context across all questions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "clinc150/lc: visible examples come from the dataset context",
+   "ok": true,
+   "detail": "2690 of 2690 (text, label) examples in 10 sampled prompts found in the parquet context; 10 split by a chunk boundary"
+  },
+  {
+   "name": "clinc150/bm25: manifest arguments",
+   "ok": true,
+   "detail": "{\"dataset\": \"clinc150\", \"arm\": \"bm25\", \"budget\": \"low\", \"qi\": \"0-99\", \"repeats\": 5, \"out\": \"main-clinc150-bm25-low\", \"dev\": false}"
+  },
+  {
+   "name": "clinc150/bm25: model, digest, server, data pins",
+   "ok": true,
+   "detail": "845dbda0ea48 0.32.1"
+  },
+  {
+   "name": "clinc150/bm25: code hashes in manifest equal the seal",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "clinc150/bm25: membership is exactly the cohort x 5 repeats",
+   "ok": true,
+   "detail": "500 records, expected 500"
+  },
+  {
+   "name": "clinc150/bm25: records in run order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "clinc150/bm25: done.json call count",
+   "ok": true,
+   "detail": "500"
+  },
+  {
+   "name": "clinc150/bm25: seed rule 1000 x (repeat + 1) + qi and unique",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "clinc150/bm25: one receipt per call, no extras",
+   "ok": true,
+   "detail": "500 receipts"
+  },
+  {
+   "name": "clinc150/bm25: prompt file names are sha256 of the user prompt",
+   "ok": true,
+   "detail": "100 prompt files"
+  },
+  {
+   "name": "clinc150/bm25: every record's prompt file exists and every file is used",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "clinc150/bm25: receipt equals record (prompt hash, output, seed, options, token counts)",
+   "ok": true,
+   "detail": "mismatches: []"
+  },
+  {
+   "name": "clinc150/bm25: gold label equals parquet and prepared inputs",
+   "ok": true,
+   "detail": "mismatches: []"
+  },
+  {
+   "name": "clinc150/bm25: prompt contains the parquet question",
+   "ok": true,
+   "detail": "missing: []"
+  },
+  {
+   "name": "clinc150/bm25: same prompt across the repeats of a question",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "clinc150/bm25: top-1 chunk equals prepared index; same index gives the same memory text",
+   "ok": true,
+   "detail": "13 distinct chunks"
+  },
+  {
+   "name": "clinc150/bm25: visible examples come from the dataset context",
+   "ok": true,
+   "detail": "2950 of 2950 (text, label) examples in 10 sampled prompts found in the parquet context; 0 split by a chunk boundary"
+  },
+  {
+   "name": "nlu/lc: manifest arguments",
+   "ok": true,
+   "detail": "{\"dataset\": \"nlu\", \"arm\": \"lc\", \"budget\": \"low\", \"qi\": \"0-99\", \"repeats\": 5, \"out\": \"main-a1-nlu-lc-low\", \"dev\": false}"
+  },
+  {
+   "name": "nlu/lc: model, digest, server, data pins",
+   "ok": true,
+   "detail": "845dbda0ea48 0.32.1"
+  },
+  {
+   "name": "nlu/lc: code hashes in manifest equal the seal",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "nlu/lc: membership is exactly the cohort x 5 repeats",
+   "ok": true,
+   "detail": "500 records, expected 500"
+  },
+  {
+   "name": "nlu/lc: records in run order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "nlu/lc: done.json call count",
+   "ok": true,
+   "detail": "500"
+  },
+  {
+   "name": "nlu/lc: seed rule 1000 x (repeat + 1) + qi and unique",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "nlu/lc: one receipt per call, no extras",
+   "ok": true,
+   "detail": "500 receipts"
+  },
+  {
+   "name": "nlu/lc: prompt file names are sha256 of the user prompt",
+   "ok": true,
+   "detail": "100 prompt files"
+  },
+  {
+   "name": "nlu/lc: every record's prompt file exists and every file is used",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "nlu/lc: receipt equals record (prompt hash, output, seed, options, token counts)",
+   "ok": true,
+   "detail": "mismatches: []"
+  },
+  {
+   "name": "nlu/lc: gold label equals parquet and prepared inputs",
+   "ok": true,
+   "detail": "mismatches: []"
+  },
+  {
+   "name": "nlu/lc: prompt contains the parquet question",
+   "ok": true,
+   "detail": "missing: []"
+  },
+  {
+   "name": "nlu/lc: same prompt across the repeats of a question",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "nlu/lc: one shared context across all questions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "nlu/lc: visible examples come from the dataset context",
+   "ok": true,
+   "detail": "3150 of 3150 (text, label) examples in 10 sampled prompts found in the parquet context; 10 split by a chunk boundary"
+  },
+  {
+   "name": "nlu/bm25: manifest arguments",
+   "ok": true,
+   "detail": "{\"dataset\": \"nlu\", \"arm\": \"bm25\", \"budget\": \"low\", \"qi\": \"0-99\", \"repeats\": 5, \"out\": \"main-a1-nlu-bm25-low\", \"dev\": false}"
+  },
+  {
+   "name": "nlu/bm25: model, digest, server, data pins",
+   "ok": true,
+   "detail": "845dbda0ea48 0.32.1"
+  },
+  {
+   "name": "nlu/bm25: code hashes in manifest equal the seal",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "nlu/bm25: membership is exactly the cohort x 5 repeats",
+   "ok": true,
+   "detail": "500 records, expected 500"
+  },
+  {
+   "name": "nlu/bm25: records in run order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "nlu/bm25: done.json call count",
+   "ok": true,
+   "detail": "500"
+  },
+  {
+   "name": "nlu/bm25: seed rule 1000 x (repeat + 1) + qi and unique",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "nlu/bm25: one receipt per call, no extras",
+   "ok": true,
+   "detail": "500 receipts"
+  },
+  {
+   "name": "nlu/bm25: prompt file names are sha256 of the user prompt",
+   "ok": true,
+   "detail": "100 prompt files"
+  },
+  {
+   "name": "nlu/bm25: every record's prompt file exists and every file is used",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "nlu/bm25: receipt equals record (prompt hash, output, seed, options, token counts)",
+   "ok": true,
+   "detail": "mismatches: []"
+  },
+  {
+   "name": "nlu/bm25: gold label equals parquet and prepared inputs",
+   "ok": true,
+   "detail": "mismatches: []"
+  },
+  {
+   "name": "nlu/bm25: prompt contains the parquet question",
+   "ok": true,
+   "detail": "missing: []"
+  },
+  {
+   "name": "nlu/bm25: same prompt across the repeats of a question",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "nlu/bm25: top-1 chunk equals prepared index; same index gives the same memory text",
+   "ok": true,
+   "detail": "1 distinct chunks"
+  },
+  {
+   "name": "nlu/bm25: visible examples come from the dataset context",
+   "ok": true,
+   "detail": "3090 of 3090 (text, label) examples in 10 sampled prompts found in the parquet context; 0 split by a chunk boundary"
+  },
+  {
+   "name": "trec_coarse/lc: manifest arguments",
+   "ok": true,
+   "detail": "{\"dataset\": \"trec_coarse\", \"arm\": \"lc\", \"budget\": \"low\", \"qi\": \"0-99\", \"repeats\": 5, \"out\": \"main-a1-trec_coarse-lc-low\", \"dev\": false}"
+  },
+  {
+   "name": "trec_coarse/lc: model, digest, server, data pins",
+   "ok": true,
+   "detail": "845dbda0ea48 0.32.1"
+  },
+  {
+   "name": "trec_coarse/lc: code hashes in manifest equal the seal",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "trec_coarse/lc: membership is exactly the cohort x 5 repeats",
+   "ok": true,
+   "detail": "500 records, expected 500"
+  },
+  {
+   "name": "trec_coarse/lc: records in run order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "trec_coarse/lc: done.json call count",
+   "ok": true,
+   "detail": "500"
+  },
+  {
+   "name": "trec_coarse/lc: seed rule 1000 x (repeat + 1) + qi and unique",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "trec_coarse/lc: one receipt per call, no extras",
+   "ok": true,
+   "detail": "500 receipts"
+  },
+  {
+   "name": "trec_coarse/lc: prompt file names are sha256 of the user prompt",
+   "ok": true,
+   "detail": "100 prompt files"
+  },
+  {
+   "name": "trec_coarse/lc: every record's prompt file exists and every file is used",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "trec_coarse/lc: receipt equals record (prompt hash, output, seed, options, token counts)",
+   "ok": true,
+   "detail": "mismatches: []"
+  },
+  {
+   "name": "trec_coarse/lc: gold label equals parquet and prepared inputs",
+   "ok": true,
+   "detail": "mismatches: []"
+  },
+  {
+   "name": "trec_coarse/lc: prompt contains the parquet question",
+   "ok": true,
+   "detail": "missing: []"
+  },
+  {
+   "name": "trec_coarse/lc: same prompt across the repeats of a question",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "trec_coarse/lc: one shared context across all questions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "trec_coarse/lc: visible examples come from the dataset context",
+   "ok": true,
+   "detail": "2590 of 2590 (text, label) examples in 10 sampled prompts found in the parquet context; 10 split by a chunk boundary"
+  },
+  {
+   "name": "trec_coarse/bm25: manifest arguments",
+   "ok": true,
+   "detail": "{\"dataset\": \"trec_coarse\", \"arm\": \"bm25\", \"budget\": \"low\", \"qi\": \"0-99\", \"repeats\": 5, \"out\": \"main-a1-trec_coarse-bm25-low\", \"dev\": false}"
+  },
+  {
+   "name": "trec_coarse/bm25: model, digest, server, data pins",
+   "ok": true,
+   "detail": "845dbda0ea48 0.32.1"
+  },
+  {
+   "name": "trec_coarse/bm25: code hashes in manifest equal the seal",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "trec_coarse/bm25: membership is exactly the cohort x 5 repeats",
+   "ok": true,
+   "detail": "500 records, expected 500"
+  },
+  {
+   "name": "trec_coarse/bm25: records in run order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "trec_coarse/bm25: done.json call count",
+   "ok": true,
+   "detail": "500"
+  },
+  {
+   "name": "trec_coarse/bm25: seed rule 1000 x (repeat + 1) + qi and unique",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "trec_coarse/bm25: one receipt per call, no extras",
+   "ok": true,
+   "detail": "500 receipts"
+  },
+  {
+   "name": "trec_coarse/bm25: prompt file names are sha256 of the user prompt",
+   "ok": true,
+   "detail": "100 prompt files"
+  },
+  {
+   "name": "trec_coarse/bm25: every record's prompt file exists and every file is used",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "trec_coarse/bm25: receipt equals record (prompt hash, output, seed, options, token counts)",
+   "ok": true,
+   "detail": "mismatches: []"
+  },
+  {
+   "name": "trec_coarse/bm25: gold label equals parquet and prepared inputs",
+   "ok": true,
+   "detail": "mismatches: []"
+  },
+  {
+   "name": "trec_coarse/bm25: prompt contains the parquet question",
+   "ok": true,
+   "detail": "missing: []"
+  },
+  {
+   "name": "trec_coarse/bm25: same prompt across the repeats of a question",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "trec_coarse/bm25: top-1 chunk equals prepared index; same index gives the same memory text",
+   "ok": true,
+   "detail": "5 distinct chunks"
+  },
+  {
+   "name": "trec_coarse/bm25: visible examples come from the dataset context",
+   "ok": true,
+   "detail": "2563 of 2563 (text, label) examples in 10 sampled prompts found in the parquet context; 0 split by a chunk boundary"
+  },
+  {
+   "name": "trec_fine/lc: manifest arguments",
+   "ok": true,
+   "detail": "{\"dataset\": \"trec_fine\", \"arm\": \"lc\", \"budget\": \"low\", \"qi\": \"0-99\", \"repeats\": 5, \"out\": \"main-a1-trec_fine-lc-low\", \"dev\": false}"
+  },
+  {
+   "name": "trec_fine/lc: model, digest, server, data pins",
+   "ok": true,
+   "detail": "845dbda0ea48 0.32.1"
+  },
+  {
+   "name": "trec_fine/lc: code hashes in manifest equal the seal",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "trec_fine/lc: membership is exactly the cohort x 5 repeats",
+   "ok": true,
+   "detail": "500 records, expected 500"
+  },
+  {
+   "name": "trec_fine/lc: records in run order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "trec_fine/lc: done.json call count",
+   "ok": true,
+   "detail": "500"
+  },
+  {
+   "name": "trec_fine/lc: seed rule 1000 x (repeat + 1) + qi and unique",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "trec_fine/lc: one receipt per call, no extras",
+   "ok": true,
+   "detail": "500 receipts"
+  },
+  {
+   "name": "trec_fine/lc: prompt file names are sha256 of the user prompt",
+   "ok": true,
+   "detail": "100 prompt files"
+  },
+  {
+   "name": "trec_fine/lc: every record's prompt file exists and every file is used",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "trec_fine/lc: receipt equals record (prompt hash, output, seed, options, token counts)",
+   "ok": true,
+   "detail": "mismatches: []"
+  },
+  {
+   "name": "trec_fine/lc: gold label equals parquet and prepared inputs",
+   "ok": true,
+   "detail": "mismatches: []"
+  },
+  {
+   "name": "trec_fine/lc: prompt contains the parquet question",
+   "ok": true,
+   "detail": "missing: []"
+  },
+  {
+   "name": "trec_fine/lc: same prompt across the repeats of a question",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "trec_fine/lc: one shared context across all questions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "trec_fine/lc: visible examples come from the dataset context",
+   "ok": true,
+   "detail": "2490 of 2490 (text, label) examples in 10 sampled prompts found in the parquet context; 10 split by a chunk boundary"
+  },
+  {
+   "name": "trec_fine/bm25: manifest arguments",
+   "ok": true,
+   "detail": "{\"dataset\": \"trec_fine\", \"arm\": \"bm25\", \"budget\": \"low\", \"qi\": \"0-99\", \"repeats\": 5, \"out\": \"main-a1-trec_fine-bm25-low\", \"dev\": false}"
+  },
+  {
+   "name": "trec_fine/bm25: model, digest, server, data pins",
+   "ok": true,
+   "detail": "845dbda0ea48 0.32.1"
+  },
+  {
+   "name": "trec_fine/bm25: code hashes in manifest equal the seal",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "trec_fine/bm25: membership is exactly the cohort x 5 repeats",
+   "ok": true,
+   "detail": "500 records, expected 500"
+  },
+  {
+   "name": "trec_fine/bm25: records in run order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "trec_fine/bm25: done.json call count",
+   "ok": true,
+   "detail": "500"
+  },
+  {
+   "name": "trec_fine/bm25: seed rule 1000 x (repeat + 1) + qi and unique",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "trec_fine/bm25: one receipt per call, no extras",
+   "ok": true,
+   "detail": "500 receipts"
+  },
+  {
+   "name": "trec_fine/bm25: prompt file names are sha256 of the user prompt",
+   "ok": true,
+   "detail": "100 prompt files"
+  },
+  {
+   "name": "trec_fine/bm25: every record's prompt file exists and every file is used",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "trec_fine/bm25: receipt equals record (prompt hash, output, seed, options, token counts)",
+   "ok": true,
+   "detail": "mismatches: []"
+  },
+  {
+   "name": "trec_fine/bm25: gold label equals parquet and prepared inputs",
+   "ok": true,
+   "detail": "mismatches: []"
+  },
+  {
+   "name": "trec_fine/bm25: prompt contains the parquet question",
+   "ok": true,
+   "detail": "missing: []"
+  },
+  {
+   "name": "trec_fine/bm25: same prompt across the repeats of a question",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "trec_fine/bm25: top-1 chunk equals prepared index; same index gives the same memory text",
+   "ok": true,
+   "detail": "11 distinct chunks"
+  },
+  {
+   "name": "trec_fine/bm25: visible examples come from the dataset context",
+   "ok": true,
+   "detail": "2548 of 2548 (text, label) examples in 10 sampled prompts found in the parquet context; 0 split by a chunk boundary"
+  },
+  {
+   "name": "rescoring: lenient and strict flags equal an independent rescoring of every output",
+   "ok": false,
+   "detail": "5 of 4800 differ"
+  },
+  {
+   "name": "call errors at most 2% per arm (failure rule)",
+   "ok": true,
+   "detail": "0 errors"
+  },
+  {
+   "name": "parse rate at least 90% (format rule)",
+   "ok": true,
+   "detail": "4761 of 4800 parsed"
+  },
+  {
+   "name": "banking77: discordant count equals PROTOCOL.md",
+   "ok": true,
+   "detail": "34 (protocol 34)"
+  },
+  {
+   "name": "banking77: control prompt-token means equal PROTOCOL.md and differ by at most 3%",
+   "ok": true,
+   "detail": "4182.2 vs 4142.9"
+  },
+  {
+   "name": "clinc150: discordant count equals PROTOCOL.md",
+   "ok": true,
+   "detail": "35 (protocol 35)"
+  },
+  {
+   "name": "clinc150: control prompt-token means equal PROTOCOL.md and differ by at most 3%",
+   "ok": true,
+   "detail": "4036.0 vs 4139.4"
+  },
+  {
+   "name": "nlu: discordant count equals PROTOCOL.md",
+   "ok": true,
+   "detail": "24 (protocol 24)"
+  },
+  {
+   "name": "nlu: control prompt-token means equal PROTOCOL.md and differ by at most 3%",
+   "ok": true,
+   "detail": "4089.1 vs 4138.3"
+  },
+  {
+   "name": "trec_coarse: discordant count equals PROTOCOL.md",
+   "ok": true,
+   "detail": "35 (protocol 35)"
+  },
+  {
+   "name": "trec_coarse: control prompt-token means equal PROTOCOL.md and differ by at most 3%",
+   "ok": true,
+   "detail": "4169.8 vs 4139.3"
+  },
+  {
+   "name": "trec_fine: discordant count equals PROTOCOL.md",
+   "ok": true,
+   "detail": "40 (protocol 40)"
+  },
+  {
+   "name": "trec_fine: control prompt-token means equal PROTOCOL.md and differ by at most 3%",
+   "ok": true,
+   "detail": "4184.7 vs 4139.3"
+  },
+  {
+   "name": "primary interval stable under a second bootstrap seed",
+   "ok": true,
+   "detail": "[-0.030416666666666665, 0.05583333333333333] vs [-0.029583333333333336, 0.05666666666666667]"
+  },
+  {
+   "name": "analysis-main-a1-pooled.json: 103 reported numbers equal the recomputation",
+   "ok": false,
+   "detail": "differences: [('primary.point', 0.010833333333333339, 0.012916666666666672), ('mechanism.aligned.point', 0.1523809523809524, 0.14642857142857144), ('mechanism.discordant.point', 0.023809523809523808, 0.02976190476190476), ('trec_coarse.acc_lc', 0.7040000000000001, 0.6940000000000001), ('trec_coarse.gap.point', -0.072, -0.06199999999999999)]"
+  },
+  {
+   "name": "analysis-main-a1-pooled.json: verdicts follow the PROTOCOL.md rules",
+   "ok": true,
+   "detail": "primary inconclusive, concordant inconclusive"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder two progress records",
+   "rejected": true,
+   "caught_by": [
+    "nlu/bm25: records in run order",
+    "rescoring: lenient and strict flags equal an independent rescoring of every output",
+    "analysis-main-a1-pooled.json: 103 reported numbers equal the recomputation"
+   ]
+  },
+  {
+   "name": "swap outputs of two questions, flags made consistent",
+   "rejected": true,
+   "caught_by": [
+    "nlu/bm25: receipt equals record (prompt hash, output, seed, options, token counts)",
+    "rescoring: lenient and strict flags equal an independent rescoring of every output",
+    "analysis-main-a1-pooled.json: 103 reported numbers equal the recomputation"
+   ]
+  },
+  {
+   "name": "score change: flip one lenient flag",
+   "rejected": true,
+   "caught_by": [
+    "rescoring: lenient and strict flags equal an independent rescoring of every output",
+    "analysis-main-a1-pooled.json: 103 reported numbers equal the recomputation"
+   ]
+  },
+  {
+   "name": "score change: edit an output to the gold label and mark it correct",
+   "rejected": true,
+   "caught_by": [
+    "nlu/bm25: receipt equals record (prompt hash, output, seed, options, token counts)",
+    "rescoring: lenient and strict flags equal an independent rescoring of every output",
+    "analysis-main-a1-pooled.json: 103 reported numbers equal the recomputation"
+   ]
+  },
+  {
+   "name": "score change: primary point in the analysis file +1 point",
+   "rejected": true,
+   "caught_by": [
+    "rescoring: lenient and strict flags equal an independent rescoring of every output",
+    "analysis-main-a1-pooled.json: 103 reported numbers equal the recomputation"
+   ]
+  },
+  {
+   "name": "membership: drop one question's 5 records",
+   "rejected": true,
+   "caught_by": [
+    "nlu/bm25: membership is exactly the cohort x 5 repeats",
+    "nlu/bm25: records in run order",
+    "nlu/bm25: done.json call count"
+   ]
+  },
+  {
+   "name": "membership: add a question outside the cohort (qi 150)",
+   "rejected": true,
+   "caught_by": [
+    "exception IndexError: list index out of range"
+   ]
+  },
+  {
+   "name": "membership: duplicate a record",
+   "rejected": true,
+   "caught_by": [
+    "nlu/bm25: membership is exactly the cohort x 5 repeats",
+    "nlu/bm25: records in run order",
+    "nlu/bm25: done.json call count"
+   ]
+  },
+  {
+   "name": "label flip: change a gold label, flags made consistent",
+   "rejected": true,
+   "caught_by": [
+    "nlu/bm25: gold label equals parquet and prepared inputs",
+    "rescoring: lenient and strict flags equal an independent rescoring of every output",
+    "analysis-main-a1-pooled.json: 103 reported numbers equal the recomputation"
+   ]
+  },
+  {
+   "name": "label flip: nearest-example flag in sealed prepared inputs",
+   "rejected": true,
+   "caught_by": [
+    "seal: every sealed file matches results/freeze-a1.json",
+    "rescoring: lenient and strict flags equal an independent rescoring of every output",
+    "nlu: discordant count equals PROTOCOL.md"
+   ]
+  },
+  {
+   "name": "window check record edited to 119 of 120",
+   "rejected": true,
+   "caught_by": [
+    "window check (AMENDMENT-1.md item 4): 120 of 120 development outputs identical at num_ctx 8192, so A1-pooled is primary",
+    "rescoring: lenient and strict flags equal an independent rescoring of every output",
+    "analysis-main-a1-pooled.json: 103 reported numbers equal the recomputation"
+   ]
+  },
+  {
+   "name": "num_ctx in one receipt changed to 32768",
+   "rejected": true,
+   "caught_by": [
+    "nlu/bm25: receipt equals record (prompt hash, output, seed, options, token counts)",
+    "rescoring: lenient and strict flags equal an independent rescoring of every output",
+    "analysis-main-a1-pooled.json: 103 reported numbers equal the recomputation"
+   ]
+  },
+  {
+   "name": "seed changed on one record",
+   "rejected": true,
+   "caught_by": [
+    "nlu/bm25: seed rule 1000 x (repeat + 1) + qi and unique",
+    "nlu/bm25: receipt equals record (prompt hash, output, seed, options, token counts)",
+    "rescoring: lenient and strict flags equal an independent rescoring of every output"
+   ]
+  },
+  {
+   "name": "model digest swapped in a manifest",
+   "rejected": true,
+   "caught_by": [
+    "trec_fine/lc: model, digest, server, data pins",
+    "rescoring: lenient and strict flags equal an independent rescoring of every output",
+    "analysis-main-a1-pooled.json: 103 reported numbers equal the recomputation"
+   ]
+  },
+  {
+   "name": "prompt file text edited",
+   "rejected": true,
+   "caught_by": [
+    "trec_fine/lc: prompt file names are sha256 of the user prompt",
+    "trec_fine/lc: one shared context across all questions",
+    "rescoring: lenient and strict flags equal an independent rescoring of every output"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.012916666666666672,
+  "datasets": {
+   "banking77": {
+    "n": 80,
+    "acc_lc": 0.6425,
+    "acc_bm25": 0.705,
+    "gap": {
+     "point": 0.0625,
+     "ci95": [
+      -0.052500000000000005,
+      0.18
+     ],
+     "n": 80
+    },
+    "strict_acc_lc": 0.0,
+    "strict_acc_bm25": 0.0,
+    "upstream_subem_acc_lc": 0.6625,
+    "upstream_subem_acc_bm25": 0.7375,
+    "flip_share_lc": 0.1125,
+    "flip_share_bm25": 0.1,
+    "concordant": {
+     "point": 0.06086956521739132,
+     "ci95": [
+      -0.09999999999999999,
+      0.21739130434782608
+     ],
+     "n": 46
+    },
+    "discordant_aligned": {
+     "point": 0.2882352941176471,
+     "ci95": [
+      0.15294117647058822,
+      0.43529411764705883
+     ],
+     "n": 34
+    },
+    "n_discordant": 34,
+    "support_mean_lc": 3.0125,
+    "support_mean_bm25": 2.85,
+    "nn_rate_lc": 0.325,
+    "nn_rate_bm25": 0.4,
+    "prompt_tokens_bm25": 4182.1875,
+    "prompt_tokens_lc": 4142.925
+   },
+   "clinc150": {
+    "n": 100,
+    "acc_lc": 0.5720000000000001,
+    "acc_bm25": 0.6560000000000001,
+    "gap": {
+     "point": 0.084,
+     "ci95": [
+      -0.022000000000000006,
+      0.19399999999999998
+     ],
+     "n": 100
+    },
+    "strict_acc_lc": 0.0,
+    "strict_acc_bm25": 0.0,
+    "upstream_subem_acc_lc": 0.59,
+    "upstream_subem_acc_bm25": 0.6560000000000001,
+    "flip_share_lc": 0.08,
+    "flip_share_bm25": 0.12,
+    "concordant": {
+     "point": 0.09538461538461539,
+     "ci95": [
+      -0.039999999999999994,
+      0.2276923076923077
+     ],
+     "n": 65
+    },
+    "discordant_aligned": {
+     "point": 0.09714285714285716,
+     "ci95": [
+      -0.08585714285714276,
+      0.27999999999999997
+     ],
+     "n": 35
+    },
+    "n_discordant": 35,
+    "support_mean_lc": 1.9,
+    "support_mean_bm25": 1.83,
+    "nn_rate_lc": 0.34,
+    "nn_rate_bm25": 0.35,
+    "prompt_tokens_bm25": 4036.01,
+    "prompt_tokens_lc": 4139.39
+   },
+   "nlu": {
+    "n": 100,
+    "acc_lc": 0.578,
+    "acc_bm25": 0.61,
+    "gap": {
+     "point": 0.032,
+     "ci95": [
+      -0.07200000000000001,
+      0.134
+     ],
+     "n": 100
+    },
+    "strict_acc_lc": 0.0,
+    "strict_acc_bm25": 0.0,
+    "upstream_subem_acc_lc": 0.588,
+    "upstream_subem_acc_bm25": 0.6140000000000001,
+    "flip_share_lc": 0.09,
+    "flip_share_bm25": 0.06,
+    "concordant": {
+     "point": 0.007894736842105262,
+     "ci95": [
+      -0.10526315789473684,
+      0.1236842105263158
+     ],
+     "n": 76
+    },
+    "discordant_aligned": {
+     "point": 0.2916666666666667,
+     "ci95": [
+      0.09166666666666667,
+      0.4916666666666667
+     ],
+     "n": 24
+    },
+    "n_discordant": 24,
+    "support_mean_lc": 4.71,
+    "support_mean_bm25": 4.53,
+    "nn_rate_lc": 0.34,
+    "nn_rate_bm25": 0.38,
+    "prompt_tokens_bm25": 4089.13,
+    "prompt_tokens_lc": 4138.33
+   },
+   "trec_coarse": {
+    "n": 100,
+    "acc_lc": 0.6940000000000001,
+    "acc_bm25": 0.632,
+    "gap": {
+     "point": -0.06199999999999999,
+     "ci95": [
+      -0.14,
+      0.013999999999999997
+     ],
+     "n": 100
+    },
+    "strict_acc_lc": 0.05,
+    "strict_acc_bm25": 0.0,
+    "upstream_subem_acc_lc": 0.7040000000000001,
+    "upstream_subem_acc_bm25": 0.632,
+    "flip_share_lc": 0.08,
+    "flip_share_bm25": 0.1,
+    "concordant": {
+     "point": -0.046153846153846156,
+     "ci95": [
+      -0.1353846153846154,
+      0.036923076923076927
+     ],
+     "n": 65
+    },
+    "discordant_aligned": {
+     "point": -1.2688263138573217e-17,
+     "ci95": [
+      -0.1542857142857143,
+      0.14857142857142858
+     ],
+     "n": 35
+    },
+    "n_discordant": 35,
+    "support_mean_lc": 43.54,
+    "support_mean_bm25": 43.04,
+    "nn_rate_lc": 0.48,
+    "nn_rate_bm25": 0.55,
+    "prompt_tokens_bm25": 4169.8,
+    "prompt_tokens_lc": 4139.29
+   },
+   "trec_fine": {
+    "n": 100,
+    "acc_lc": 0.254,
+    "acc_bm25": 0.212,
+    "gap": {
+     "point": -0.041999999999999996,
+     "ci95": [
+      -0.11600000000000002,
+      0.031999999999999994
+     ],
+     "n": 100
+    },
+    "strict_acc_lc": 0.006,
+    "strict_acc_bm25": 0.0,
+    "upstream_subem_acc_lc": 0.28,
+    "upstream_subem_acc_bm25": 0.23600000000000002,
+    "flip_share_lc": 0.2,
+    "flip_share_bm25": 0.15,
+    "concordant": {
+     "point": -0.09,
+     "ci95": [
+      -0.18666666666666668,
+      0.006666666666666668
+     ],
+     "n": 60
+    },
+    "discordant_aligned": {
+     "point": 0.10999999999999999,
+     "ci95": [
+      0.0,
+      0.22000000000000003
+     ],
+     "n": 40
+    },
+    "n_discordant": 40,
+    "support_mean_lc": 5.08,
+    "support_mean_bm25": 5.06,
+    "nn_rate_lc": 0.26,
+    "nn_rate_bm25": 0.42,
+    "prompt_tokens_bm25": 4184.74,
+    "prompt_tokens_lc": 4139.29
+   }
+  },
+  "primary": {
+   "point": 0.012916666666666672,
+   "ci95": [
+    -0.030416666666666665,
+    0.05583333333333333
+   ],
+   "n": 480,
+   "verdict": "inconclusive",
+   "paper_gap": 0.09,
+   "paper_gap_inside_ci": false
+  },
+  "primary_other_seed": {
+   "point": 0.012916666666666672,
+   "ci95": [
+    -0.029583333333333336,
+    0.05666666666666667
+   ],
+   "n": 480
+  },
+  "primary_new": {
+   "point": -0.023999999999999997,
+   "ci95": [
+    -0.07401666666666666,
+    0.026
+   ],
+   "n": 300,
+   "verdict": "inconclusive"
+  },
+  "mechanism_new": {
+   "concordant": {
+    "point": -0.03880597014925373,
+    "ci95": [
+     -0.09950248756218906,
+     0.020895522388059706
+    ],
+    "n": 201
+   },
+   "discordant_aligned": {
+    "point": 0.11515151515151514,
+    "ci95": [
+     0.030303030303030304,
+     0.2
+    ],
+    "n": 99
+   }
+  },
+  "mechanism": {
+   "concordant": {
+    "point": 0.003846153846153847,
+    "ci95": [
+     -0.04871794871794872,
+     0.05576923076923078
+    ],
+    "n": 312
+   },
+   "discordant_aligned": {
+    "point": 0.14642857142857144,
+    "ci95": [
+     0.07738095238095238,
+     0.21666666666666665
+    ],
+    "n": 168
+   },
+   "discordant": {
+    "point": 0.02976190476190476,
+    "ci95": [
+     -0.04288690476190475,
+     0.10357142857142858
+    ],
+    "n": 168
+   },
+   "concordant_verdict": "inconclusive"
+  },
+  "totals": {
+   "calls": 4800,
+   "errors": 0,
+   "parsed": 4761,
+   "strict_true": 28,
+   "subem_true": 2710,
+   "rescore_mismatch": 5
+  },
+  "nn_rederived_agreement": {
+   "agree": 934,
+   "n": 960
+  }
+ }
+}

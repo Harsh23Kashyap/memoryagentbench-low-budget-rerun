@@ -1,0 +1,77 @@
+{
+ "command": "sh scripts/rerun_clean_a1.sh (env -i, fresh environment/.venv-a1rerun from uv.lock with uv sync --frozen --no-cache, empty TIKTOKEN_CACHE_DIR in private/rerun-fresh-a1)",
+ "server": "the shared Ollama 0.32.1 server at 127.0.0.1:11434 (not restarted), model digest prefix 845dbda0ea48",
+ "calls": 3000,
+ "identical_outputs": 2999,
+ "identical_prompts": 3000,
+ "identical_lenient_flags": 3000,
+ "arms": {
+  "nlu/lc": {
+   "calls_main": 500,
+   "calls_rerun": 500,
+   "acc_main": 0.578,
+   "acc_rerun": 0.578,
+   "diff_points": 0.0
+  },
+  "nlu/bm25": {
+   "calls_main": 500,
+   "calls_rerun": 500,
+   "acc_main": 0.61,
+   "acc_rerun": 0.61,
+   "diff_points": 0.0
+  },
+  "trec_coarse/lc": {
+   "calls_main": 500,
+   "calls_rerun": 500,
+   "acc_main": 0.704,
+   "acc_rerun": 0.704,
+   "diff_points": 0.0
+  },
+  "trec_coarse/bm25": {
+   "calls_main": 500,
+   "calls_rerun": 500,
+   "acc_main": 0.632,
+   "acc_rerun": 0.632,
+   "diff_points": 0.0
+  },
+  "trec_fine/lc": {
+   "calls_main": 500,
+   "calls_rerun": 500,
+   "acc_main": 0.254,
+   "acc_rerun": 0.254,
+   "diff_points": 0.0
+  },
+  "trec_fine/bm25": {
+   "calls_main": 500,
+   "calls_rerun": 500,
+   "acc_main": 0.212,
+   "acc_rerun": 0.212,
+   "diff_points": 0.0
+  }
+ },
+ "primary_main": {
+  "endpoint": "pooled paired gap, BM25 top-1 minus long-context tail, lenient accuracy, low budget",
+  "point": 0.010833333333333339,
+  "ci95": [
+   -0.031260416666666666,
+   0.05374999999999999
+  ],
+  "n": 480,
+  "verdict": "inconclusive",
+  "paper_table18_gap": 0.09
+ },
+ "primary_rerun": {
+  "endpoint": "pooled paired gap, BM25 top-1 minus long-context tail, lenient accuracy, low budget",
+  "point": 0.010833333333333339,
+  "ci95": [
+   -0.031260416666666666,
+   0.05374999999999999
+  ],
+  "n": 480,
+  "verdict": "inconclusive",
+  "paper_table18_gap": 0.09
+ },
+ "tolerance": "each arm within 2 points, pooled gap within 2 points, verdict unchanged (PROTOCOL.md, AMENDMENT-1.md)",
+ "matched": true,
+ "note": "every call has a fixed seed, so identical outputs show that the pipeline replays; the repeat flip shares measure sampling noise"
+}

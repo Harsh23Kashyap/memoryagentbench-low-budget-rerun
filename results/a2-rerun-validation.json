@@ -1,0 +1,723 @@
+{
+ "validator": "validate/validate_a2.py",
+ "label": "second implementation, amendment 2",
+ "tag": "a2-rerun",
+ "partial": false,
+ "parse_rule": "sealed prefix rule restated (amendment 1's lenient parse); the PROTOCOL.md whole-line reading is counted beside it",
+ "inputs": {
+  "AMENDMENT-2.md": "e49d57232f56c5263e7dde9e76f0c06e0e563ca17afc1ac102f6c1609bf0c006",
+  "results/analysis-a2-rerun.json": "8df7d11271c42d4f1dc8c36345ef2a4b8a932a1c13d4b9c604410c967989c3aa",
+  "results/freeze-a2.json": "cd3e740e5053fc62643f20a182b781a49d71f8287e7d992496c07a888bcb78bf",
+  "results/main-a1-validation.json": "773d598bb8ccdd8313103ba351d1af980c294943ff5b872530c610be05b64264",
+  "results/prepared/a2-edits.json": "e9d997b7c464dbbf0008d5ed40e7b9e46113f1fae36eb35e7549d3d1c220c585",
+  "results/prepared/nlu.json": "6327e5c2190047987e61f9dd06a2d6621d71a9f39a6cd40d1acabdcb19c37af4",
+  "results/prepared/trec_coarse.json": "e3944ba4ca038837de1a3f2f07bf3fbc54a16e42a17db97eef746315e2d494cc",
+  "results/prepared/trec_fine.json": "ed31fae8606fee5e71588f4e3b12fc3339a1acc11477db6df0ebed5db6f09d76",
+  "results/runs/a2-rerun/done.json": "7087039ebc0ba7623d4998b7001bb08f448d235689ae9217938368168756695b",
+  "results/runs/a2-rerun/manifest.json": "de6b079e6b095bccf9bfc361257d4b4a1cbbfb2bfbb070a945466cb7f75e7cb0",
+  "results/runs/a2-rerun/progress.jsonl": "82c749807e213ef6829d3b30ea9b08cbd7ce1cb63926e412a19fca9f8d7e3899",
+  "results/runs/main-a1-nlu-bm25-low/progress.jsonl": "1f30460e304b3458438d625fbaee58d71541b5a290c14c165e385620a2bdee68",
+  "results/runs/main-a1-nlu-lc-low/progress.jsonl": "842dbd5befdf4e0e2099fab6dfdb56e03e42f45b6876c74b9d82b92c00e1d56e",
+  "results/runs/main-a1-trec_coarse-bm25-low/progress.jsonl": "2a3a2cf2dedcc74e0f2b34090db00bc3e5d33fd6efe839e00f58a136cd315820",
+  "results/runs/main-a1-trec_coarse-lc-low/progress.jsonl": "7c152600497e92086bea30edb2436ba7c1fc9521637d0be8ccbf99c98ded77e3",
+  "results/runs/main-a1-trec_fine-bm25-low/progress.jsonl": "0e1ed828317c33ea154f3f7d1189262ac685b290244cee455808975d3ccb497e",
+  "results/runs/main-a1-trec_fine-lc-low/progress.jsonl": "569cbdbfef74e4a3ead464d334927cc034b1e7ecb29abfb14ebb3a822b7584f9",
+  "../../cache/datasets/ai-hyz-MemoryAgentBench-7ea0669/Test_Time_Learning-00000-of-00001.parquet": "5338753be48f925d03318eed66117286e3489025fabe050a547bd086cd7d79c0"
+ },
+ "inputs_note": "receipts, the 420 edited prompts and the unedited amendment 1 prompts were read and cross-checked but not listed",
+ "passed": true,
+ "checks": [
+  {
+   "name": "seal: every file in results/freeze-a2.json matches its sealed sha256",
+   "ok": true,
+   "detail": "8 files; changed: []"
+  },
+  {
+   "name": "manifest: edits sha256 equals the sealed edit file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "manifest: backbone, server and settings are AMENDMENT-2.md's",
+   "ok": true,
+   "detail": "qwen2.5:7b-instruct-q4_K_M 845dbda0ea48 0.32.1"
+  },
+  {
+   "name": "cohort: the 99 discordant questions rebuilt from the prepared inputs equal the edit file's questions",
+   "ok": true,
+   "detail": "99 rebuilt; per dataset {'nlu': 24, 'trec_coarse': 35, 'trec_fine': 40}; matched by {'lc': 36, 'bm25': 63}"
+  },
+  {
+   "name": "cohort: gold labels equal the parquet answers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "unedited outputs: amendment 1 progress files equal the hashes in the passed main-a1 validation",
+   "ok": true,
+   "detail": "changed: []"
+  },
+  {
+   "name": "unedited outputs: 5 successful repeats and one prompt per question and arm",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "edits: every edited prompt equals its unedited amendment 1 prompt except one label, with the recorded old and new label and character delta",
+   "ok": true,
+   "detail": "0 problems: []"
+  },
+  {
+   "name": "edits: each edit is the one AMENDMENT-2.md's rules pick (nearest, decoy, most distant, digit count)",
+   "ok": true,
+   "detail": "0 problems: []; 48 questions with tied nearest examples"
+  },
+  {
+   "name": "edits: removal edits change 0 characters; insertion edits are identical between near and far, 71 at 0, 20 at -1, 8 at +1",
+   "ok": true,
+   "detail": "removal {(0, 0): 99}; insertion near {-1: 20, 0: 71, 1: 8}; near equals far on 99"
+  },
+  {
+   "name": "edits: d is u on 71 of 99 questions",
+   "ok": true,
+   "detail": "71"
+  },
+  {
+   "name": "edits: M holds at least 4 gold-label examples, mean as stated",
+   "ok": true,
+   "detail": "min 4, mean 18.51"
+  },
+  {
+   "name": "edits: o200k token count unchanged by every edit",
+   "ok": true,
+   "detail": "0 of 396 changed"
+  },
+  {
+   "name": "outputs: every record belongs to the design and records appear in run order (question, condition, repeat)",
+   "ok": true,
+   "detail": "1980 records"
+  },
+  {
+   "name": "outputs: no second successful record for a call",
+   "ok": true,
+   "detail": "0 duplicates"
+  },
+  {
+   "name": "outputs: seeds, arms, gold, prompt hashes and labels match the design; lenient and strict flags equal an independent rescoring",
+   "ok": true,
+   "detail": "0 problems: []"
+  },
+  {
+   "name": "receipts: one per successful call, with the request options, model, prompt hash and output",
+   "ok": true,
+   "detail": "0 problems: []"
+  },
+  {
+   "name": "call errors at most 2% (failure rule)",
+   "ok": true,
+   "detail": "0 of 1980"
+  },
+  {
+   "name": "parse rate at least 90% (format rule)",
+   "ok": true,
+   "detail": "1937 of 1980"
+  },
+  {
+   "name": "largest server prompt count under 8,192 tokens",
+   "ok": true,
+   "detail": "4531"
+  },
+  {
+   "name": "completeness: 1,980 successful calls, 5 repeats of 4 conditions for 99 questions",
+   "ok": true,
+   "detail": "1980 of 1980"
+  },
+  {
+   "name": "analysis: input hashes equal the progress file and the sealed edit file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "analysis: calls, errors, parse rate and complete questions recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "analysis: every contrast, per-dataset and per-arm point and every level recomputed exactly",
+   "ok": true,
+   "detail": "differ: []"
+  },
+  {
+   "name": "analysis: question-level intervals within 0.01 of a separate bootstrap",
+   "ok": true,
+   "detail": "differ: []"
+  },
+  {
+   "name": "analysis: context-clustered intervals within 0.03 of a separate cluster bootstrap",
+   "ok": true,
+   "detail": "differences: {'removal': [0.0, 0.0], 'insertion': [0.0, 0.0], 'removal_total': [0.0, 0.0], 'insertion_total': [0.0, 0.0], 'far_remove_vs_original': [0.0, 0.0], 'far_insert_vs_original': [0.0, 0.0], 'decoy_copy_near_minus_far': [0.0, 0.0], 'old_label_kept_near_minus_far': [0.0, 0.0]}"
+  },
+  {
+   "name": "analysis: sealed reading recomputed",
+   "ok": true,
+   "detail": "analysis '(b) one direction only: removal effect above zero, the other not', recomputed 'b'"
+  },
+  {
+   "name": "analysis: failure list consistent with the errors and parse rate",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder two progress records",
+   "rejected": true,
+   "caught_by": [
+    "outputs: every record belongs to the design and records appear in run order (question, condition, repeat)",
+    "analysis: input hashes equal the progress file and the sealed edit file"
+   ]
+  },
+  {
+   "name": "score change: flip one lenient flag",
+   "rejected": true,
+   "caught_by": [
+    "outputs: seeds, arms, gold, prompt hashes and labels match the design; lenient and strict flags equal an independent rescoring",
+    "analysis: input hashes equal the progress file and the sealed edit file"
+   ]
+  },
+  {
+   "name": "score change: an output edited to the gold label, flags made consistent",
+   "rejected": true,
+   "caught_by": [
+    "receipts: one per successful call, with the request options, model, prompt hash and output",
+    "analysis: input hashes equal the progress file and the sealed edit file",
+    "analysis: every contrast, per-dataset and per-arm point and every level recomputed exactly"
+   ]
+  },
+  {
+   "name": "swap the condition labels of a near and a far record",
+   "rejected": true,
+   "caught_by": [
+    "outputs: seeds, arms, gold, prompt hashes and labels match the design; lenient and strict flags equal an independent rescoring",
+    "analysis: input hashes equal the progress file and the sealed edit file"
+   ]
+  },
+  {
+   "name": "membership: add a concordant question outside the cohort",
+   "rejected": true,
+   "caught_by": [
+    "outputs: every record belongs to the design and records appear in run order (question, condition, repeat)",
+    "analysis: input hashes equal the progress file and the sealed edit file",
+    "analysis: calls, errors, parse rate and complete questions recomputed"
+   ]
+  },
+  {
+   "name": "membership: duplicate a successful record",
+   "rejected": true,
+   "caught_by": [
+    "outputs: no second successful record for a call",
+    "analysis: input hashes equal the progress file and the sealed edit file",
+    "analysis: calls, errors, parse rate and complete questions recomputed"
+   ]
+  },
+  {
+   "name": "label flip: gold label changed on a record, flags made consistent",
+   "rejected": true,
+   "caught_by": [
+    "outputs: seeds, arms, gold, prompt hashes and labels match the design; lenient and strict flags equal an independent rescoring",
+    "analysis: input hashes equal the progress file and the sealed edit file"
+   ]
+  },
+  {
+   "name": "label flip: nearest-example flag in the sealed prepared inputs",
+   "rejected": true,
+   "caught_by": [
+    "cohort: the 99 discordant questions rebuilt from the prepared inputs equal the edit file's questions"
+   ]
+  },
+  {
+   "name": "label flip: new label of one far_insert edit in the sealed edit file",
+   "rejected": true,
+   "caught_by": [
+    "seal: every file in results/freeze-a2.json matches its sealed sha256",
+    "manifest: edits sha256 equals the sealed edit file",
+    "edits: every edited prompt equals its unedited amendment 1 prompt except one label, with the recorded old and new label and character delta"
+   ]
+  },
+  {
+   "name": "edited prompt gets a second label change",
+   "rejected": true,
+   "caught_by": [
+    "edits: every edited prompt equals its unedited amendment 1 prompt except one label, with the recorded old and new label and character delta",
+    "edits: removal edits change 0 characters; insertion edits are identical between near and far, 71 at 0, 20 at -1, 8 at +1"
+   ]
+  },
+  {
+   "name": "seed changed on one record",
+   "rejected": true,
+   "caught_by": [
+    "outputs: seeds, arms, gold, prompt hashes and labels match the design; lenient and strict flags equal an independent rescoring",
+    "receipts: one per successful call, with the request options, model, prompt hash and output",
+    "analysis: input hashes equal the progress file and the sealed edit file"
+   ]
+  },
+  {
+   "name": "num_ctx in one receipt changed to 32768",
+   "rejected": true,
+   "caught_by": [
+    "receipts: one per successful call, with the request options, model, prompt hash and output"
+   ]
+  },
+  {
+   "name": "model digest swapped in the manifest",
+   "rejected": true,
+   "caught_by": [
+    "manifest: backbone, server and settings are AMENDMENT-2.md's"
+   ]
+  },
+  {
+   "name": "unedited amendment 1 output changed",
+   "rejected": true,
+   "caught_by": [
+    "unedited outputs: amendment 1 progress files equal the hashes in the passed main-a1 validation"
+   ]
+  },
+  {
+   "name": "membership: drop the first question's 20 records",
+   "rejected": true,
+   "caught_by": [
+    "completeness: 1,980 successful calls, 5 repeats of 4 conditions for 99 questions",
+    "analysis: input hashes equal the progress file and the sealed edit file",
+    "analysis: calls, errors, parse rate and complete questions recomputed"
+   ]
+  },
+  {
+   "name": "score change: removal point in the analysis file +1 point",
+   "rejected": true,
+   "caught_by": [
+    "analysis: every contrast, per-dataset and per-arm point and every level recomputed exactly"
+   ]
+  },
+  {
+   "name": "sealed reading changed in the analysis file",
+   "rejected": true,
+   "caught_by": [
+    "analysis: sealed reading recomputed"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoints": {
+   "removal": {
+    "point": 0.12323232323232322,
+    "ci95": [
+     0.06262626262626263,
+     0.18989898989898987
+    ],
+    "n": 99
+   },
+   "insertion": {
+    "point": 0.022222222222222223,
+    "ci95": [
+     -0.0020202020202020193,
+     0.050505050505050504
+    ],
+    "n": 99
+   }
+  },
+  "questions_complete": 99,
+  "calls": 1980,
+  "call_errors": 0,
+  "parse_rate": 0.9782828282828283,
+  "whole_line_reading_differs_on": 5,
+  "max_prompt_eval_count": 4531,
+  "levels": {
+   "near_remove": 0.3838383838383838,
+   "far_remove": 0.5070707070707071,
+   "near_insert": 0.4626262626262626,
+   "far_insert": 0.4404040404040404,
+   "original_matched": 0.5494949494949496,
+   "original_unmatched": 0.42424242424242425
+  },
+  "contrasts": {
+   "removal": {
+    "point": 0.12323232323232322,
+    "ci95": [
+     0.06262626262626263,
+     0.18989898989898987
+    ],
+    "n": 99,
+    "context_clustered": [
+     0.041666666666666664,
+     0.25060240963855424
+    ],
+    "per_dataset": {
+     "nlu": {
+      "point": 0.25,
+      "ci95": [
+       0.10833333333333332,
+       0.4083333333333334
+      ],
+      "n": 24
+     },
+     "trec_coarse": {
+      "point": 0.10285714285714284,
+      "ci95": [
+       0.017142857142857144,
+       0.2057142857142857
+      ],
+      "n": 35
+     },
+     "trec_fine": {
+      "point": 0.065,
+      "ci95": [
+       -0.025,
+       0.16
+      ],
+      "n": 40
+     }
+    }
+   },
+   "insertion": {
+    "point": 0.022222222222222223,
+    "ci95": [
+     -0.0020202020202020193,
+     0.050505050505050504
+    ],
+    "n": 99,
+    "context_clustered": [
+     -0.006382978723404252,
+     0.06808752417794968
+    ],
+    "per_dataset": {
+     "nlu": {
+      "point": 0.05833333333333333,
+      "ci95": [
+       0.0,
+       0.15
+      ],
+      "n": 24
+     },
+     "trec_coarse": {
+      "point": 1.5860328923216522e-18,
+      "ci95": [
+       -0.03428571428571428,
+       0.02857142857142857
+      ],
+      "n": 35
+     },
+     "trec_fine": {
+      "point": 0.02,
+      "ci95": [
+       -0.010000000000000004,
+       0.05500000000000001
+      ],
+      "n": 40
+     }
+    }
+   },
+   "removal_total": {
+    "point": 0.16565656565656564,
+    "ci95": [
+     0.10095959595959597,
+     0.23636363636363636
+    ],
+    "n": 99,
+    "context_clustered": [
+     0.07272727272727272,
+     0.32499999999999996
+    ],
+    "per_dataset": {
+     "nlu": {
+      "point": 0.3333333333333333,
+      "ci95": [
+       0.17499999999999996,
+       0.5
+      ],
+      "n": 24
+     },
+     "trec_coarse": {
+      "point": 0.11428571428571428,
+      "ci95": [
+       0.02857142857142857,
+       0.21714285714285717
+      ],
+      "n": 35
+     },
+     "trec_fine": {
+      "point": 0.10999999999999999,
+      "ci95": [
+       0.010000000000000004,
+       0.215
+      ],
+      "n": 40
+     }
+    }
+   },
+   "insertion_total": {
+    "point": 0.03838383838383838,
+    "ci95": [
+     0.018181818181818184,
+     0.06060606060606061
+    ],
+    "n": 99,
+    "context_clustered": [
+     0.015909090909090914,
+     0.06363636363636364
+    ],
+    "per_dataset": {
+     "nlu": {
+      "point": 0.03333333333333333,
+      "ci95": [
+       0.0,
+       0.08333333333333333
+      ],
+      "n": 24
+     },
+     "trec_coarse": {
+      "point": 0.02857142857142857,
+      "ci95": [
+       0.005714285714285714,
+       0.06285714285714285
+      ],
+      "n": 35
+     },
+     "trec_fine": {
+      "point": 0.05,
+      "ci95": [
+       0.015000000000000003,
+       0.09000000000000001
+      ],
+      "n": 40
+     }
+    }
+   },
+   "far_remove_vs_original": {
+    "point": -0.04242424242424242,
+    "ci95": [
+     -0.07474747474747474,
+     -0.01414141414141414
+    ],
+    "n": 99,
+    "context_clustered": [
+     -0.09166666666666667,
+     -0.008510638297872339
+    ],
+    "per_dataset": {
+     "nlu": {
+      "point": -0.08333333333333333,
+      "ci95": [
+       -0.1666666666666667,
+       -0.016666666666666663
+      ],
+      "n": 24
+     },
+     "trec_coarse": {
+      "point": -0.011428571428571425,
+      "ci95": [
+       -0.03428571428571428,
+       0.011428571428571429
+      ],
+      "n": 35
+     },
+     "trec_fine": {
+      "point": -0.045,
+      "ci95": [
+       -0.1,
+       4.163336342344337e-18
+      ],
+      "n": 40
+     }
+    }
+   },
+   "far_insert_vs_original": {
+    "point": 0.016161616161616165,
+    "ci95": [
+     -0.004040404040404037,
+     0.03838383838383838
+    ],
+    "n": 99,
+    "context_clustered": [
+     -0.022727272727272724,
+     0.044444444444444446
+    ],
+    "per_dataset": {
+     "nlu": {
+      "point": -0.024999999999999994,
+      "ci95": [
+       -0.06666666666666665,
+       0.0
+      ],
+      "n": 24
+     },
+     "trec_coarse": {
+      "point": 0.02857142857142857,
+      "ci95": [
+       0.0,
+       0.06857142857142857
+      ],
+      "n": 35
+     },
+     "trec_fine": {
+      "point": 0.030000000000000006,
+      "ci95": [
+       -1.3877787807814458e-18,
+       0.065
+      ],
+      "n": 40
+     }
+    }
+   },
+   "decoy_copy_near_minus_far": {
+    "point": 0.09494949494949495,
+    "ci95": [
+     0.044444444444444446,
+     0.15151515151515152
+    ],
+    "n": 99,
+    "context_clustered": [
+     0.018333333333333333,
+     0.2313376232201532
+    ],
+    "per_dataset": {
+     "nlu": {
+      "point": 0.23333333333333336,
+      "ci95": [
+       0.09166666666666667,
+       0.39166666666666666
+      ],
+      "n": 24
+     },
+     "trec_coarse": {
+      "point": 0.08,
+      "ci95": [
+       -0.0057142857142857195,
+       0.18857142857142856
+      ],
+      "n": 35
+     },
+     "trec_fine": {
+      "point": 0.025,
+      "ci95": [
+       -0.005,
+       0.075
+      ],
+      "n": 40
+     }
+    }
+   },
+   "old_label_kept_near_minus_far": {
+    "point": 0.008080808080808083,
+    "ci95": [
+     -0.03636363636363636,
+     0.05252525252525253
+    ],
+    "n": 99,
+    "context_clustered": [
+     -0.05454545454545454,
+     0.056832509881422716
+    ],
+    "per_dataset": {
+     "nlu": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 24
+     },
+     "trec_coarse": {
+      "point": -0.022857142857142854,
+      "ci95": [
+       -0.13714285714285715,
+       0.0857142857142857
+      ],
+      "n": 35
+     },
+     "trec_fine": {
+      "point": 0.04,
+      "ci95": [
+       -0.005,
+       0.10499999999999998
+      ],
+      "n": 40
+     }
+    }
+   }
+  },
+  "by_arm": {
+   "removal": {
+    "bm25": {
+     "point": 0.146031746031746,
+     "ci95": [
+      0.06984126984126984,
+      0.22857142857142856
+     ],
+     "n": 63
+    },
+    "lc": {
+     "point": 0.08333333333333333,
+     "ci95": [
+      -0.01666666666666667,
+      0.19444444444444445
+     ],
+     "n": 36
+    }
+   },
+   "insertion": {
+    "bm25": {
+     "point": 0.005555555555555554,
+     "ci95": [
+      -0.027777777777777783,
+      0.03888888888888889
+     ],
+     "n": 36
+    },
+    "lc": {
+     "point": 0.031746031746031744,
+     "ci95": [
+      3.52451753849256e-18,
+      0.06666666666666668
+     ],
+     "n": 63
+    }
+   }
+  },
+  "nn_after_note": "99 of 99 near_remove nn_match_after flags agree with the first-listed nearest example's label; under \\w+ word tokens instead of [a-z0-9']+ tokens the edited near example is still a nearest one on 97 of 99 (near_remove) and 94 of 99 (near_insert); examples split by a chunk wrapper are not candidates in the sealed reading; rejoined, one would be the nearest on 1 question-arm pairs: [('nlu', 42, 'lc', 'gold')]",
+  "reading": "b",
+  "context_clustered_difference": {
+   "removal": [
+    0.0,
+    0.0
+   ],
+   "insertion": [
+    0.0,
+    0.0
+   ],
+   "removal_total": [
+    0.0,
+    0.0
+   ],
+   "insertion_total": [
+    0.0,
+    0.0
+   ],
+   "far_remove_vs_original": [
+    0.0,
+    0.0
+   ],
+   "far_insert_vs_original": [
+    0.0,
+    0.0
+   ],
+   "decoy_copy_near_minus_far": [
+    0.0,
+    0.0
+   ],
+   "old_label_kept_near_minus_far": [
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

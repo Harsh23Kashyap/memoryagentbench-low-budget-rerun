@@ -1,0 +1,34 @@
+{
+ "ran": true,
+ "command": "sh scripts/run_sealed.sh main",
+ "started": "2026-12-09T01:07:20+0530",
+ "finished": "2026-12-09T06:32:02+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/runs/main-banking77-lc-low/progress.jsonl",
+  "results/runs/main-banking77-lc-low/manifest.json",
+  "results/runs/main-banking77-lc-low/done.json",
+  "results/runs/main-banking77-bm25-low/progress.jsonl",
+  "results/runs/main-banking77-bm25-low/manifest.json",
+  "results/runs/main-banking77-bm25-low/done.json",
+  "results/runs/main-clinc150-lc-low/progress.jsonl",
+  "results/runs/main-clinc150-lc-low/manifest.json",
+  "results/runs/main-clinc150-lc-low/done.json",
+  "results/runs/main-clinc150-bm25-low/progress.jsonl",
+  "results/runs/main-clinc150-bm25-low/manifest.json",
+  "results/runs/main-clinc150-bm25-low/done.json",
+  "results/analysis-main.json",
+  "results/main-checks.json"
+ ],
+ "receipts": 1800,
+ "execution_note": "The sequence in scripts/run_sealed.sh ran in two sessions. Arms 1 to 3 (BANKING77 long context, BANKING77 BM25, CLINC150 long context) finished between 01:07 and 01:53; the session then stopped when the disk and swap filled. No fourth run directory existed, so nothing was half written. At 06:25 the fourth arm (CLINC150 BM25) and analyze.py ran with the same commands as lines 4 and 5 of the script, after an Ollama server restart with the same version (0.32.1) and model digest (845dbda0ea48). The seal check passed before every arm (run_arm.py) and again after the run (results/main-checks.json). Logs: results/logs/stage9-main.log, results/logs/stage9-main-resume.log.",
+ "primary": {
+  "endpoint": "pooled paired gap, BM25 top-1 minus long-context tail, lenient accuracy, low budget, 180 questions x 5 repeats per arm",
+  "point": 0.0744,
+  "ci95": [-0.0056, 0.1556],
+  "verdict": "inconclusive (interval spans zero and leaves the 5-point margin)",
+  "paper_target": 0.09,
+  "target_met": false
+ },
+ "failure_checks": "0 call errors of 1,800; parse rate 1.0 in every arm; 1,800 receipts for 1,800 calls; seeds unique; strict exact match 0 of 1,800 as on the development slice"
+}

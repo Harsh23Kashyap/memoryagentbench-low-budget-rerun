@@ -1,0 +1,469 @@
+{
+ "label": "amendment 2 edited prompts",
+ "screen": true,
+ "n_questions": 6,
+ "available": {
+  "near_remove": 6,
+  "far_remove": 6,
+  "near_insert": 6,
+  "far_insert": 6
+ },
+ "conditions": [
+  "near_remove",
+  "far_remove",
+  "near_insert",
+  "far_insert"
+ ],
+ "questions": [
+  {
+   "dataset": "banking77",
+   "qi": 4,
+   "gold": "22",
+   "matched_arm": "bm25",
+   "unmatched_arm": "lc",
+   "decoy": "41",
+   "decoy_rule": "unmatched arm's nearest label",
+   "n_examples_matched": 222,
+   "n_examples_unmatched": 231,
+   "gold_examples_matched": 3,
+   "gold_examples_unmatched": 3,
+   "original_prompt_sha256": {
+    "lc": "48a41f7235de376316f6ca804e9675e12a41c1721062ccf6f1cd20f1e35c43c7",
+    "bm25": "ad96783593493fffab07c61b215dd9918c8e27fe96251164a126be4567f19241"
+   },
+   "conditions": {
+    "near_remove": {
+     "available": true,
+     "arm": "bm25",
+     "edited_k": 73,
+     "nearest_k": 73,
+     "old_label": "22",
+     "new_label": "41",
+     "jaccard": 0.3125,
+     "position_gap": 0,
+     "char_delta": 0,
+     "o200k_delta": 0,
+     "nn_match_after": false,
+     "prompt_sha256": "2a3c8b036c857307c86ff9e55498c78287995c18e3455eb81ab5001ab1707216"
+    },
+    "far_remove": {
+     "available": true,
+     "arm": "bm25",
+     "edited_k": 185,
+     "nearest_k": 73,
+     "old_label": "22",
+     "new_label": "41",
+     "jaccard": 0.222222,
+     "position_gap": 112,
+     "char_delta": 0,
+     "o200k_delta": 0,
+     "nn_match_after": true,
+     "prompt_sha256": "6e41dd606d186596d52ef3516c5ccfa3ded0ce7029fd618d13829a61d999ed01"
+    },
+    "near_insert": {
+     "available": true,
+     "arm": "lc",
+     "edited_k": 204,
+     "nearest_k": 204,
+     "old_label": "41",
+     "new_label": "22",
+     "jaccard": 0.35,
+     "position_gap": 0,
+     "char_delta": 0,
+     "o200k_delta": 0,
+     "nn_match_after": true,
+     "prompt_sha256": "8c6c4f9ebfda434a40cfd9576983b608adc1e981f86a053308637512de759c55"
+    },
+    "far_insert": {
+     "available": true,
+     "arm": "lc",
+     "edited_k": 201,
+     "nearest_k": 204,
+     "old_label": "30",
+     "new_label": "22",
+     "jaccard": 0.0,
+     "position_gap": 3,
+     "char_delta": 0,
+     "o200k_delta": 0,
+     "nn_match_after": false,
+     "prompt_sha256": "766fdc572445dc41e6b30070b83fec1caa68bb2434c706e0a2eeab9c847b5dee"
+    }
+   }
+  },
+  {
+   "dataset": "banking77",
+   "qi": 8,
+   "gold": "6",
+   "matched_arm": "bm25",
+   "unmatched_arm": "lc",
+   "decoy": "2",
+   "decoy_rule": "most frequent wrong label of the gold length in the matched context",
+   "n_examples_matched": 222,
+   "n_examples_unmatched": 231,
+   "gold_examples_matched": 2,
+   "gold_examples_unmatched": 2,
+   "original_prompt_sha256": {
+    "lc": "b4667d30e6e0014493250722bdfd7366bc5784f38acd69bb45c7df3dbb1b1ef2",
+    "bm25": "b169ce9e34cc82bf1c108b6ebd92dd9dddf9d7f3f62bbc4e6de1328981445fb0"
+   },
+   "conditions": {
+    "near_remove": {
+     "available": true,
+     "arm": "bm25",
+     "edited_k": 51,
+     "nearest_k": 51,
+     "old_label": "6",
+     "new_label": "2",
+     "jaccard": 0.428571,
+     "position_gap": 0,
+     "char_delta": 0,
+     "o200k_delta": 0,
+     "nn_match_after": false,
+     "prompt_sha256": "aa8710526c7ad9dce3f1783eb2c9d31bf57d59f5efc376d9ff7432bfb1a8895b"
+    },
+    "far_remove": {
+     "available": true,
+     "arm": "bm25",
+     "edited_k": 161,
+     "nearest_k": 51,
+     "old_label": "6",
+     "new_label": "2",
+     "jaccard": 0.266667,
+     "position_gap": 110,
+     "char_delta": 0,
+     "o200k_delta": 0,
+     "nn_match_after": true,
+     "prompt_sha256": "d3dfb9ef0e6d4d26f4098d8660583729a96aa9bf814fca16d3eede829876f225"
+    },
+    "near_insert": {
+     "available": true,
+     "arm": "lc",
+     "edited_k": 203,
+     "nearest_k": 203,
+     "old_label": "18",
+     "new_label": "6",
+     "jaccard": 0.352941,
+     "position_gap": 0,
+     "char_delta": -1,
+     "o200k_delta": 0,
+     "nn_match_after": true,
+     "prompt_sha256": "cabae3f320a39f5b8291f0b15608bce059091cd4cbf2d5d74b8ef95ba37a0a3d"
+    },
+    "far_insert": {
+     "available": true,
+     "arm": "lc",
+     "edited_k": 202,
+     "nearest_k": 203,
+     "old_label": "16",
+     "new_label": "6",
+     "jaccard": 0.0,
+     "position_gap": 1,
+     "char_delta": -1,
+     "o200k_delta": 0,
+     "nn_match_after": false,
+     "prompt_sha256": "08ba958fdb4597cb8f16102707bbd6f4d8c7bd1fd8798a6eb6484c4242ee8304"
+    }
+   }
+  },
+  {
+   "dataset": "banking77",
+   "qi": 12,
+   "gold": "15",
+   "matched_arm": "lc",
+   "unmatched_arm": "bm25",
+   "decoy": "16",
+   "decoy_rule": "most frequent wrong label of the gold length in the matched context",
+   "n_examples_matched": 231,
+   "n_examples_unmatched": 222,
+   "gold_examples_matched": 2,
+   "gold_examples_unmatched": 3,
+   "original_prompt_sha256": {
+    "lc": "2c8ccbe183a7e8e83bd0f64dc63bc50d63eaeb5fe8f2a7aaafb137d976be55c0",
+    "bm25": "143ca89fbdbd15860b53862e8ff3364951387541143aa6fabf6e67548bbe2a19"
+   },
+   "conditions": {
+    "near_remove": {
+     "available": true,
+     "arm": "lc",
+     "edited_k": 142,
+     "nearest_k": 142,
+     "old_label": "15",
+     "new_label": "16",
+     "jaccard": 0.428571,
+     "position_gap": 0,
+     "char_delta": 0,
+     "o200k_delta": 0,
+     "nn_match_after": false,
+     "prompt_sha256": "5af7550526c37f0eaa68a79beb6aba9f032dd81b8141d0de4cf5af3a179ec47b"
+    },
+    "far_remove": {
+     "available": true,
+     "arm": "lc",
+     "edited_k": 43,
+     "nearest_k": 142,
+     "old_label": "15",
+     "new_label": "16",
+     "jaccard": 0.2,
+     "position_gap": 99,
+     "char_delta": 0,
+     "o200k_delta": 0,
+     "nn_match_after": true,
+     "prompt_sha256": "abbb9dba819daed95acb20fe84e32499b11006f86ed7599484e9d2ad0c9610e4"
+    },
+    "near_insert": {
+     "available": true,
+     "arm": "bm25",
+     "edited_k": 128,
+     "nearest_k": 128,
+     "old_label": "1",
+     "new_label": "15",
+     "jaccard": 0.266667,
+     "position_gap": 0,
+     "char_delta": 1,
+     "o200k_delta": 0,
+     "nn_match_after": true,
+     "prompt_sha256": "8a77d7c7f5d585641ce72fead361b793e2b5f9ebf6cfbf9298494185e8cb218c"
+    },
+    "far_insert": {
+     "available": true,
+     "arm": "bm25",
+     "edited_k": 136,
+     "nearest_k": 128,
+     "old_label": "5",
+     "new_label": "15",
+     "jaccard": 0.0,
+     "position_gap": 8,
+     "char_delta": 1,
+     "o200k_delta": 0,
+     "nn_match_after": false,
+     "prompt_sha256": "772562c804f30077bbf402f4e901dd37f11928ac11a69513853ee73182bc7f65"
+    }
+   }
+  },
+  {
+   "dataset": "banking77",
+   "qi": 14,
+   "gold": "45",
+   "matched_arm": "bm25",
+   "unmatched_arm": "lc",
+   "decoy": "12",
+   "decoy_rule": "most frequent wrong label of the gold length in the matched context",
+   "n_examples_matched": 222,
+   "n_examples_unmatched": 231,
+   "gold_examples_matched": 3,
+   "gold_examples_unmatched": 3,
+   "original_prompt_sha256": {
+    "lc": "e550063ab32768df1f481751f64ab7fcbbe99fcd17eb3e20f90ea0f4f6c93f5b",
+    "bm25": "79def94f0540e8ac30e9b9c2f08ed92a4368ca6dd13e924c3f2521188f1cd150"
+   },
+   "conditions": {
+    "near_remove": {
+     "available": true,
+     "arm": "bm25",
+     "edited_k": 178,
+     "nearest_k": 178,
+     "old_label": "45",
+     "new_label": "12",
+     "jaccard": 0.461538,
+     "position_gap": 0,
+     "char_delta": 0,
+     "o200k_delta": 0,
+     "nn_match_after": false,
+     "prompt_sha256": "aa461bd6e7fc94b5e5d91ebc848ac63ba8e231d9c49e5680e2684d9414414c9c"
+    },
+    "far_remove": {
+     "available": true,
+     "arm": "bm25",
+     "edited_k": 16,
+     "nearest_k": 178,
+     "old_label": "45",
+     "new_label": "12",
+     "jaccard": 0.181818,
+     "position_gap": 162,
+     "char_delta": 0,
+     "o200k_delta": 0,
+     "nn_match_after": true,
+     "prompt_sha256": "115295cf0b2eaf40d3115c0e60f0fb92ddaceb1c7e893fff4f285355151c2881"
+    },
+    "near_insert": {
+     "available": true,
+     "arm": "lc",
+     "edited_k": 0,
+     "nearest_k": 0,
+     "old_label": "1",
+     "new_label": "45",
+     "jaccard": 0.5,
+     "position_gap": 0,
+     "char_delta": 1,
+     "o200k_delta": 0,
+     "nn_match_after": true,
+     "prompt_sha256": "3d7c69d13bddf6cd3333ce2e0782db5931acbce06b6e6c6a96f88426e8b1f616"
+    },
+    "far_insert": {
+     "available": true,
+     "arm": "lc",
+     "edited_k": 17,
+     "nearest_k": 0,
+     "old_label": "3",
+     "new_label": "45",
+     "jaccard": 0.0,
+     "position_gap": 17,
+     "char_delta": 1,
+     "o200k_delta": 0,
+     "nn_match_after": false,
+     "prompt_sha256": "ec69d3ad6414b06229fecf8dcdfefe11547289442ad83a304a9bdb2b947af6d5"
+    }
+   }
+  },
+  {
+   "dataset": "banking77",
+   "qi": 16,
+   "gold": "63",
+   "matched_arm": "bm25",
+   "unmatched_arm": "lc",
+   "decoy": "27",
+   "decoy_rule": "unmatched arm's nearest label",
+   "n_examples_matched": 232,
+   "n_examples_unmatched": 231,
+   "gold_examples_matched": 4,
+   "gold_examples_unmatched": 4,
+   "original_prompt_sha256": {
+    "lc": "5d16c3a044bece6f2a3776aa2333e388fba9c65443ce2e4249bafa6e91aca4e3",
+    "bm25": "8be5d50cb7c283d5d75f9ae1401c61a97a64c0facc13aa1fec93f8951923b54e"
+   },
+   "conditions": {
+    "near_remove": {
+     "available": true,
+     "arm": "bm25",
+     "edited_k": 98,
+     "nearest_k": 98,
+     "old_label": "63",
+     "new_label": "27",
+     "jaccard": 0.4,
+     "position_gap": 0,
+     "char_delta": 0,
+     "o200k_delta": 0,
+     "nn_match_after": false,
+     "prompt_sha256": "d0bd7dca10b46d655ec918877b6b6a3065fee83ab9b6fc1dd3d78ce8318893f7"
+    },
+    "far_remove": {
+     "available": true,
+     "arm": "bm25",
+     "edited_k": 179,
+     "nearest_k": 98,
+     "old_label": "63",
+     "new_label": "27",
+     "jaccard": 0.0,
+     "position_gap": 81,
+     "char_delta": 0,
+     "o200k_delta": 0,
+     "nn_match_after": true,
+     "prompt_sha256": "439f3b77d4b78a9c5a9c60efb96b6fe7f686203046aec72a1e4907cf8e012563"
+    },
+    "near_insert": {
+     "available": true,
+     "arm": "lc",
+     "edited_k": 30,
+     "nearest_k": 30,
+     "old_label": "27",
+     "new_label": "63",
+     "jaccard": 0.2,
+     "position_gap": 0,
+     "char_delta": 0,
+     "o200k_delta": 0,
+     "nn_match_after": true,
+     "prompt_sha256": "71643b0e3bc46b592368decdd341cc9756231f117f584b40c5a70cf0275e2edc"
+    },
+    "far_insert": {
+     "available": true,
+     "arm": "lc",
+     "edited_k": 32,
+     "nearest_k": 30,
+     "old_label": "65",
+     "new_label": "63",
+     "jaccard": 0.0,
+     "position_gap": 2,
+     "char_delta": 0,
+     "o200k_delta": 0,
+     "nn_match_after": false,
+     "prompt_sha256": "6be9ed59b7323a2a9ab14dbcf25ff23851b0409d0ad3fdd9db9474e440d4bb73"
+    }
+   }
+  },
+  {
+   "dataset": "banking77",
+   "qi": 18,
+   "gold": "22",
+   "matched_arm": "bm25",
+   "unmatched_arm": "lc",
+   "decoy": "42",
+   "decoy_rule": "unmatched arm's nearest label",
+   "n_examples_matched": 222,
+   "n_examples_unmatched": 231,
+   "gold_examples_matched": 3,
+   "gold_examples_unmatched": 3,
+   "original_prompt_sha256": {
+    "lc": "f5102ee59236196361f9d12c7e4d9c166a48860929ad7e1f538dce372f3cd1ef",
+    "bm25": "c717e299a8a0ee5fd8ccecba9e7d733f4cfd8240e9a4a7c0ade69b2bf3c5f7f6"
+   },
+   "conditions": {
+    "near_remove": {
+     "available": true,
+     "arm": "bm25",
+     "edited_k": 73,
+     "nearest_k": 73,
+     "old_label": "22",
+     "new_label": "42",
+     "jaccard": 0.333333,
+     "position_gap": 0,
+     "char_delta": 0,
+     "o200k_delta": 0,
+     "nn_match_after": false,
+     "prompt_sha256": "cd6d9bb3bcd97fd5be080251a41b60b3a9c81c8aef0abbc9f50425c25408bc43"
+    },
+    "far_remove": {
+     "available": true,
+     "arm": "bm25",
+     "edited_k": 13,
+     "nearest_k": 73,
+     "old_label": "22",
+     "new_label": "42",
+     "jaccard": 0.058824,
+     "position_gap": 60,
+     "char_delta": 0,
+     "o200k_delta": 0,
+     "nn_match_after": true,
+     "prompt_sha256": "5288b48319ab29bf98bb5686ea10c6403065c997d7e7fca55912ae58334b3978"
+    },
+    "near_insert": {
+     "available": true,
+     "arm": "lc",
+     "edited_k": 9,
+     "nearest_k": 9,
+     "old_label": "42",
+     "new_label": "22",
+     "jaccard": 0.285714,
+     "position_gap": 0,
+     "char_delta": 0,
+     "o200k_delta": 0,
+     "nn_match_after": true,
+     "prompt_sha256": "4cf31397a266f713862b45f7cf86ce24852cd98b432e478d581aac38dfabfbfb"
+    },
+    "far_insert": {
+     "available": true,
+     "arm": "lc",
+     "edited_k": 8,
+     "nearest_k": 9,
+     "old_label": "63",
+     "new_label": "22",
+     "jaccard": 0.0,
+     "position_gap": 1,
+     "char_delta": 0,
+     "o200k_delta": 0,
+     "nn_match_after": false,
+     "prompt_sha256": "0214bbea472d83b954fddfdf93f6433769e56ccb2d56060a6617d2cf47ab019b"
+    }
+   }
+  }
+ ]
+}

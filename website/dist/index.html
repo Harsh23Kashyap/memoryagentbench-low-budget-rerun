@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="tonal" data-motion>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>MemoryAgentBench on a local model: BM25 or long context at 4K tokens</title>
+  <meta name="description" content="A local-backbone replication of the MemoryAgentBench Table 18 test of BM25 and long context, with repeats, intervals, three more sets and a question explorer.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MemoryAgentBench on a local model: BM25 or long context at 4K tokens">
+  <meta property="og:description" content="The paper's low-budget BM25 lead, rerun on a local 7B model over 180 questions with 5 repeats each and a 95% interval, then on 300 new questions under a sealed amendment.">
+  <meta property="og:image" content="https://memoryagentbench-low-budget-rerun.pages.dev/share.png">
+  <meta property="og:url" content="https://memoryagentbench-low-budget-rerun.pages.dev/">
+  <link rel="canonical" href="https://memoryagentbench-low-budget-rerun.pages.dev/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="site-kind" content="tech">
+  <meta name="page-type" content="software">
+  <meta name="theme-color" content="#F0F4F6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1517" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/motion/motion.css">
+  <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+  <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+  <link rel="modulepreload" href="/assets/motion/motion.js">
+  <link rel="modulepreload" href="/assets/moments/moments.js">
+  <link rel="modulepreload" href="/assets/moments/lib.js">
+  <link rel="modulepreload" href="/assets/moments/word-highlight/moment.js">
+  <script type="module" crossorigin src="/assets/main-CW7c1AW9.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/style-9nc3ZjzI.js">
+  <link rel="stylesheet" crossorigin href="/assets/style-lAnBYQd-.css">
+  <link rel="stylesheet" crossorigin href="/assets/main-mgXcbTai.css">
+</head>
+<body>
+<!-- deal: kind tech (page type software, site-kind tech); hero centred; nav-cards re-dealt to nav-centre (no photographs for panel cards);
+     footer-columns; close-word; rhythm dark-band (the mechanism section); buttons tonal; mark arc; moment word-highlight (statement) -->
+<header class="nav nav--centre">
+  <div class="wrap nav__row">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="nav__logo" href="#main" aria-label="MemoryAgentBench rerun, back to the top">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 18a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span>
+      <span class="nav__name">MemoryAgentBench rerun</span>
+    </a>
+    <nav class="nav__links" aria-label="Sections">
+      <a class="nav__item" href="#paper">Paper</a>
+      <a class="nav__item" href="#rerun">Rerun</a>
+      <a class="nav__item" href="#five-sets">New sets</a>
+      <a class="nav__item" href="#mechanism">Mechanism</a>
+      <a class="nav__item" href="#explorer">Explorer</a>
+      <a class="nav__item" href="#sources">Sources</a>
+    </nav>
+    <a class="btn btn--primary nav__cta" href="#explorer">Compare the two agents</a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="hero hero--centred" id="top" data-enter aria-labelledby="hero-h" style="--h: 1">
+    <div class="wrap">
+      <div class="hero-text">
+      <div class="hero__c">
+      <p class="notice">A local-backbone replication of Table 18 in MemoryAgentBench</p>
+      <h1 id="hero-h">MemoryAgentBench replication: BM25 against long context</h1>
+      <p class="hero__lead">On 99 held-out questions, taking the gold label off the nearest example costs <strong>12.3 points more than taking it off a distant one (+6.3 to +18.8)</strong>; adding it gains 2.2 (-0.2 to +5.1), not reliably.</p>
+      <p class="hero__fact">BANKING77, the Table 18 set: BM25 leads by 6.3 (-5.3 to +18.0) against the paper's +9.0 from one run.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="#explorer">Compare the two agents</a>
+        <a class="btn btn--secondary" href="#paper">Read the paper's claim</a>
+      </div>
+      </div>
+      <div class="hero__window frame" data-ui data-enter-media>
+        <div class="example" id="hero-example" aria-labelledby="hero-example-q">
+          <div class="example__head">
+            <p class="t-label">Saved example from the run</p>
+            <p class="example__q" id="hero-example-q">BANKING77, question 66: <q>Is my cash withdrawal pending?</q> <span class="muted">Gold label 24.</span></p>
+          </div>
+          <div class="example__row">
+            <p class="example__agent"><span class="key key--lc" aria-hidden="true"></span>Long context</p>
+            <div class="strip" data-strip="banking77-66" data-arm="lc" role="img" aria-label="Long-context window for question 66: its most similar example carries label 65, not the gold label"></div>
+            <p class="example__result"><span class="example__why">Most similar example carries label 65. </span>Correct in 0 of 5 repeats</p>
+          </div>
+          <div class="example__row">
+            <p class="example__agent"><span class="key key--bm" aria-hidden="true"></span>BM25 top-1</p>
+            <div class="strip" data-strip="banking77-66" data-arm="bm25" role="img" aria-label="BM25 window for question 66: its most similar example carries the gold label 24"></div>
+            <p class="example__result"><span class="example__why">Most similar example carries label 24. </span>Correct in 5 of 5 repeats</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section class="section" id="paper" aria-labelledby="paper-h" style="--h: 1">
+    <div class="wrap">
+      <h2 id="paper-h">Table 18 in the paper. <span class="muted">One run, no interval</span></h2>
+      <div class="split">
+        <div class="split__text measure">
+          <p>MemoryAgentBench tests memory agents on four competencies by feeding them a long input in chunks and asking questions afterwards. In Test-Time Learning, the stream is a list of labelled examples and each question is a new sentence to label from them.</p>
+          <p>Its Table 18 compares a long-context agent and a BM25 retrieval agent at matched compute on BANKING77 with GPT-4.1-mini: the long-context agent keeps the last part of the stream, the BM25 agent fetches the single best-matching chunk. At about 4K tokens the text says <q class="quote">RAG (83.0) significantly outperforms LC models (74.0)</q>, from one run of 100 questions.</p>
+          <dl class="pair-list facts">
+            <dt>Replicated locally</dt><dd>That 4K comparison, both agents rebuilt from the released code, on a local 7B model in place of GPT-4.1-mini.</dd>
+            <dt>Extended and measured</dt><dd>5 repeats, 95% intervals, four more classification sets and the example nearest each question.</dd>
+            <dt>The explorer</dt><dd>Pick any of the 180 questions, see both windows and all ten answers, and download the comparison.</dd>
+          </dl>
+        </div>
+        <figure class="split__visual panel" data-ui aria-labelledby="paper-fig-h">
+          <p class="t-label" id="paper-fig-h">Table 18, BANKING77, GPT-4.1-mini, about 4K tokens</p>
+          <div class="bars" role="img" aria-label="Paper Table 18 at about 4K tokens: long context 74.0, BM25 83.0">
+            <div class="bars__row"><span class="bars__name"><span class="key key--lc" aria-hidden="true"></span>Long context</span><span class="bars__track"><span class="bars__fill bars__fill--lc" style="--v: 74"></span></span><span class="bars__val">74.0</span></div>
+            <div class="bars__row"><span class="bars__name"><span class="key key--bm" aria-hidden="true"></span>BM25 top-1</span><span class="bars__track"><span class="bars__fill bars__fill--bm" style="--v: 83"></span></span><span class="bars__val">83.0</span></div>
+          </div>
+          <p class="small">At about 40K and 104K tokens the same table has long context ahead: 90.0 against 89.0, and 93.0 against 88.0. Only the 4K budget was rerun here.</p>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="rerun" aria-labelledby="rerun-h" style="--h: 1">
+    <div class="wrap">
+      <h2 id="rerun-h">The rerun on 180 questions at 4K tokens. <span class="muted">Same direction, interval crosses zero</span></h2>
+      <div class="split">
+        <div class="split__text">
+          <p class="measure">On BANKING77, the set in Table 18, BM25 leads by 6.3 points (-5.3 to +18.0); the paper's +9.0 is inside. Over 180 questions with CLINC150 the gap is 7.4 (-0.6 to +15.6), inconclusive by the sealed rule.</p>
+          <div class="scroll-region" role="region" aria-label="Accuracy by arm and dataset" tabindex="0">
+            <table class="num-table">
+              <thead><tr><th scope="col">Arm, about 4K tokens</th><th scope="col">BANKING77, 80 questions</th><th scope="col">CLINC150, 100 questions</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><span class="key key--lc" aria-hidden="true"></span>Long context (control)</th><td>64.3%</td><td>57.2%</td></tr>
+                <tr><th scope="row"><span class="key key--bm" aria-hidden="true"></span>BM25 top-1</th><td>70.5%</td><td>65.6%</td></tr>
+                <tr><th scope="row">Gap, 95% interval</th><td>+6.3 (-5.3 to +18.0)</td><td>+8.4 (-2.2 to +19.4)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small measure">Failed before the run: on the development slice, long context, 45.0%, is 29.0 points from the paper's 74.0, past the 25-point band; BM25, 71.7% against 83.0, is inside.</p>
+          <details class="disclosure">
+            <summary>How the rerun was run<svg class="chev" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p>Both agents ran on qwen2.5 7B instruct at 4-bit through Ollama 0.32.1, temperature 0.7, 4,096-token chunks and budget. The protocol was sealed before any evaluation output existed. BANKING77's development questions are left out; CLINC150 was never touched before the run and is not in Table 18. Each gap is the mean over questions of each question's 5-repeat accuracy, with a percentile bootstrap over questions inside each dataset. The paper's sampling temperature of 0.7 was kept; every call has its own fixed seed.</p>
+            <p>The design had about 50% power for a true 9-point gap, and the target set before the run, an interval above zero, was missed. The sealed prediction that BANKING77 would show the larger gap did not hold either: +6.3 against +8.4.</p>
+          </details>
+        </div>
+        <figure class="split__visual panel chart" data-ui aria-labelledby="gap-fig-h">
+          <p class="t-label" id="gap-fig-h">BM25 minus long context, points, with 95% intervals</p>
+          <div class="chart__plot" id="chart-gap" role="region" tabindex="0" aria-label="Rerun gap chart, scrolls sideways when text is enlarged" data-chart="gap" aria-busy="true"><div class="skeleton skeleton--chart" aria-hidden="true"></div></div>
+          <p class="small">Shaded: the 5-point margin fixed before the run. Open diamond: the paper's single-run gap on BANKING77.</p>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="five-sets" aria-labelledby="five-h" style="--h: 1; --hm: 2">
+    <div class="wrap">
+      <h2 id="five-h">Amendment 1 on 300 new questions from three sets. <span class="muted">Inconclusive, and the sign varies by set</span></h2>
+      <div class="split">
+        <div class="split__text">
+          <p class="measure">A second protocol, sealed before any of its outputs, added NLU, TREC Coarse and TREC Fine, 100 questions each, with the same code, seeds and parse. On the 300 new questions the gap is -2.7 points: -7.6 to +2.3 over questions, -9.1 to +4.7 over the 3 contexts. With the 180 added, the 480 mix two model windows, so their +1.1 (-3.1 to +5.4) is a descriptive average.</p>
+          <div class="scroll-region" role="region" aria-label="Accuracy by set in the amendment" tabindex="0">
+            <table class="num-table num-table--dense">
+              <thead><tr><th scope="col">Set, 5 repeats each</th><th scope="col">Long context</th><th scope="col">BM25</th><th scope="col">Gap, 95% interval</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">BANKING77, 80</th><td>64.3%</td><td>70.5%</td><td>+6.3 <span class="ci">(-5.3 to +18.0)</span></td></tr>
+                <tr><th scope="row">CLINC150, 100</th><td>57.2%</td><td>65.6%</td><td>+8.4 <span class="ci">(-2.2 to +19.4)</span></td></tr>
+                <tr><th scope="row">NLU, 100</th><td>57.8%</td><td>61.0%</td><td>+3.2 <span class="ci">(-7.2 to +13.4)</span></td></tr>
+                <tr><th scope="row">TREC Coarse, 100</th><td>70.4%</td><td>63.2%</td><td>-7.2 <span class="ci">(-14.8 to +0.2)</span></td></tr>
+                <tr><th scope="row">TREC Fine, 100</th><td>25.4%</td><td>21.2%</td><td>-4.2 <span class="ci">(-11.6 to +3.2)</span></td></tr>
+                <tr class="num-table__total"><th scope="row">All five, 480, descriptive</th><td>54.6%</td><td>55.7%</td><td>+1.1 <span class="ci">(-3.1 to +5.4)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <details class="disclosure">
+            <summary>How the amendment was run, how the sets differ, and both parses<svg class="chev" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p>Table 18 covers BANKING77 only, so the other four sets differ from it in setup. The amendment ran with a model window of 8,192 tokens on a shared Ollama server; the 120 development calls repeated at that window gave 120 of 120 identical outputs, so the sealed rule made the 480-question pool the primary. It is shown here as a cohort average; Table 18 is compared with BANKING77 alone.</p>
+            <p>The five per-set gaps run from -7.2 to +8.4 points; Cochran's Q is 8.32 on 4 degrees of freedom (p 0.081, I squared 0.52), so the pooled +1.1 averages sets that may differ. TREC Coarse and TREC Fine use the same 100 question texts with different contexts and label sets, so those two sets are not independent question samples.</p>
+            <p>A second implementation that imports no study code, reading the protocol text strictly, scores 5 outputs on one question (TREC Coarse question 31, long context, each <q>4 label: 4</q>, gold 4) as wrong where the sealed prefix parser scores them right. Under that reading 2 of 180 checks fail, the pooled gap is +1.3 (-3.0 to +5.6), the same verdict, and the held-out discordant gap is +11.5 (+3.0 to +20.0).</p>
+          </details>
+        </div>
+        <figure class="split__visual panel chart" data-ui aria-labelledby="a1-fig-h">
+          <p class="t-label" id="a1-fig-h">Amendment 1, BM25 minus long context, points, with 95% intervals</p>
+          <div class="chart__plot" id="chart-a1" role="region" tabindex="0" aria-label="Amendment gap chart, scrolls sideways when text is enlarged" data-chart="a1" aria-busy="true"><div class="skeleton skeleton--chart" aria-hidden="true"></div></div>
+          <p class="small">Each row has its own interval; the second row resamples the 3 contexts, then their questions. The shaded band is the 5-point margin; the open diamond is the paper's single-run gap on BANKING77.</p>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement" id="finding" data-moment="word-highlight" aria-labelledby="finding-h" style="--h: 1">
+    <div class="wrap">
+      <h2 class="mo-wh__text" id="finding-h">On 99 held-out questions, the agent whose window alone holds the gold-label nearest example <strong>scores 12.5 points higher on average</strong>, 95% interval +4.2 to +20.6.</h2>
+      <p class="statement__note measure">That is an association: the match needs the gold label. Amendment 2 tested it inside fixed prompts. Taking the gold label off the nearest example costs 12.3 points more than the same edit to a distant one; putting the gold label on it adds 2.2 (-0.2 to +5.1). The sealed reading is (b): the effect runs one way.</p>
+    </div>
+  </section>
+
+  <section class="section" id="intervention" aria-labelledby="a2-h" style="--h: 1; --hm: 2">
+    <div class="wrap">
+      <h2 id="a2-h">Amendment 2: one label edited inside a fixed prompt. <span class="muted">Removal hurts; insertion does not reliably help</span></h2>
+      <div class="split">
+        <div class="split__text">
+          <p class="measure">On each of the 99 held-out questions, one edit changes only the label digits of the nearest example or, as a control, of a distant one, at the same length: 1,980 calls, sealed before any call.</p>
+          <div class="scroll-region" role="region" aria-label="Accuracy after each edit, 99 held-out questions" tabindex="0">
+            <table class="num-table num-table--dense">
+              <thead><tr><th scope="col">Prompt, 99 questions</th><th scope="col">Match agent, gold label taken off</th><th scope="col">Other agent, gold label put on</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Unedited</th><td>54.9%</td><td>42.4%</td></tr>
+                <tr><th scope="row">Distant example edited</th><td>50.7%</td><td>44.0%</td></tr>
+                <tr><th scope="row">Nearest example edited</th><td>38.4%</td><td>46.3%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="measure">Removal effect +12.3 (+6.3 to +18.8; +4.2 to +25.1 over the 3 contexts). Insertion effect +2.2 (-0.2 to +5.1), past the 5-point margin, so neither shown nor ruled out. After the nearest removal 16.0% of answers are the planted label, against 6.5%.</p>
+          <details class="disclosure">
+            <summary>By set and agent, the checks, and what this does not show<svg class="chev" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p>The removal effect by set: NLU +25.0 (+10.8 to +40.8, 24 questions), TREC Coarse +10.3 (+1.7 to +20.6, 35), TREC Fine +6.5 (-2.5 to +16.0, 40). By the agent whose context holds the match: BM25 +14.6 (+7.0 to +22.9, 63), long context +8.3 (-1.7 to +19.4, 36). None of these was a separate sealed test.</p>
+            <p>A second implementation that imports no study code rebuilt every edit from the unedited prompts and passed 28 of 28 checks, with 17 of 17 planted corruptions rejected; its first record failed one check through a bug in the validator and is kept. A clean rerun of all 1,980 calls in a fresh environment gave 1,980 of 1,980 identical outputs and the same reading.</p>
+            <p>Only label digits were edited, one example per prompt, with nearness by the sealed word-overlap rule, on one 7B backbone. Another similarity rule, an edit to the example text or a stronger model could give a different effect.</p>
+          </details>
+        </div>
+        <figure class="split__visual panel chart" data-ui aria-labelledby="a2-fig-h">
+          <p class="t-label" id="a2-fig-h">Accuracy change after one label edit, points, with 95% intervals</p>
+          <div class="chart__plot" id="chart-a2" role="region" tabindex="0" aria-label="Label edit chart, scrolls sideways when text is enlarged" data-chart="a2" aria-busy="true"><div class="skeleton skeleton--chart" aria-hidden="true"></div></div>
+          <p class="small">First four rows: the distant edit minus the nearest one (removal) and the nearest minus the distant one (insertion), over questions and over the 3 contexts. Last two: accuracy after each removal edit minus the unedited prompt. The shaded band is the 5-point margin.</p>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="mechanism" aria-labelledby="mech-h" style="--h: 1; --hm: 2">
+    <div class="wrap">
+      <h2 id="mech-h">The nearest example on 99 held-out questions. <span class="muted">An association; outcome (a) on all 480 failed</span></h2>
+      <div class="split">
+        <div class="split__text">
+          <p class="measure">Before any model call, each question was tagged once per agent: does the example in that agent's window most similar to the question carry the gold label? On the 99 held-out questions where only one window has it, the gap follows the match, and the matched agent is ahead on 28, level on 63 and behind on 8. Sealed outcome (a) failed: on the 312 of all 480 questions where both agents share the match status, the interval ends 0.5 points past the 5-point margin.</p>
+          <div class="scroll-region" role="region" aria-label="Accuracy by match group, 99 held-out questions" tabindex="0">
+            <table class="num-table num-table--dense">
+              <thead><tr><th scope="col">Held out, match only in</th><th scope="col">Long context</th><th scope="col">BM25</th><th scope="col">Gap, 95% interval</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">The BM25 chunk, 63</th><td>43.5%</td><td>53.0%</td><td>+9.5 <span class="ci">(+0.6 to +18.4)</span></td></tr>
+                <tr><th scope="row">The long-context window, 36</th><td>58.3%</td><td>40.6%</td><td>-17.8 <span class="ci">(-33.9 to -2.2)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <details class="disclosure">
+            <summary>How the match is defined, and what it does not show<svg class="chev" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p>Similarity is word-set Jaccard overlap between the question and each visible example, first example on ties, a rule fixed before the seal. The match needs the gold label, so it is an association on one backbone and a few contexts, not a routing rule. Resampling the 3 held-out contexts and then their questions gives the 99-question gap of +12.5 an interval of +0.6 to +29.3; with 3 contexts this interval is coarse. The BM25-only gap minus the long-context-only gap is +27.3 points (+9.2 to +45.3).</p>
+            <p>Where both agents share the match status, 312 of 480 questions, BM25 minus long context is +0.4 points (-4.9 to +5.5), and -3.9 (-9.7 to +2.2) on the 201 new ones; so the sealed outcome (a) failed, and the result is inconclusive, not a finding that the agents are equal.</p>
+          </details>
+          <details class="disclosure">
+            <summary>The sealed 180 questions, and what a router could gain on 480<svg class="chev" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p>In the sealed 180, the agent with the match scored 19.1 points higher on its 69 discordant questions (+7.2 to +30.7): 28.8 on BANKING77 (15.3 to 43.5, 34 questions) and 9.7 on CLINC150 (-8.6 to +28.0, 35 questions). By group, with no interval:</p>
+            <div class="scroll-region" role="region" aria-label="Accuracy by match group, sealed 180 questions" tabindex="0">
+              <table class="num-table num-table--dense">
+                <thead><tr><th scope="col">Which window holds the match, sealed 180</th><th scope="col">Questions</th><th scope="col">Long context</th><th scope="col">BM25</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Only the BM25 chunk</th><td>38</td><td>49.0%</td><td>72.1%</td></tr>
+                  <tr><th scope="row">Only the long-context tail</th><td>31</td><td>89.7%</td><td>75.5%</td></tr>
+                  <tr><th scope="row">Both</th><td>29</td><td>77.9%</td><td>86.2%</td></tr>
+                  <tr><th scope="row">Neither</th><td>82</td><td>48.3%</td><td>56.3%</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>On the 480 questions, picking the better agent per question after seeing its outcomes would add 13.0 points (+10.4 to +15.9) to BM25's 55.7%, and 12.2 points (+9.5 to +15.0) when the pick uses repeats 0 to 2 and is scored on repeats 3 and 4; routing by the gold-label match adds 2.3 (+0.75 to +3.9). All three use the answers, so they bound what a router could gain and are not usable rules.</p>
+          </details>
+        </div>
+        <figure class="split__visual panel chart" data-ui aria-labelledby="mech-fig-h">
+          <p class="t-label" id="mech-fig-h">Gap by which window holds the match, points, with 95% intervals</p>
+          <div class="chart__plot" id="chart-mech" role="region" tabindex="0" aria-label="Match chart, scrolls sideways when text is enlarged" data-chart="mech" aria-busy="true"><div class="skeleton skeleton--chart" aria-hidden="true"></div></div>
+          <p class="small">First four rows: BM25 minus long context. Last two: the agent whose window holds the match minus the other. Held out means NLU, TREC Coarse and TREC Fine, never used in development. The shaded band is the 5-point margin.</p>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="explorer" data-screen="free" aria-labelledby="explorer-h" style="--h: 2">
+    <div class="wrap">
+      <h2 id="explorer-h">Question explorer for all 180 questions. <span class="muted">Every saved answer, both windows</span></h2>
+      <p class="lead measure">Pick a question to see what each agent had in its 4,096-token window, what it answered in each of the 5 repeats, and which example sat closest to the question.</p>
+      <p class="small measure" id="redaction-note">Redaction: before publishing, 3,182 text fields of dataset questions, visible examples and model outputs were checked for email addresses, phone numbers and full personal names; 0 needed redaction. A match would show as the word redacted in parentheses.</p>
+      <p id="status" class="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+      <div id="error" class="error-panel" hidden>
+        <p class="error-panel__title"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>The saved results did not load</p>
+        <p>The charts and the explorer need data.json, which did not arrive or could not be read. The text on this page still holds every number. Try again, or open data.json from the source folder.</p>
+        <button id="retry" class="btn btn--secondary" type="button">Retry loading the results</button>
+      </div>
+      <div id="app" class="app-frame" hidden></div>
+    </div>
+  </section>
+
+  <section class="section" id="methods" aria-labelledby="methods-h" style="--h: 1">
+    <div class="wrap">
+      <h2 id="methods-h">Checks, limits and sources of this local replication</h2>
+      <div class="cols">
+        <div class="col">
+          <h3>Checks on the sealed run, amendment 1 and the released code</h3>
+          <p>A second implementation that imports none of the study's code passed 77 of 77 checks, rejected 13 of 13 planted corruptions and found 0 of 1,800 rescoring disagreements.</p>
+          <p>A clean rerun in a fresh environment reproduced 1,800 of 1,800 outputs byte for byte and the same verdict. Each call has a fixed seed, unique within its run, so this shows the pipeline replays; across the 5 repeats, correctness changed on 8.0% to 12.0% of questions.</p>
+          <p>For amendment 1, a clean rerun of all 3,000 calls matched: 2,999 of 3,000 outputs and 3,000 of 3,000 correctness flags were identical. With the sealed parse rule restated, the second implementation passed 180 of 180 checks and rejected 15 of 15 planted corruptions, on the main run and the rerun.</p>
+          <details class="disclosure">
+            <summary>Evidence and how to rerun it<svg class="chev" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p>Run as released with the model call stubbed, the upstream code builds the same prompts as this study's agents: 480 of 480 per agent, byte for byte, and langchain_community's BM25 retriever picks the same top chunk on 500 of 500 questions.</p>
+            <p>Every number on this page is a claim in claims.json with a pointer to the result file it comes from. The explorer's data is projected from the main run's saved outputs by build/project_data.py, which stops unless both validations passed and their inputs are unchanged; build/check_projection.py compares every projected field back.</p>
+          </details>
+        </div>
+        <div class="col">
+          <h3>Limits of one 7B backbone</h3>
+          <p>One backbone, a 7B model at 4-bit, and one budget. Each interval is conditional on the memorized contexts, one per set: five in all, three for the held-out questions.</p>
+          <p>The released strict exact-match metric scores 0 of 1,800 outputs, because the local model writes every answer as label: N; the primary metric is the lenient parse fixed before the seal.</p>
+          <details class="disclosure">
+            <summary>What was not run<svg class="chev" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p>The medium and high budgets, other backbones, and a label-free routing rule between the two agents. One medium-budget BM25 call took nearly two minutes of prompt processing on this laptop, so that budget did not fit.</p>
+          </details>
+        </div>
+      </div>
+      <details class="disclosure methods-sources" id="sources">
+        <summary>Sources and licences: paper, code, data, type and icons<svg class="chev" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <ul class="rows sources">
+        <li><span class="rows__name">Paper</span><span class="rows__value"><a class="link" href="https://arxiv.org/abs/2507.05257">Evaluating Memory in LLM Agents via Incremental Multi-Turn Interactions</a> (MemoryAgentBench), ICLR 2026, arXiv 2507.05257 v4. Quoted once, for the Table 18 sentence.</span></li>
+        <li><span class="rows__name">Code</span><span class="rows__value"><a class="link" href="https://github.com/HUST-AI-HYZ/MemoryAgentBench">HUST-AI-HYZ/MemoryAgentBench</a>, MIT licence. The agents, chunker, prompts and scorer were rebuilt from it; the model ran locally through Ollama, with no paid service.</span></li>
+        <li><span class="rows__name">Data</span><span class="rows__value"><a class="link" href="https://huggingface.co/datasets/ai-hyz/MemoryAgentBench">ai-hyz/MemoryAgentBench</a> Test-Time Learning split. The dataset card says MIT and the paper says CC BY 4.0; BANKING77 and CLINC150 keep their own terms.</span></li>
+        <li><span class="rows__name">Type and icons</span><span class="rows__value">Epilogue and Spectral (SIL Open Font License), self-hosted; Lucide icons (ISC); the hover layer and the statement moment come from the tasteskill kit (MIT).</span></li>
+      </ul>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="close-word">
+      <div class="close-word__head">
+        <h2 id="close-h">Check any of the 180 questions yourself</h2>
+        <a class="btn btn--primary" href="#explorer">Compare the two agents</a>
+      </div>
+      <p class="close-word__name" aria-hidden="true">MemoryAgentBench rerun</p>
+    </div>
+    <div class="footer-columns">
+      <div>
+        <h3 class="t-label">Sections of this study</h3>
+        <ul>
+          <li><a href="#paper">Paper</a></li>
+          <li><a href="#rerun">Rerun</a></li>
+          <li><a href="#five-sets">New sets</a></li>
+          <li><a href="#mechanism">Mechanism</a></li>
+          <li><a href="#explorer">Explorer</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ul>
+      </div>
+      <div class="footer-legal">
+        <p>Study and website by Harsh Kashyap.</p>
+        <p>An independent study of Evaluating Memory in LLM Agents via Incremental Multi-Turn Interactions (MemoryAgentBench); not affiliated with or endorsed by its authors.</p>
+      </div>
+    </div>
+  </div>
+<p><a href="/source/">Download the source and saved evidence</a></p>
+</footer>
+<script type="module" src="/assets/motion/motion.js"></script>
+<script type="module" src="/assets/moments/moments.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+[2026-12-14T07:13:19+0530] window check finished
+[2026-12-14T07:13:19+0530] start main-a1
+./results/runs/main-a1-nlu-lc-low
+./results/runs/main-a1-nlu-bm25-low
+./results/runs/main-a1-trec_coarse-lc-low
+./results/runs/main-a1-trec_coarse-bm25-low
+./results/runs/main-a1-trec_fine-lc-low
+./results/runs/main-a1-trec_fine-bm25-low
+{
+ "endpoint": "pooled paired gap, BM25 top-1 minus long-context tail, lenient accuracy, low budget",
+ "point": -0.02733333333333333,
+ "ci95": [
+  -0.076,
+  0.022666666666666658
+ ],
+ "n": 300,
+ "verdict": "inconclusive",
+ "paper_table18_gap": 0.09
+}
+{
+ "endpoint": "pooled paired gap, BM25 top-1 minus long-context tail, lenient accuracy, low budget",
+ "point": 0.010833333333333339,
+ "ci95": [
+  -0.031260416666666666,
+  0.05374999999999999
+ ],
+ "n": 480,
+ "verdict": "inconclusive",
+ "paper_table18_gap": 0.09
+}
+[2026-12-14T07:51:53+0530] end main-a1 exit 0
+[2026-12-14T07:51:53+0530] build .venv-a1rerun
+[2026-12-14T07:52:05+0530] venv exit 0
+[2026-12-14T07:52:05+0530] start rerun-a1
+./results/runs/rerun-a1-nlu-lc-low
+./results/runs/rerun-a1-nlu-bm25-low
+./results/runs/rerun-a1-trec_coarse-lc-low
+./results/runs/rerun-a1-trec_coarse-bm25-low
+./results/runs/rerun-a1-trec_fine-lc-low
+./results/runs/rerun-a1-trec_fine-bm25-low
+{
+ "endpoint": "pooled paired gap, BM25 top-1 minus long-context tail, lenient accuracy, low budget",
+ "point": -0.02733333333333333,
+ "ci95": [
+  -0.076,
+  0.022666666666666658
+ ],
+ "n": 300,
+ "verdict": "inconclusive",
+ "paper_table18_gap": 0.09
+}
+{
+ "endpoint": "pooled paired gap, BM25 top-1 minus long-context tail, lenient accuracy, low budget",
+ "point": 0.010833333333333339,
+ "ci95": [
+  -0.031260416666666666,
+  0.05374999999999999
+ ],
+ "n": 480,
+ "verdict": "inconclusive",
+ "paper_table18_gap": 0.09
+}
+[2026-12-14T08:26:58+0530] end rerun-a1 exit 0

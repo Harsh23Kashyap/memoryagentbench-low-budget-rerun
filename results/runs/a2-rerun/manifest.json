@@ -1,0 +1,23 @@
+{
+ "args": {
+  "edits": "results/prepared/a2-edits.json",
+  "out": "a2-rerun",
+  "repeats": 5,
+  "dev": false,
+  "resume": false
+ },
+ "model": "qwen2.5:7b-instruct-q4_K_M",
+ "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+ "ollama_version": "0.32.1",
+ "started": "2026-12-15T03:12:51+0530",
+ "num_ctx": 8192,
+ "keep_alive": "5m",
+ "temperature": 0.7,
+ "num_predict": 20,
+ "amendment": "AMENDMENT-2.md",
+ "edits_sha256": "e9d997b7c464dbbf0008d5ed40e7b9e46113f1fae36eb35e7549d3d1c220c585",
+ "src_sha256": {
+  "src/mab_ttl.py": "56acc3010e1af13919ec00e61763772297584100c9695128379a011e8fc03ba8",
+  "scripts/run_a2.py": "48dd30e63dd51c4f9c9d081c7f3509482d2d8bab725d5176bef5c5784dddaa31"
+ }
+}

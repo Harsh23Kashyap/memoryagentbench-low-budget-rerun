@@ -1,0 +1,53 @@
+{
+ "matched": true,
+ "differences": [],
+ "primary": {
+  "main": {
+   "point": 0.07444444444444445,
+   "ci95": [
+    -0.006666666666666665,
+    0.15555555555555556
+   ],
+   "n": 180,
+   "verdict": "inconclusive",
+   "paper_gap": 0.09,
+   "paper_gap_inside_ci": true
+  },
+  "rerun": {
+   "point": 0.07444444444444445,
+   "ci95": [
+    -0.006666666666666665,
+    0.15555555555555556
+   ],
+   "n": 180,
+   "verdict": "inconclusive",
+   "paper_gap": 0.09,
+   "paper_gap_inside_ci": true
+  },
+  "abs_diff": 0.0,
+  "within_tolerance": true,
+  "verdict_unchanged": true
+ },
+ "arms": {
+  "banking77/lc": [
+   0.6425,
+   0.6425,
+   400
+  ],
+  "banking77/bm25": [
+   0.705,
+   0.705,
+   400
+  ],
+  "clinc150/lc": [
+   0.5720000000000001,
+   0.5720000000000001,
+   500
+  ],
+  "clinc150/bm25": [
+   0.6560000000000001,
+   0.6560000000000001,
+   500
+  ]
+ }
+}

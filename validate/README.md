@@ -1,0 +1,9 @@
+# validate
+
+Second implementations that import no package code.
+
+- validate_ttl.py `<base> <tag>`: re-reads raw progress files, receipts, prompts, prepared inputs, the parquet and PROTOCOL.md for the sealed run, rescoring every output and recomputing every reported number, then applies planted corruptions that must be rejected. Writes results/<tag>-validation.json and never overwrites one.
+- validate_a1.py `<base> <tag> [--sealed-parse]`: the same for amendment 1 over five sets. Without the flag it reads the PROTOCOL.md parse text strictly; with it, it restates the sealed prefix parser.
+- validate_a2.py `<run tag> [--partial]`: the same for AMENDMENT-2.md. Rebuilds every edit by diffing each edited prompt against the unedited amendment 1 prompt, re-derives the example each rule picks (nearest, decoy, most distant, digit count), rescores every output, checks receipts, seeds and the manifest, recomputes R, I and the secondaries with their intervals and the sealed reading, and applies 15 planted corruptions (17 once the analysis file exists). PROTOCOL.md does not name the tokens behind "word-set Jaccard"; lowercase [a-z0-9']+ runs are the only one of five readings tried that fits the recorded values, and an example split by a memorized-chunk wrapper is not a candidate. Both choices are reported with their sensitivity. --partial checks a run still in progress and writes only to /tmp.
+- check_claims.py: resolves every evidence pointer in claims.json and recomputes 41 sealed-run and pooled numbers (C1, C2, C4, C5, C7, C8, C12, C20, C30) and 55 amendment 1 numbers (C21 to C29) from the result files they cite; prints `claim check PASS` or the mismatches.
+- compare_rerun.py, compare_rerun_a1.py, compare_rerun_a2.py: compare the clean rerun with the main run output by output; write results/rerun.json, results/rerun-a1.json and results/rerun-a2.json.

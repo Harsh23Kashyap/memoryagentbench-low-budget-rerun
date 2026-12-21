@@ -1,0 +1,229 @@
+{
+ "label": "upstream fidelity, post-seal diagnostic (not a sealed test)",
+ "upstream_commit": "538026089d1a8a8eff05121d0db89b388f360eba",
+ "versions": {
+  "langchain-community": "0.3.31",
+  "langchain-core": "0.3.86",
+  "rank-bm25": "0.2.2",
+  "tiktoken": "0.9.0",
+  "nltk": "3.9.1",
+  "numpy": "2.2.6",
+  "datasets": "5.2.0"
+ },
+ "replaced": [
+  "OpenAI client (stub records messages)",
+  "Hugging Face download (local parquet, sha256 checked)",
+  "memorize time stamp (fixed)",
+  "torch and transformers imports (unused by these agents)"
+ ],
+ "budget_mapping": {
+  "lc": {
+   "agent_name": "Long_context_agent_gpt-4o-mini",
+   "model": "gpt-4o-mini",
+   "temperature": 0.7,
+   "input_length_limit": 4116,
+   "buffer_length": 0
+  },
+  "bm25": {
+   "agent_name": "rag_bm25",
+   "model": "gpt-4o-mini",
+   "temperature": 0.7,
+   "input_length_limit": 300000,
+   "buffer_length": 15000,
+   "retrieve_num": 1
+  }
+ },
+ "datasets": {
+  "banking77": {
+   "sub_dataset": "icl_banking77_5900shot_balance",
+   "chunk_size": 4096,
+   "lc": {
+    "n_chunks_upstream": 26,
+    "n_chunks_study": 26,
+    "questions_sent": 100,
+    "system_equal": 100,
+    "compared_with_run": "results/runs/main-banking77-lc-low",
+    "prompts_compared": 80,
+    "prompts_equal": 80,
+    "prompt_differences": []
+   },
+   "bm25": {
+    "n_chunks_upstream": 26,
+    "n_chunks_study": 26,
+    "questions_sent": 100,
+    "system_equal": 100,
+    "compared_with_run": "results/runs/main-banking77-bm25-low",
+    "prompts_compared": 80,
+    "prompts_equal": 80,
+    "prompt_differences": [],
+    "top1_compared": 100,
+    "top1_equal": 100,
+    "top1_differ_on": []
+   }
+  },
+  "clinc150": {
+   "sub_dataset": "icl_clinic150_7050shot_balance",
+   "chunk_size": 4096,
+   "lc": {
+    "n_chunks_upstream": 27,
+    "n_chunks_study": 27,
+    "questions_sent": 100,
+    "system_equal": 100,
+    "compared_with_run": "results/runs/main-clinc150-lc-low",
+    "prompts_compared": 100,
+    "prompts_equal": 100,
+    "prompt_differences": []
+   },
+   "bm25": {
+    "n_chunks_upstream": 27,
+    "n_chunks_study": 27,
+    "questions_sent": 100,
+    "system_equal": 100,
+    "compared_with_run": "results/runs/main-clinc150-bm25-low",
+    "prompts_compared": 100,
+    "prompts_equal": 100,
+    "prompt_differences": [],
+    "top1_compared": 100,
+    "top1_equal": 100,
+    "top1_differ_on": []
+   }
+  },
+  "nlu": {
+   "sub_dataset": "icl_nlu_8296shot_balance",
+   "chunk_size": 4096,
+   "lc": {
+    "n_chunks_upstream": 27,
+    "n_chunks_study": 27,
+    "questions_sent": 100,
+    "system_equal": 100,
+    "compared_with_run": "results/runs/main-a1-nlu-lc-low",
+    "prompts_compared": 100,
+    "prompts_equal": 100,
+    "prompt_differences": []
+   },
+   "bm25": {
+    "n_chunks_upstream": 27,
+    "n_chunks_study": 27,
+    "questions_sent": 100,
+    "system_equal": 100,
+    "compared_with_run": "results/runs/main-a1-nlu-bm25-low",
+    "prompts_compared": 100,
+    "prompts_equal": 100,
+    "prompt_differences": [],
+    "top1_compared": 100,
+    "top1_equal": 100,
+    "top1_differ_on": []
+   }
+  },
+  "trec_coarse": {
+   "sub_dataset": "icl_trec_coarse_6600shot_balance",
+   "chunk_size": 4096,
+   "lc": {
+    "n_chunks_upstream": 26,
+    "n_chunks_study": 26,
+    "questions_sent": 100,
+    "system_equal": 100,
+    "compared_with_run": "results/runs/main-a1-trec_coarse-lc-low",
+    "prompts_compared": 100,
+    "prompts_equal": 100,
+    "prompt_differences": []
+   },
+   "bm25": {
+    "n_chunks_upstream": 26,
+    "n_chunks_study": 26,
+    "questions_sent": 100,
+    "system_equal": 100,
+    "compared_with_run": "results/runs/main-a1-trec_coarse-bm25-low",
+    "prompts_compared": 100,
+    "prompts_equal": 100,
+    "prompt_differences": [],
+    "top1_compared": 100,
+    "top1_equal": 100,
+    "top1_differ_on": []
+   }
+  },
+  "trec_fine": {
+   "sub_dataset": "icl_trec_fine_6400shot_balance",
+   "chunk_size": 4096,
+   "lc": {
+    "n_chunks_upstream": 26,
+    "n_chunks_study": 26,
+    "questions_sent": 100,
+    "system_equal": 100,
+    "compared_with_run": "results/runs/main-a1-trec_fine-lc-low",
+    "prompts_compared": 100,
+    "prompts_equal": 100,
+    "prompt_differences": []
+   },
+   "bm25": {
+    "n_chunks_upstream": 26,
+    "n_chunks_study": 26,
+    "questions_sent": 100,
+    "system_equal": 100,
+    "compared_with_run": "results/runs/main-a1-trec_fine-bm25-low",
+    "prompts_compared": 100,
+    "prompts_equal": 100,
+    "prompt_differences": [],
+    "top1_compared": 100,
+    "top1_equal": 100,
+    "top1_differ_on": []
+   }
+  }
+ },
+ "totals": {
+  "lc": {
+   "prompts_equal": 480,
+   "prompts_compared": 480,
+   "system_equal": 500,
+   "questions_sent": 500
+  },
+  "bm25": {
+   "prompts_equal": 480,
+   "prompts_compared": 480,
+   "system_equal": 500,
+   "questions_sent": 500,
+   "top1_equal": 500,
+   "top1_compared": 500
+  }
+ },
+ "passed": true,
+ "negative_controls": [
+  {
+   "name": "wall-clock memorize time stamp (released behaviour), BANKING77",
+   "prompts_equal": {
+    "lc": [
+     0,
+     80
+    ],
+    "bm25": [
+     0,
+     80
+    ]
+   },
+   "rejected": true
+  },
+  {
+   "name": "one character changed in the last compared prompt, CLINC150",
+   "prompts_equal": {
+    "lc": [
+     99,
+     100
+    ],
+    "bm25": [
+     99,
+     100
+    ]
+   },
+   "rejected": true
+  },
+  {
+   "name": "BM25 top-1 replaced by the second-ranked chunk, NLU",
+   "top1_equal": [
+    0,
+    100
+   ],
+   "rejected": true
+  }
+ ],
+ "langchain_note": "upstream calls BM25Retriever.get_relevant_documents, which langchain-core 1.x removed (langchain-core 1.9.5 has no such attribute); the check uses the 0.3 line where it exists"
+}

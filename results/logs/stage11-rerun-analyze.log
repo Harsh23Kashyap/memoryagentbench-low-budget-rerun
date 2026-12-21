@@ -1,0 +1,11 @@
+{
+ "endpoint": "pooled paired gap, BM25 top-1 minus long-context tail, lenient accuracy, low budget",
+ "point": 0.07444444444444445,
+ "ci95": [
+  -0.005583333333333315,
+  0.15555555555555556
+ ],
+ "n": 180,
+ "verdict": "inconclusive",
+ "paper_table18_gap": 0.09
+}

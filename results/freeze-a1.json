@@ -1,0 +1,14 @@
+{
+ "label": "amendment-1",
+ "sealed_at": "2026-12-14T07:11:47+0530",
+ "files": {
+  "AMENDMENT-1.md": "309cd497fb67b87524f51dbe24262ffe334f8c60c83af26fc2b36fe2840df82a",
+  "results/prepared/nlu.json": "6327e5c2190047987e61f9dd06a2d6621d71a9f39a6cd40d1acabdcb19c37af4",
+  "results/prepared/trec_coarse.json": "e3944ba4ca038837de1a3f2f07bf3fbc54a16e42a17db97eef746315e2d494cc",
+  "results/prepared/trec_fine.json": "ed31fae8606fee5e71588f4e3b12fc3339a1acc11477db6df0ebed5db6f09d76",
+  "scripts/prepare_a1.py": "dc2ab6200aaba8d278612ec04482a19aa77898ac0333849d07752482d5d8d948",
+  "scripts/rerun_clean_a1.sh": "6e9a11a3b5cf3a95f74267d7b807f4e83e65f70911b81f0b9dac1fe7282bab91",
+  "scripts/run_arm_a1.py": "7dbd1fa1bd375f6ae55b53fa0a228f4fbbb54e0fe734840aa82ab1b3b770b442",
+  "scripts/run_sealed_a1.sh": "ecb00ac3094ee8b8ffec1a8107dc75a8cbaa23f757f452cedf7342bbf8f63e20"
+ }
+}
