@@ -1,5 +1,9 @@
 # MemoryAgentBench low-budget comparison: a local-backbone replication with intervals
 
+[Open the website](https://harsh-memoryagentbench-replay.dhruv249983.chatgpt.site) · [Browse the source](https://github.com/Harsh23Kashyap/memoryagentbench-low-budget-rerun)
+
+**Project guide:** [Results and limitations](FINDINGS.md) · [Study plan](PROTOCOL.md) · [Website setup](website/README.md) · [Release notes](SOURCE_RELEASE_NOTES.md)
+
 This repository reruns one comparison from "Evaluating Memory in LLM Agents via Incremental Multi-Turn Interactions" (MemoryAgentBench, ICLR 2026, arXiv 2507.05257) on a local 7B model, adding repeats, bootstrap intervals, three more Test-Time Learning sets, a per-question look at which agent scores higher, and a test that edits one example's label inside a fixed prompt.
 
 ## What kind of study this is
