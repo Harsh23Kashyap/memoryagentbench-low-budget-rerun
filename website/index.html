@@ -25,8 +25,7 @@
   <link rel="modulepreload" href="/assets/moments/word-highlight/moment.js">
 </head>
 <body>
-<!-- deal: kind tech (page type software, site-kind tech); hero centred; nav-cards re-dealt to nav-centre (no photographs for panel cards);
-     footer-columns; close-word; rhythm dark-band (the mechanism section); buttons tonal; mark arc; moment word-highlight (statement) -->
+
 <header class="nav nav--centre">
   <div class="wrap nav__row">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -123,7 +122,7 @@
               </tbody>
             </table>
           </div>
-          <p class="small measure">Failed before the run: on the development slice, long context, 45.0%, is 29.0 points from the paper's 74.0, past the 25-point band; BM25, 71.7% against 83.0, is inside.</p>
+          <p class="small measure">The development check missed one criterion: long context scored 45.0%, 29.0 points below the paper's 74.0 and outside the 25-point band. BM25 scored 71.7% against 83.0, inside that band.</p>
           <details class="disclosure">
             <summary>Model and evaluation setup<svg class="chev" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
             <p>Both agents ran on qwen2.5 7B instruct at 4-bit through Ollama 0.32.1, temperature 0.7, 4,096-token chunks and budget. The protocol was sealed before any evaluation output existed. BANKING77's development questions are left out; CLINC150 was never touched before the run and is not in Table 18. Each gap is the mean over questions of each question's 5-repeat accuracy, with a percentile bootstrap over questions inside each dataset. The paper's sampling temperature of 0.7 was kept; every call has its own fixed seed.</p>
@@ -177,7 +176,7 @@
   <section class="section statement" id="finding" data-moment="word-highlight" aria-labelledby="finding-h" style="--h: 1">
     <div class="wrap">
       <h2 class="mo-wh__text" id="finding-h">On 99 held-out questions, the agent whose window alone holds the gold-label nearest example <strong>scores 12.5 points higher on average</strong>, 95% interval +4.2 to +20.6.</h2>
-      <p class="statement__note measure">That is an association: the match needs the gold label. Amendment 2 tested it inside fixed prompts. Taking the gold label off the nearest example costs 12.3 points more than the same edit to a distant one; putting the gold label on it adds 2.2 (-0.2 to +5.1). The sealed reading is (b): the effect runs one way.</p>
+      <p class="statement__note measure">That is an association: the match needs the gold label. Amendment 2 tested it inside fixed prompts. Taking the gold label off the nearest example costs 12.3 points more than the same edit to a distant one; putting the gold label on it adds 2.2 (-0.2 to +5.1). Under the sealed rule, this is outcome (b): evidence for removal, with insertion still uncertain.</p>
     </div>
   </section>
 
@@ -186,7 +185,7 @@
       <h2 id="a2-h">Amendment 2: one label edited inside a fixed prompt. <span class="muted">Removal hurts; insertion does not reliably help</span></h2>
       <div class="split">
         <div class="split__text">
-          <p class="measure">On each of the 99 held-out questions, one edit changes only the label digits of the nearest example or, as a control, of a distant one, at the same length: 1,980 calls, sealed before any call.</p>
+          <p class="measure">On each of the 99 held-out questions, an edit changes only the label digits of the nearest example or, as a control, a distant one. Near and distant edits change the same number of characters. The amendment was sealed before its 1,980 edited-prompt calls.</p>
           <div class="scroll-region" role="region" aria-label="Accuracy after each edit, 99 held-out questions" tabindex="0">
             <table class="num-table num-table--dense">
               <thead><tr><th scope="col">Prompt, 99 questions</th><th scope="col">Match agent, gold label taken off</th><th scope="col">Other agent, gold label put on</th></tr></thead>
@@ -202,7 +201,7 @@
             <summary>Results by set and agent, validation and limits<svg class="chev" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
             <p>The removal effect by set: NLU +25.0 (+10.8 to +40.8, 24 questions), TREC Coarse +10.3 (+1.7 to +20.6, 35), TREC Fine +6.5 (-2.5 to +16.0, 40). By the agent whose context holds the match: BM25 +14.6 (+7.0 to +22.9, 63), long context +8.3 (-1.7 to +19.4, 36). None of these was a separate sealed test.</p>
             <p>A second implementation that imports no study code rebuilt every edit from the unedited prompts and passed 28 of 28 checks, with 17 of 17 planted corruptions rejected; its first record failed one check through a bug in the validator and is kept. A clean rerun of all 1,980 calls in a fresh environment gave 1,980 of 1,980 identical outputs and the same reading.</p>
-            <p>Only label digits were edited, one example per prompt, with nearness by the sealed word-overlap rule, on one 7B backbone. Another similarity rule, an edit to the example text or a stronger model could give a different effect.</p>
+            <p>Only label digits were edited, one example per prompt, using the sealed word-overlap rule on one 7B backbone. The unedited conditions reuse amendment 1 outputs; they were not called again for this comparison. Another similarity rule, an edit to the example text or a stronger model could give a different effect.</p>
           </details>
         </div>
         <figure class="split__visual panel chart" data-ui aria-labelledby="a2-fig-h">
@@ -248,7 +247,7 @@
                 </tbody>
               </table>
             </div>
-            <p>On the 480 questions, picking the better agent per question after seeing its outcomes would add 13.0 points (+10.4 to +15.9) to BM25's 55.7%, and 12.2 points (+9.5 to +15.0) when the pick uses repeats 0 to 2 and is scored on repeats 3 and 4; routing by the gold-label match adds 2.3 (+0.75 to +3.9). All three use the answers, so they bound what a router could gain and are not usable rules.</p>
+            <p>On the 480 questions, picking the better agent per question after seeing its outcomes would add 13.0 points (+10.4 to +15.9) to BM25's 55.7%, and 12.2 points (+9.5 to +15.0) when the pick uses repeats 0 to 2 and is scored on repeats 3 and 4; routing by the gold-label match adds 2.3 (+0.75 to +3.9). All three use the answers. They are reference comparisons on these saved outcomes, not deployable routing rules or guarantees of future gains.</p>
           </details>
         </div>
         <figure class="split__visual panel chart" data-ui aria-labelledby="mech-fig-h">

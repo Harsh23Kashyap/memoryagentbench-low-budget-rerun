@@ -1,6 +1,6 @@
 # Source release scope
 
-This release contains the study code, saved results and website source for a local-backbone MemoryAgentBench replication. It does not reproduce the paper's paid-backbone numbers. The primary comparisons remain inconclusive, and the nearest-label intervention has evidence for removal only. The oracle routing bounds require answer labels and are not usable routing rules.
+This release contains the study code, saved results and website source for a local-backbone MemoryAgentBench replication. It does not reproduce the paper's paid-backbone numbers. The primary comparisons remain inconclusive, and the nearest-label intervention has evidence for removal only. The answer-informed routing comparisons require answer labels and are not deployable rules or guarantees of future gains.
 
 No model calls or new scientific experiment were run for this publication. The original scientific files and seals remain unchanged in the private archive. Publication copies replace workstation paths; historical seals are not rewritten to certify those copies. Any publication-specific hash mappings must name exact source and release hashes and do not revalidate historical runs.
 
@@ -11,3 +11,7 @@ The compact archive omits only explicitly listed QA/design screenshots; the comp
 ## Website copy revision
 
 Simplified method headings, the power discussion, loading help and empty-filter instructions. Numerical claims, saved outputs, limits, licences and scientific source files are unchanged. The built canonical and social-preview URLs now use the published address. No new model calls or statistical analyses were run.
+
+## Wording follow-up
+
+The website now distinguishes evidence for label removal from uncertainty about insertion, identifies the reused unedited baseline, and describes answer-informed routing figures as comparisons on saved outcomes. The development-check failure is stated directly. No study result, application logic or saved output changed. MANIFEST.sha256 remains a historical inventory; RELEASE_FILES.sha256 inventories the current tracked release, excluding itself. Historical hypotheses in BASELINE_FIDELITY.md and GAP.md must be read with the Errata section of FINDINGS.md.
