@@ -6,4 +6,8 @@ No model calls or new scientific experiment were run for this publication. The o
 
 Website builds use MEMORYAGENTBENCH_DATASET to locate the exact pinned public dataset while retaining the validation hash check. Dataset licences and the dataset-card/paper discrepancy are documented in DATA_AND_LICENSES.md; underlying corpus terms still apply. Model weights are not distributed.
 
-The compact archive omits only explicitly listed QA/design screenshots; the complete archive contains all released files. Private outreach, contact records, source clones and installed environments are excluded. The example site URL is a predeployment placeholder, not a live address.
+The compact archive omits only explicitly listed QA/design screenshots; the complete archive contains all released files. Private outreach, contact records, source clones and installed environments are excluded. The published page is at https://harsh-memoryagentbench-replay.dhruv249983.chatgpt.site/. The source configuration retains its fallback example URL; release builds supply the published URL explicitly.
+
+## Website copy revision
+
+Simplified method headings, the power discussion, loading help and empty-filter instructions. Numerical claims, saved outputs, limits, licences and scientific source files are unchanged. The built canonical and social-preview URLs now use the published address. No new model calls or statistical analyses were run.

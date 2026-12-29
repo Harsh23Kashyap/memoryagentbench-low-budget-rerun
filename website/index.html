@@ -91,8 +91,8 @@
           <p>Its Table 18 compares a long-context agent and a BM25 retrieval agent at matched compute on BANKING77 with GPT-4.1-mini: the long-context agent keeps the last part of the stream, the BM25 agent fetches the single best-matching chunk. At about 4K tokens the text says <q class="quote">RAG (83.0) significantly outperforms LC models (74.0)</q>, from one run of 100 questions.</p>
           <dl class="pair-list facts">
             <dt>Replicated locally</dt><dd>That 4K comparison, both agents rebuilt from the released code, on a local 7B model in place of GPT-4.1-mini.</dd>
-            <dt>Extended and measured</dt><dd>5 repeats, 95% intervals, four more classification sets and the example nearest each question.</dd>
-            <dt>The explorer</dt><dd>Pick any of the 180 questions, see both windows and all ten answers, and download the comparison.</dd>
+            <dt>Additional comparisons</dt><dd>5 repeats, 95% intervals, four more classification sets and the example nearest each question.</dd>
+            <dt>Inspect the saved answers</dt><dd>Pick any of the 180 questions, see both windows and all ten answers, and download the comparison.</dd>
           </dl>
         </div>
         <figure class="split__visual panel" data-ui aria-labelledby="paper-fig-h">
@@ -125,9 +125,9 @@
           </div>
           <p class="small measure">Failed before the run: on the development slice, long context, 45.0%, is 29.0 points from the paper's 74.0, past the 25-point band; BM25, 71.7% against 83.0, is inside.</p>
           <details class="disclosure">
-            <summary>How the rerun was run<svg class="chev" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <summary>Model and evaluation setup<svg class="chev" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
             <p>Both agents ran on qwen2.5 7B instruct at 4-bit through Ollama 0.32.1, temperature 0.7, 4,096-token chunks and budget. The protocol was sealed before any evaluation output existed. BANKING77's development questions are left out; CLINC150 was never touched before the run and is not in Table 18. Each gap is the mean over questions of each question's 5-repeat accuracy, with a percentile bootstrap over questions inside each dataset. The paper's sampling temperature of 0.7 was kept; every call has its own fixed seed.</p>
-            <p>The design had about 50% power for a true 9-point gap, and the target set before the run, an interval above zero, was missed. The sealed prediction that BANKING77 would show the larger gap did not hold either: +6.3 against +8.4.</p>
+            <p>The design had about 50% power for a true 9-point gap. The interval did not stay above zero, so the run missed its target. The sealed prediction that BANKING77 would show the larger gap did not hold either: +6.3 against +8.4.</p>
           </details>
         </div>
         <figure class="split__visual panel chart" data-ui aria-labelledby="gap-fig-h">
@@ -159,7 +159,7 @@
             </table>
           </div>
           <details class="disclosure">
-            <summary>How the amendment was run, how the sets differ, and both parses<svg class="chev" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <summary>Model windows, dataset differences and parsing rules<svg class="chev" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
             <p>Table 18 covers BANKING77 only, so the other four sets differ from it in setup. The amendment ran with a model window of 8,192 tokens on a shared Ollama server; the 120 development calls repeated at that window gave 120 of 120 identical outputs, so the sealed rule made the 480-question pool the primary. It is shown here as a cohort average; Table 18 is compared with BANKING77 alone.</p>
             <p>The five per-set gaps run from -7.2 to +8.4 points; Cochran's Q is 8.32 on 4 degrees of freedom (p 0.081, I squared 0.52), so the pooled +1.1 averages sets that may differ. TREC Coarse and TREC Fine use the same 100 question texts with different contexts and label sets, so those two sets are not independent question samples.</p>
             <p>A second implementation that imports no study code, reading the protocol text strictly, scores 5 outputs on one question (TREC Coarse question 31, long context, each <q>4 label: 4</q>, gold 4) as wrong where the sealed prefix parser scores them right. Under that reading 2 of 180 checks fail, the pooled gap is +1.3 (-3.0 to +5.6), the same verdict, and the held-out discordant gap is +11.5 (+3.0 to +20.0).</p>
@@ -199,7 +199,7 @@
           </div>
           <p class="measure">Removal effect +12.3 (+6.3 to +18.8; +4.2 to +25.1 over the 3 contexts). Insertion effect +2.2 (-0.2 to +5.1), past the 5-point margin, so neither shown nor ruled out. After the nearest removal 16.0% of answers are the planted label, against 6.5%.</p>
           <details class="disclosure">
-            <summary>By set and agent, the checks, and what this does not show<svg class="chev" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <summary>Results by set and agent, validation and limits<svg class="chev" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
             <p>The removal effect by set: NLU +25.0 (+10.8 to +40.8, 24 questions), TREC Coarse +10.3 (+1.7 to +20.6, 35), TREC Fine +6.5 (-2.5 to +16.0, 40). By the agent whose context holds the match: BM25 +14.6 (+7.0 to +22.9, 63), long context +8.3 (-1.7 to +19.4, 36). None of these was a separate sealed test.</p>
             <p>A second implementation that imports no study code rebuilt every edit from the unedited prompts and passed 28 of 28 checks, with 17 of 17 planted corruptions rejected; its first record failed one check through a bug in the validator and is kept. A clean rerun of all 1,980 calls in a fresh environment gave 1,980 of 1,980 identical outputs and the same reading.</p>
             <p>Only label digits were edited, one example per prompt, with nearness by the sealed word-overlap rule, on one 7B backbone. Another similarity rule, an edit to the example text or a stronger model could give a different effect.</p>
@@ -262,13 +262,13 @@
 
   <section class="section ground-surface" id="explorer" data-screen="free" aria-labelledby="explorer-h" style="--h: 2">
     <div class="wrap">
-      <h2 id="explorer-h">Question explorer for all 180 questions. <span class="muted">Every saved answer, both windows</span></h2>
+      <h2 id="explorer-h">Explore the 180 saved questions. <span class="muted">Every saved answer, both windows</span></h2>
       <p class="lead measure">Pick a question to see what each agent had in its 4,096-token window, what it answered in each of the 5 repeats, and which example sat closest to the question.</p>
       <p class="small measure" id="redaction-note">Redaction: before publishing, 3,182 text fields of dataset questions, visible examples and model outputs were checked for email addresses, phone numbers and full personal names; 0 needed redaction. A match would show as the word redacted in parentheses.</p>
       <p id="status" class="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
       <div id="error" class="error-panel" hidden>
         <p class="error-panel__title"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>The saved results did not load</p>
-        <p>The charts and the explorer need data.json, which did not arrive or could not be read. The text on this page still holds every number. Try again, or open data.json from the source folder.</p>
+        <p>The charts and question explorer could not load data.json. The tables remain available. Retry, or open data.json from the source folder.</p>
         <button id="retry" class="btn btn--secondary" type="button">Retry loading the results</button>
       </div>
       <div id="app" class="app-frame" hidden></div>
@@ -277,7 +277,7 @@
 
   <section class="section" id="methods" aria-labelledby="methods-h" style="--h: 1">
     <div class="wrap">
-      <h2 id="methods-h">Checks, limits and sources of this local replication</h2>
+      <h2 id="methods-h">Validation, limitations and sources</h2>
       <div class="cols">
         <div class="col">
           <h3>Checks on the sealed run, amendment 1 and the released code</h3>
@@ -295,7 +295,7 @@
           <p>One backbone, a 7B model at 4-bit, and one budget. Each interval is conditional on the memorized contexts, one per set: five in all, three for the held-out questions.</p>
           <p>The released strict exact-match metric scores 0 of 1,800 outputs, because the local model writes every answer as label: N; the primary metric is the lenient parse fixed before the seal.</p>
           <details class="disclosure">
-            <summary>What was not run<svg class="chev" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <summary>Untested settings<svg class="chev" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
             <p>The medium and high budgets, other backbones, and a label-free routing rule between the two agents. One medium-budget BM25 call took nearly two minutes of prompt processing on this laptop, so that budget did not fit.</p>
           </details>
         </div>

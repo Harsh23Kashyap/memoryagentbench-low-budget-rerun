@@ -48,7 +48,7 @@ export function mountExplorer(app: HTMLElement, data: StudyData): void {
       <div class="qlist" role="region" aria-label="Questions">
         <p class="qlist__key">Each question shows how many of its 5 repeats each agent answered correctly.</p>
         <ol id="q-list"></ol>
-        <div class="empty" id="q-empty" hidden><p class="empty__title">No question fits these filters</p><p class="small">Pick another dataset or group, or clear the search; all 180 questions stay in the list.</p>
+        <div class="empty" id="q-empty" hidden><p class="empty__title">No question fits these filters</p><p class="small">Choose another dataset or group, or clear the search to see the questions again.</p>
         <button type="button" class="btn btn--secondary" id="q-reset">${ICON_RESET}Clear the filters</button></div>
         <div class="pager" id="q-pager">
           <button type="button" class="btn btn--secondary" id="q-prev">${ICON_PREV}<span>Previous questions</span></button>
