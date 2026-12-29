@@ -1,16 +1,40 @@
-# Site starter (private toolkit file)
+# MemoryAgentBench saved-results website
 
-Infrastructure only: data loading with Retry, storage-safe preferences, finite playback with reduced motion and hidden-tab pause, provenance-bearing exports, the data projection and its check, a 404 page and the noindex and footer lines. Copy it into a package's `website/`, then write the package's own UI-SPEC, markup, styles and components. `src/base.css` holds only layout and accessibility defaults that survive 200% and 250% text (skip link, `.stack-grid`, `.pair-list`, `.scroll-region`, 44px controls, reduced motion); every site still writes its own design on top. Use `.pair-list` for label/value facts and `.stack-grid` for card rows so they stack instead of collapsing to a few characters.
+This site compares the saved BM25 and long-context runs on a local 7B model. It shows the study’s gaps and intervals, the later label-edit comparison, and an explorer for the 180 BANKING77 and CLINC150 cohort questions. The explorer exposes both agents’ five answers, visible-example summaries and downloadable comparison records. The paper’s paid-model accuracy numbers were not reproduced.
 
-Setup: `npm install` (writes package-lock.json), `npm run build`, `npm run check`, `node ../../toolkit/qa/qa.mjs <package>`.
+## Build from the repository root
 
-## Rebuilding the saved-results website on another machine
+Install the JavaScript dependencies from website/package-lock.json with `npm --prefix website ci`. The build scripts also need the Python dependencies listed in environment/pyproject.toml available to `python3`; environment/README.md describes the pinned research environment. A model server is not needed to build this website from the saved records.
 
-Set `MEMORYAGENTBENCH_DATASET` to the pinned Test_Time_Learning parquet described in `DATA_AND_LICENSES.md` and `environment/README.md`. The website projector accepts a relocated copy only when its bytes match the historical validation hash. This setting changes neither the sealed research runner nor its original dataset-path records.
+Set MEMORYAGENTBENCH_DATASET to the exact Test_Time_Learning parquet described in DATA_AND_LICENSES.md. The projector accepts a relocated copy only when its bytes match the historical validation hash. It also checks the saved validation inputs before projecting the page data. This setting does not change the sealed research runner or its original path records.
 
 ```sh
-MEMORYAGENTBENCH_DATASET=/path/to/Test_Time_Learning-00000-of-00001.parquet npm --prefix website run build
-MEMORYAGENTBENCH_DATASET=/path/to/Test_Time_Learning-00000-of-00001.parquet npm --prefix website run check
+MEMORYAGENTBENCH_DATASET=/path/to/Test_Time_Learning-00000-of-00001.parquet \
+SITE_URL=https://harsh-memoryagentbench-replay.dhruv249983.chatgpt.site/ \
+npm --prefix website run build
+
+MEMORYAGENTBENCH_DATASET=/path/to/Test_Time_Learning-00000-of-00001.parquet \
+npm --prefix website run check
+
+npm --prefix website run preview
 ```
 
-These commands rebuild and check the website from saved records. They do not make model calls or rerun the research experiment.
+SITE_URL supplies the published canonical and social-preview address. The build writes website/dist. These commands rebuild or check saved records; they do not call a model or rerun the experiment.
+
+## Check a downloaded comparison
+
+```sh
+python3 website/tools/check_export.py /path/to/comparison.json
+```
+
+The checker compares the record’s provenance, question, saved answers, scores and winner with data.json. It checks that an export matches the saved evidence; it does not establish accuracy on new questions.
+
+## Source map
+
+- website/index.html holds the study explanation and static tables.
+- website/src/charts.ts draws intervals and visible-example strips.
+- website/src/explorer.ts handles question selection, filters, repeat playback and export.
+- website/build/project_data.py projects validated saved records into website/public/data.json.
+- website/build/check_projection.py checks every projected field against its sources.
+
+Numerical findings and caveats are in FINDINGS.md. Read its Errata section alongside historical planning files. Source-download bundles and publication-copy hash qualifications are described in SOURCE_RELEASE_NOTES.md. Full manual accessibility, performance and usability review remains separate from these build and data checks.

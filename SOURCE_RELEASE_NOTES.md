@@ -15,3 +15,7 @@ Simplified method headings, the power discussion, loading help and empty-filter 
 ## Wording follow-up
 
 The website now distinguishes evidence for label removal from uncertainty about insertion, identifies the reused unedited baseline, and describes answer-informed routing figures as comparisons on saved outcomes. The development-check failure is stated directly. No study result, application logic or saved output changed. MANIFEST.sha256 remains a historical inventory; RELEASE_FILES.sha256 inventories the current tracked release, excluding itself. Historical hypotheses in BASELINE_FIDELITY.md and GAP.md must be read with the Errata section of FINDINGS.md.
+
+## Website build guide
+
+The website README now documents this project’s saved-results build, real published URL, export checker and source layout. The starter-template copying instructions and unshipped toolkit QA command were removed. Page copy, application code, saved data and research files did not change in this documentation follow-up. Source downloads were rebuilt to include the guide.
