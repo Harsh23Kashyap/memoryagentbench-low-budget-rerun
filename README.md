@@ -23,6 +23,8 @@ Appendix Table 18 of the paper reports that at a budget of about 4K tokens, on B
 - Sealed primary, 180 questions (BANKING77 and CLINC150): +7.4 (-0.6 to +15.6). Inconclusive; the target fixed before the run, an interval above zero, was missed.
 - Failed before the run: the long-context level on the development slice, 45.0% against the paper's 74.0, sat 29.0 points away, outside the 25-point band stated in advance. The sealed composite outcome (a) also failed: where both agents share the match status (312 of 480 questions) the gap is +0.4 (-4.9 to +5.5), past the 5-point margin.
 
+A [post hoc shared-question sensitivity check](SHARED_QUESTION_NOTE.md) keeps the 12 overlapping TREC texts together when resampling.
+
 FINDINGS.md has the details, the per-set numbers, the errata and what failed. CLAIMS.md and claims.json give the evidence claim by claim (C1 to C20 the sealed 180-question run, C21 to C30 amendment 1, C31 to C36, C38 and C39 the re-analysis and scope facts, C37 and C40 to C48 amendment 2 and the upstream check). `python3 validate/check_claims.py` resolves every evidence pointer and recomputes the reported numbers from results/; `--corruptions` plants 13 wrong values and one broken pointer and checks that all 14 are rejected.
 
 ## What was replicated, extended and measured

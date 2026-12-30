@@ -1,0 +1,37 @@
+{
+  "scope": "Post hoc sensitivity on saved A2 outputs; shared question texts resampled together within dataset-membership strata.",
+  "question_dataset_rows": 99,
+  "distinct_question_hashes": 87,
+  "strata": {
+    "nlu": 24,
+    "trec_coarse": 23,
+    "trec_coarse+trec_fine": 12,
+    "trec_fine": 28
+  },
+  "draws": 10000,
+  "seed": 20261209,
+  "effects": {
+    "removal": {
+      "point": 0.12323232323232325,
+      "ci95": [
+        0.06464646464646466,
+        0.1858585858585859
+      ]
+    },
+    "insertion": {
+      "point": 0.022222222222222223,
+      "ci95": [
+        -5.747366667882628e-19,
+        0.04848484848484849
+      ]
+    }
+  },
+  "input_sha256": {
+    "results/prepared/nlu.json": "6327e5c2190047987e61f9dd06a2d6621d71a9f39a6cd40d1acabdcb19c37af4",
+    "results/prepared/trec_coarse.json": "e3944ba4ca038837de1a3f2f07bf3fbc54a16e42a17db97eef746315e2d494cc",
+    "results/prepared/trec_fine.json": "ed31fae8606fee5e71588f4e3b12fc3339a1acc11477db6df0ebed5db6f09d76",
+    "results/prepared/a2-edits.json": "e9d997b7c464dbbf0008d5ed40e7b9e46113f1fae36eb35e7549d3d1c220c585",
+    "results/runs/a2-main/progress.jsonl": "dc998f1c1341af60d41b85df7eab1f8ecb3639de4551d7cf4a3a66cefae7a95e",
+    "results/analysis-a2-main.json": "0a8018bbd6b0487a7398774752d9e0606fa733b51fe39f4913b88224f520b74d"
+  }
+}
