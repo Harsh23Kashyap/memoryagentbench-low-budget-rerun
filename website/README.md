@@ -38,3 +38,7 @@ The checker compares the record’s provenance, question, saved answers, scores 
 - website/build/check_projection.py checks every projected field against its sources.
 
 Numerical findings and caveats are in FINDINGS.md. Read its Errata section alongside historical planning files. Source-download bundles and publication-copy hash qualifications are described in SOURCE_RELEASE_NOTES.md. Full manual accessibility, performance and usability review remains separate from these build and data checks.
+
+## Public viewer build
+
+See [PUBLIC_BUILD.md](PUBLIC_BUILD.md) for the saved-viewer build and the separate research regeneration commands.
