@@ -37,7 +37,7 @@ Cause and conflict: on a phone the paper, rerun and mechanism sections each carr
 
 0 FAIL, 2 WARN, both kept:
 - copy-stat-strip, the four-group table of the mechanism section. Every figure is a claims.json display value, and the table is the evidence for the heading above it.
-- copy-footer-signoff, "Built by Harsh Kashyap with Claude Code assistance." The footer disclosure is a required line on every study site.
+- copy-footer-signoff, the former development credit The footer disclosure is a required line on every study site.
 
 ## Other house-rule conflicts kept on purpose (not gate FAILs)
 
