@@ -72,3 +72,5 @@ This project is not affiliated with or endorsed by the paper's authors or their 
 ## Running the scripts from this repository
 
 The scripts import one helper module, prt.integrity (file hashes and run receipts), which is included in vendor/prt/. Run them from the repository root with PYTHONPATH=vendor, for example `PYTHONPATH=vendor python3 -B scripts/<script>.py`. Where a command above sets PYTHONPATH=../../toolkit, use PYTHONPATH=vendor instead.
+
+To reproduce the [post-seal saved-output analysis](results/reanalysis-r1.json) in a disposable checkout, use Python 3.12 and the pinned NumPy 2.2.6 from the environment above. Move the existing report aside in that disposable copy, then run `PYTHONPATH=vendor python3 -B scripts/reanalysis_r1.py` from the repository root. The script reads the ten saved progress files and five prepared datasets, makes no model calls, and refuses to overwrite an existing report.
